@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Tokyo Computing provides algorithm design and analysis services for corporations — computational optimization, AI/ML solutions, quantitative risk management, and digital transformation. Founded by Dr. Yu-Li Tsai, Ph.D. Engineering from The University of Tokyo.">
+<meta name="keywords" content="Tokyo Computing, algorithm design, analysis, computational optimization, AI, ML, quantitative risk management, digital transformation, consulting, Tokyo, 東京, アルゴリズム設計, 最適化, コンサルティング">
+<meta name="author" content="Dr. Yu-Li Tsai">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.tokyocomputing.jp/">
+<meta property="og:title" content="Tokyo Computing — Algorithm Design & Analysis">
+<meta property="og:description" content="Algorithm design and analysis consulting for business excellence. Computational optimization, AI/ML solutions, quantitative risk management.">
+<meta property="og:url" content="https://www.tokyocomputing.jp/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:site_name" content="Tokyo Computing">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Tokyo Computing — Algorithm Design & Analysis">
+<meta name="twitter:description" content="Algorithm design and analysis consulting for business excellence.">
+<title>Tokyo Computing — Algorithm Design & Analysis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f6f5f2;
+  --bg-card: #f0eeea;
+  --bg-card-hover: #e8e5df;
+  --gold: #8a6d2b;
+  --gold-light: #6b5420;
+  --gold-dim: #a8884a;
+  --gold-glow: rgba(138, 109, 43, 0.08);
+  --text-primary: #1a1a1a;
+  --text-secondary: #3a3a3a;
+  --text-muted: #666666;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(138, 109, 43, 0.3);
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+html[lang="ja"] body { font-family: 'Noto Sans JP', var(--font-body); }
+html[lang="zh-Hant"] body { font-family: 'Noto Sans TC', var(--font-body); }
+
+::selection {
+  background: var(--gold);
+  color: var(--bg-primary);
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 0 3rem;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--border);
+  transition: all 0.4s ease;
+}
+
+nav.scrolled {
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom-color: var(--border-strong);
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.06);
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.3s;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover { color: var(--gold-light); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.lang-switcher {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+}
+
+.lang-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0.3rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+  transition: color 0.3s;
+}
+
+.lang-btn:hover { color: var(--gold); }
+
+.lang-btn.active {
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.lang-divider {
+  color: var(--border-strong);
+  font-size: 0.6rem;
+  user-select: none;
+}
+
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+
+.nav-hamburger span {
+  width: 24px;
+  height: 1.5px;
+  background: var(--gold);
+  transition: all 0.3s;
+}
+
+/* ─── HERO ─── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 50%, rgba(138, 109, 43, 0.04) 0%, transparent 60%),
+    radial-gradient(ellipse at 70% 30%, rgba(255, 255, 255, 0.6) 0%, transparent 50%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(246, 245, 242, 0.85) 100%);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 2rem;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 1.2rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 100px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  animation: fadeUp 1s 0.3s ease forwards;
+}
+
+.hero-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 8px rgba(138, 109, 43, 0.4);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  color: var(--text-primary);
+  margin-bottom: 0.3em;
+  opacity: 0;
+  animation: fadeUp 1s 0.5s ease forwards;
+}
+
+.hero-title span {
+  display: inline;
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dim) 100%);
+  color: var(--gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  padding: 0.1em 0;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.hero-subtitle {
+  font-size: 1.05rem;
+  font-weight: 300;
+  color: var(--text-secondary);
+  letter-spacing: 0.04em;
+  max-width: 520px;
+  margin: 0 auto 3rem;
+  opacity: 0;
+  animation: fadeUp 1s 0.7s ease forwards;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem 2.4rem;
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--gold);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  opacity: 0;
+  animation: fadeUp 1s 0.9s ease forwards;
+}
+
+.hero-cta:hover {
+  background: var(--gold);
+  color: #ffffff;
+  box-shadow: 0 0 40px rgba(138, 109, 43, 0.2);
+}
+
+.hero-cta svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.3s;
+}
+
+.hero-cta:hover svg { transform: translateX(4px); }
+
+.hero-scroll {
+  position: absolute;
+  bottom: 3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  opacity: 0;
+  animation: fadeUp 1s 1.2s ease forwards;
+}
+
+.hero-scroll span {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.scroll-line {
+  width: 1px;
+  height: 48px;
+  background: linear-gradient(180deg, var(--gold), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+/* ─── SECTIONS ─── */
+section {
+  padding: 8rem 3rem;
+  position: relative;
+}
+
+.section-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.section-label::before {
+  content: '';
+  width: 32px;
+  height: 1px;
+  background: var(--gold-dim);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--text-primary);
+  margin-bottom: 1.5rem;
+}
+
+.section-desc {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  max-width: 640px;
+  line-height: 1.8;
+}
+
+/* ─── ABOUT ─── */
+.about {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+  margin-top: 3rem;
+}
+
+.about-visual {
+  position: relative;
+  aspect-ratio: 1;
+  max-width: 420px;
+}
+
+.about-visual-inner {
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.about-visual-inner::before {
+  content: '';
+  position: absolute;
+  inset: 20px;
+  border: 1px solid var(--border);
+}
+
+.about-kanji {
+  font-family: 'DFKai-SB', '標楷體', 'BiauKai', 'KaiTi', serif;
+  font-size: 6rem;
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dim) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 400;
+  user-select: none;
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.about-stat {
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  transition: border-color 0.3s;
+}
+
+.about-stat:hover { border-color: var(--border-strong); }
+
+.about-stat-value {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--gold);
+}
+
+.about-stat-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 0.3rem;
+  letter-spacing: 0.04em;
+}
+
+/* ─── SERVICES ─── */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 3.5rem;
+}
+
+.service-card {
+  padding: 2.5rem 2rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.service-card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-strong);
+  transform: translateY(-4px);
+}
+
+.service-card:hover::before { opacity: 1; }
+
+.service-icon {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 1.5rem;
+  color: var(--gold);
+  opacity: 0.8;
+}
+
+.service-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  margin-bottom: 0.8rem;
+  color: var(--text-primary);
+}
+
+.service-card p {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* ─── ACHIEVEMENTS ─── */
+.achievements {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 3.5rem;
+}
+
+.achievement-card {
+  padding: 2.5rem 2rem;
+  border: 1px solid var(--border);
+  text-align: center;
+  position: relative;
+  transition: all 0.3s;
+}
+
+.achievement-card:hover { border-color: var(--border-strong); }
+
+.achievement-value {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  font-weight: 400;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.2;
+}
+
+.achievement-label {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin-top: 0.6rem;
+  line-height: 1.5;
+}
+
+/* ─── FOUNDER ─── */
+.founder-grid {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 4rem;
+  align-items: start;
+  margin-top: 3.5rem;
+}
+
+.founder-portrait {
+  aspect-ratio: 3/4;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.founder-portrait::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(138, 109, 43, 0.04), transparent);
+}
+
+.founder-initials {
+  font-family: var(--font-display);
+  font-size: 8rem;
+  font-weight: 300;
+  color: rgba(138, 109, 43, 0.07);
+  user-select: none;
+  letter-spacing: -0.02em;
+}
+
+.founder-name {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 400;
+  margin-bottom: 0.2rem;
+}
+
+html[lang="ja"] .founder-name,
+html[lang="zh-Hant"] .founder-name {
+  font-family: 'DFKai-SB', '標楷體', 'BiauKai', 'KaiTi', serif;
+  font-size: 2rem;
+}
+
+.founder-role {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 2rem;
+}
+
+.founder-bio {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: 2rem;
+}
+
+.founder-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.founder-detail h4 {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  margin-bottom: 0.6rem;
+}
+
+.founder-detail p, .founder-detail ul {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.founder-detail ul {
+  list-style: none;
+}
+
+.founder-detail li::before {
+  content: '→ ';
+  color: var(--gold-dim);
+}
+
+.founder-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.founder-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+/* ─── TRACK RECORD ─── */
+.track-record {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.track-list {
+  margin-top: 3.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.track-item {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 2rem;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--border);
+  align-items: start;
+  transition: all 0.3s;
+}
+
+.track-item:first-child { border-top: 1px solid var(--border); }
+
+.track-item:hover { padding-left: 1rem; }
+
+.track-num {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--gold-dim);
+  padding-top: 0.2rem;
+}
+
+.track-item h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--text-primary);
+  margin-bottom: 0.4rem;
+}
+
+.track-item p {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.track-tags {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.track-tag {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  padding: 0.2rem 0.6rem;
+  background: rgba(138, 109, 43, 0.06);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+/* ─── PUBLICATIONS ─── */
+.pub-list {
+  margin-top: 3.5rem;
+}
+
+.pub-item {
+  padding: 1.8rem 0;
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.pub-item:first-child { border-top: 1px solid var(--border); }
+
+.pub-num {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--gold-dim);
+  padding-top: 0.3rem;
+}
+
+.pub-text {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.pub-text em {
+  font-style: italic;
+  color: var(--text-primary);
+}
+
+.pub-badge {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--gold-dim);
+  color: var(--gold);
+  text-transform: uppercase;
+  white-space: nowrap;
+  align-self: center;
+}
+
+.pub-badge.award {
+  background: rgba(138, 109, 43, 0.1);
+  border-color: var(--gold);
+}
+
+/* ─── SPEAKING ─── */
+.speaking {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.speaking-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 3.5rem;
+}
+
+.speaking-card {
+  padding: 3rem 2.5rem;
+  border: 1px solid var(--border);
+  transition: all 0.3s;
+  position: relative;
+}
+
+.speaking-card:hover { border-color: var(--border-strong); }
+
+.speaking-year {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  font-weight: 300;
+  color: rgba(138, 109, 43, 0.25);
+  margin-bottom: 1rem;
+  line-height: 1;
+}
+
+.speaking-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 500;
+  margin-bottom: 0.6rem;
+  color: var(--text-primary);
+}
+
+.speaking-card p {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.speaking-type {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 1rem;
+}
+
+/* ─── CONTACT ─── */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  margin-top: 3.5rem;
+}
+
+.contact-text {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: 2rem;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.contact-item-icon {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.contact-item-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.contact-item-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.15rem;
+}
+
+.contact-item-value {
+  font-size: 0.92rem;
+  color: var(--text-primary);
+}
+
+.contact-item-value a {
+  color: var(--gold);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.contact-item-value a:hover { color: var(--gold-light); }
+
+.contact-map {
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 340px;
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-map-text {
+  font-family: var(--font-display);
+  font-size: 5rem;
+  font-weight: 300;
+  color: rgba(138, 109, 43, 0.06);
+  user-select: none;
+}
+
+.contact-map-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.contact-map-overlay span:first-child {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--text-primary);
+}
+
+.contact-map-overlay span:last-child {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* ─── FOOTER ─── */
+footer {
+  padding: 3rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--gold-dim);
+  letter-spacing: 0.08em;
+}
+
+.footer-copy {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.6); transform-origin: top; }
+  50% { opacity: 1; transform: scaleY(1); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  section { padding: 5rem 2rem; }
+  .services-grid, .achievements-grid { grid-template-columns: repeat(2, 1fr); }
+  .founder-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .founder-portrait { max-width: 200px; }
+  .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .speaking-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  nav { padding: 0 1.5rem; }
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(20px);
+    padding: 2rem;
+    gap: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  section { padding: 4rem 1.5rem; }
+  .services-grid, .achievements-grid { grid-template-columns: 1fr; }
+  .founder-details { grid-template-columns: 1fr; }
+  .about-stats { grid-template-columns: 1fr; }
+  .pub-item { grid-template-columns: 30px 1fr; }
+  .pub-badge { display: none; }
+  .track-item { grid-template-columns: 1fr; gap: 0.5rem; }
+  .track-num { display: none; }
+  footer { flex-direction: column; gap: 1rem; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Tokyo Computing</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about" data-i18n="nav.about">About</a></li>
+    <li><a href="#services" data-i18n="nav.services">Services</a></li>
+    <li><a href="#achievements" data-i18n="nav.impact">Impact</a></li>
+    <li><a href="#founder" data-i18n="nav.founder">Founder</a></li>
+    <li><a href="#track-record" data-i18n="nav.track">Track Record</a></li>
+    <li><a href="#publications" data-i18n="nav.research">Research</a></li>
+    <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-switcher">
+      <button class="lang-btn active" onclick="switchLang('en')">EN</button>
+      <span class="lang-divider">|</span>
+      <button class="lang-btn" onclick="switchLang('ja')">JP</button>
+      <span class="lang-divider">|</span>
+      <button class="lang-btn" onclick="switchLang('zh')">中文</button>
+      <span class="lang-divider">|</span>
+      <button class="lang-btn" onclick="switchLang('de')">DE</button>
+    </div>
+    <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <canvas class="hero-canvas" id="heroCanvas"></canvas>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">
+      <span>Tokyo Computing</span>
+    </h1>
+    <p class="hero-subtitle" data-i18n="hero.subtitle">Algorithm Design &amp; Analysis for Business Excellence</p>
+    <a href="#contact" class="hero-cta">
+      <span data-i18n="hero.cta">Get in Touch</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+  <div class="hero-scroll">
+    <span data-i18n="hero.scroll">Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-container">
+    <div class="about-grid">
+      <div>
+        <div class="section-label reveal" data-i18n="about.label">01 — About</div>
+        <h2 class="section-title reveal" data-i18n="about.title" data-i18n-html="1">Precision Algorithms<br>for Complex Problems</h2>
+        <p class="section-desc reveal" data-i18n="about.desc1">
+          Tokyo Computing provides professional services in algorithm design and analysis for corporations across business operations, business analytics, digital transformation, and sustainability transformation.
+        </p>
+        <p class="section-desc reveal" style="margin-top: 1rem;" data-i18n="about.desc2">
+          Founded in 2020 by Dr. Yu-Li Tsai, we bring over a decade of experience from the world's leading professional services firms to deliver mathematically rigorous solutions for real-world challenges.
+        </p>
+        <div class="about-stats reveal">
+          <div class="about-stat">
+            <div class="about-stat-value">15+</div>
+            <div class="about-stat-label" data-i18n="about.stat1">Years of Experience</div>
+          </div>
+          <div class="about-stat">
+            <div class="about-stat-value">4</div>
+            <div class="about-stat-label" data-i18n="about.stat2">Languages Spoken</div>
+          </div>
+          <div class="about-stat">
+            <div class="about-stat-value">30+</div>
+            <div class="about-stat-label" data-i18n="about.stat3">Successful Industry Projects</div>
+          </div>
+          <div class="about-stat">
+            <div class="about-stat-value" style="font-size:1.6rem;">Ph.D. Engineering</div>
+            <div class="about-stat-value" style="font-size:0.8rem;margin-top:0.2rem;">Mathematical Informatics &amp; Mathematical Engineering</div>
+            <div class="about-stat-label" style="margin-top:0.5rem;">The University of Tokyo — RCAST</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-visual reveal">
+        <div class="about-visual-inner">
+          <div class="about-kanji" data-i18n="about.kanji">運籌</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-container">
+    <div class="section-label reveal" data-i18n="svc.label">02 — Services</div>
+    <h2 class="section-title reveal" data-i18n="svc.title">What We Do</h2>
+    <p class="section-desc reveal" data-i18n="svc.desc">End-to-end quantitative solutions — from upstream strategy to model deployment and operational optimization.</p>
+
+    <div class="services-grid">
+      <div class="service-card reveal reveal-delay-1">
+        <svg class="service-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M8 32L16 12L24 28L32 8"/>
+          <circle cx="16" cy="12" r="2"/><circle cx="24" cy="28" r="2"/><circle cx="32" cy="8" r="2"/>
+        </svg>
+        <h3 data-i18n="svc.s1.t">Computational Optimization &amp; Finance</h3>
+        <p data-i18n="svc.s1.d">Portfolio optimization, procurement strategy algorithms, computational finance models, and quantitative investment management frameworks.</p>
+      </div>
+
+      <div class="service-card reveal reveal-delay-2">
+        <svg class="service-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2">
+          <circle cx="20" cy="14" r="6"/><path d="M8 36c0-6.6 5.4-12 12-12s12 5.4 12 12"/>
+          <path d="M28 10l4-4M30 14l4 0M28 18l4 4"/>
+        </svg>
+        <h3 data-i18n="svc.s2.t">AI &amp; Machine Learning Solutions</h3>
+        <p data-i18n="svc.s2.d">Custom AI model development, recommendation engines, RAG systems, predictive analytics, and automated decision-making platforms.</p>
+      </div>
+
+      <div class="service-card reveal reveal-delay-3">
+        <svg class="service-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2">
+          <rect x="6" y="6" width="28" height="28" rx="2"/>
+          <path d="M6 16h28M16 6v28M6 26h28"/>
+        </svg>
+        <h3 data-i18n="svc.s3.t">Quantitative Risk Management</h3>
+        <p data-i18n="svc.s3.d">Basel-compliant credit risk modeling (F-IRB/A-IRB), stress testing, market risk assessment, and liquidity risk management for global financial institutions.</p>
+      </div>
+
+      <div class="service-card reveal reveal-delay-1">
+        <svg class="service-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M12 28V20M20 28V14M28 28V8"/>
+          <circle cx="12" cy="20" r="2"/><circle cx="20" cy="14" r="2"/><circle cx="28" cy="8" r="2"/>
+        </svg>
+        <h3 data-i18n="svc.s4.t">Digital Transformation &amp; Analytics</h3>
+        <p data-i18n="svc.s4.d">Business intelligence platforms, automated marketing analytics, customer relationship management systems, and data-driven operational improvements.</p>
+      </div>
+
+      <div class="service-card reveal reveal-delay-2">
+        <svg class="service-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2">
+          <circle cx="20" cy="20" r="12"/>
+          <path d="M14 20a6 6 0 0112 0M20 8v4M20 28v4M8 20h4M28 20h4"/>
+        </svg>
+        <h3 data-i18n="svc.s5.t">Energy Portfolio Optimization</h3>
+        <p data-i18n="svc.s5.d">Monte Carlo simulation for energy production, ETRM analytics platforms, virtual power purchase agreement pricing, and renewable investment risk assessment.</p>
+      </div>
+
+      <div class="service-card reveal reveal-delay-3">
+        <svg class="service-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M8 8h24v6H8zM12 18h16v4H12zM16 26h8v6h-8z"/>
+        </svg>
+        <h3 data-i18n="svc.s6.t">Data Science Education &amp; Training</h3>
+        <p data-i18n="svc.s6.d">Cultivating next-generation interdisciplinary data scientists through customized training programs and professional development lectures.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section class="achievements" id="achievements">
+  <div class="section-container">
+    <div class="section-label reveal" data-i18n="ach.label">03 — Impact</div>
+    <h2 class="section-title reveal" data-i18n="ach.title">Measurable Results</h2>
+    <p class="section-desc reveal" data-i18n="ach.desc">Quantified outcomes from our algorithm design and analysis engagements.</p>
+
+    <div class="achievements-grid">
+      <div class="achievement-card reveal reveal-delay-1">
+        <div class="achievement-value">90%</div>
+        <div class="achievement-label" data-i18n="ach.a1">Business efficiency improvement through automated review systems</div>
+      </div>
+      <div class="achievement-card reveal reveal-delay-2">
+        <div class="achievement-value">+10%</div>
+        <div class="achievement-label" data-i18n="ach.a2">CVR (conversion rate) improvement via marketing analytics optimization</div>
+      </div>
+      <div class="achievement-card reveal reveal-delay-3">
+        <div class="achievement-value">¥100M</div>
+        <div class="achievement-label" data-i18n="ach.a3">Annual fixed cost reduction achieved through process optimization</div>
+      </div>
+      <div class="achievement-card reveal reveal-delay-1">
+        <div class="achievement-value">$10B</div>
+        <div class="achievement-label" data-i18n="ach.a4">Scale of procurement strategy optimization algorithms designed</div>
+      </div>
+      <div class="achievement-card reveal reveal-delay-2">
+        <div class="achievement-value">¥200B</div>
+        <div class="achievement-label" data-i18n="ach.a5">Portfolio optimization scale for investment management frameworks</div>
+      </div>
+      <div class="achievement-card reveal reveal-delay-3">
+        <div class="achievement-value">1M+ DAU</div>
+        <div class="achievement-label" data-i18n="ach.a6">RAG system and recommendation engine development &amp; operation</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="founder" id="founder">
+  <div class="section-container">
+    <div class="section-label reveal" data-i18n="fdr.label">04 — Founder</div>
+    <h2 class="section-title reveal" data-i18n="fdr.title">Leadership</h2>
+
+    <div class="founder-grid">
+      <div class="founder-portrait reveal">
+        <img src="founder-photo.webp" alt="Dr. Yu-Li Tsai" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+
+      <div>
+        <h3 class="founder-name reveal" data-i18n="fdr.name">Dr. Yu-Li Tsai</h3>
+        <div class="founder-role reveal" data-i18n="fdr.role">President, Tokyo Computing</div>
+
+        <p class="founder-bio reveal" data-i18n="fdr.bio">
+          With over a decade of professional experience, Dr. Yu-Li Tsai specializes in algorithm design and analysis for corporations — bridging advanced mathematical theory (AI, machine learning, operations research, computational statistics, computational optimization) with real-world business challenges. His expertise spans across finance, energy, manufacturing, technology, e-commerce, and supply chain management. Previously at PricewaterhouseCoopers (PwC), he has led engagements in financial risk management, investment management, M&amp;A due diligence, and business analytics.
+        </p>
+
+        <div class="founder-details reveal">
+          <div class="founder-detail">
+            <h4 data-i18n="fdr.education">Education</h4>
+            <ul>
+              <li data-i18n="fdr.edu1" data-i18n-html>Ph.D. Engineering, The University of Tokyo<br>Prof. Katsuhiro Nishinari Laboratory</li>
+              <li data-i18n="fdr.edu2">M.S. Applied Mathematics, NCHU (Summa Cum Laude)</li>
+            </ul>
+          </div>
+          <div class="founder-detail">
+            <h4 data-i18n="fdr.positions">Previous Positions</h4>
+            <ul>
+              <li>PricewaterhouseCoopers (Tokyo &amp; Taipei)</li>
+              <li>Deloitte Touche Tohmatsu (Tokyo)</li>
+              <li data-i18n="fdr.pos3">Mitsubishi Research Institute</li>
+            </ul>
+          </div>
+          <div class="founder-detail">
+            <h4 data-i18n="fdr.memberships">Memberships</h4>
+            <ul>
+              <li data-i18n="fdr.mem1">ACM — Lifetime Professional Member</li>
+              <li data-i18n="fdr.mem2">Gakushikai — Lifetime Member</li>
+              <li data-i18n="fdr.mem3">UTokyo Alumni Association</li>
+              <li data-i18n="fdr.mem4">UTokyo Foundation — Contribution Member</li>
+            </ul>
+          </div>
+          <div class="founder-detail">
+            <h4 data-i18n="fdr.languages">Languages</h4>
+            <ul>
+              <li data-i18n="fdr.lang1">Chinese (Mandarin) — Native</li>
+              <li data-i18n="fdr.lang2">Japanese — JLPT N1</li>
+              <li data-i18n="fdr.lang3">English — Professional Working</li>
+              <li data-i18n="fdr.lang4">Taiwanese — Native</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="founder-tags reveal">
+          <span class="founder-tag">Python</span>
+          <span class="founder-tag">R</span>
+          <span class="founder-tag">Matlab</span>
+          <span class="founder-tag">SAS</span>
+          <span class="founder-tag">SQL</span>
+          <span class="founder-tag">Tableau</span>
+          <span class="founder-tag">GCP</span>
+          <span class="founder-tag">Azure</span>
+          <span class="founder-tag">AWS</span>
+          <span class="founder-tag">VBA</span>
+          <span class="founder-tag">CUDA</span>
+          <span class="founder-tag">Mathematica</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRACK RECORD -->
+<section class="track-record" id="track-record">
+  <div class="section-container">
+    <div class="section-label reveal" data-i18n="trk.label">05 — Track Record</div>
+    <h2 class="section-title reveal" data-i18n="trk.title">Major Engagements</h2>
+    <p class="section-desc reveal" data-i18n="trk.desc">Selected projects demonstrating our expertise across industries.</p>
+
+    <div class="track-list">
+      <div class="track-item reveal">
+        <div class="track-num">01</div>
+        <div>
+          <h3 data-i18n="trk.t1.t">Global Credit Risk Management for Mega-Banks</h3>
+          <p data-i18n="trk.t1.d">Assurance and validation of quantitative internal credit risk models (F-IRB and A-IRB) for international Japanese mega-banks, ensuring compliance with Basel II/III regulations.</p>
+          <div class="track-tags">
+            <span class="track-tag">Banking</span>
+            <span class="track-tag">Basel III</span>
+            <span class="track-tag">Credit Risk</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="track-item reveal">
+        <div class="track-num">02</div>
+        <div>
+          <h3 data-i18n="trk.t2.t">Credit Risk for Global Trading Companies</h3>
+          <p data-i18n="trk.t2.d">Design and validation of global credit risk internal models for international Japanese general trading companies (Sogo Shosha) and investment companies.</p>
+          <div class="track-tags">
+            <span class="track-tag">Trading</span>
+            <span class="track-tag">Risk Modeling</span>
+            <span class="track-tag">Sogo Shosha</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="track-item reveal">
+        <div class="track-num">03</div>
+        <div>
+          <h3 data-i18n="trk.t3.t">Cross-Border M&amp;A Risk Due Diligence</h3>
+          <p data-i18n="trk.t3.d">Comprehensive risk due diligence for mega-bank cross-border acquisitions, covering market risk, credit risk, stress testing, and risk data management frameworks.</p>
+          <div class="track-tags">
+            <span class="track-tag">M&amp;A</span>
+            <span class="track-tag">Due Diligence</span>
+            <span class="track-tag">Cross-Border</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="track-item reveal">
+        <div class="track-num">04</div>
+        <div>
+          <h3 data-i18n="trk.t4.t">Energy Portfolio Risk Management</h3>
+          <p data-i18n="trk.t4.d">Development of quantitative portfolio optimization and investment risk management frameworks for global Japanese energy companies, including $10B procurement strategy optimization.</p>
+          <div class="track-tags">
+            <span class="track-tag">Energy</span>
+            <span class="track-tag">Portfolio</span>
+            <span class="track-tag">Monte Carlo</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="track-item reveal">
+        <div class="track-num">05</div>
+        <div>
+          <h3 data-i18n="trk.t5.t">AI &amp; Analytics Platform Development</h3>
+          <p data-i18n="trk.t5.d">AI model development for advertisement agencies, retail analytics consulting, and Web3.0 technology companies. Includes 1M+ DAU RAG system and recommendation engine development.</p>
+          <div class="track-tags">
+            <span class="track-tag">AI/ML</span>
+            <span class="track-tag">Retail</span>
+            <span class="track-tag">Web3.0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="track-item reveal">
+        <div class="track-num">06</div>
+        <div>
+          <h3 data-i18n="trk.t6.t">Energy DX &amp; ETRM Solutions</h3>
+          <p data-i18n="trk.t6.d">Digital transformation for the energy industry including VaR for portfolio optimization, EaR for trading activities, procurement strategy optimization, and customized ETRM analytics platforms.</p>
+          <div class="track-tags">
+            <span class="track-tag">Energy</span>
+            <span class="track-tag">DX</span>
+            <span class="track-tag">ETRM</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="track-item reveal">
+        <div class="track-num">07</div>
+        <div>
+          <h3 data-i18n="trk.t7.t">Quantitative Stress Testing for Mega-Banks</h3>
+          <p data-i18n="trk.t7.d">Development and enhancement of quantitative stress testing methodologies for international mega-banks, including advanced time-series analysis and enterprise-wide risk management framework modernization.</p>
+          <div class="track-tags">
+            <span class="track-tag">Banking</span>
+            <span class="track-tag">Stress Testing</span>
+            <span class="track-tag">Time Series</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="track-item reveal">
+        <div class="track-num">08</div>
+        <div>
+          <h3 data-i18n="trk.t8.t">E-Commerce Full-Stack DX Strategy</h3>
+          <p data-i18n="trk.t8.d">End-to-end digital transformation for a major e-commerce company: in-house recommendation engine achieving +10% CVR improvement over vendor solutions, demand forecasting, inventory management optimization, and ¥100M+ annual cost reduction.</p>
+          <div class="track-tags">
+            <span class="track-tag">E-Commerce</span>
+            <span class="track-tag">DX</span>
+            <span class="track-tag">GCP</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="track-item reveal">
+        <div class="track-num">09</div>
+        <div>
+          <h3 data-i18n="trk.t9.t">Multi-Lingual RAG System for Global Tech</h3>
+          <p data-i18n="trk.t9.d">Built a large-scale multi-lingual RAG-based auto-response chat system for a world-leading digital company, covering 10,000+ products across US, European, and Japanese markets with LLM quality tuning and statistical evaluation frameworks.</p>
+          <div class="track-tags">
+            <span class="track-tag">RAG</span>
+            <span class="track-tag">LLM</span>
+            <span class="track-tag">Global</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="track-item reveal">
+        <div class="track-num">10</div>
+        <div>
+          <h3 data-i18n="trk.t10.t">Logistics Route Optimization &amp; Cost Analytics</h3>
+          <p data-i18n="trk.t10.d">Quantitative transportation analysis system for a major logistics company, optimizing delivery routes and transport costs through mathematical modeling and KPI-driven operational management.</p>
+          <div class="track-tags">
+            <span class="track-tag">Logistics</span>
+            <span class="track-tag">Optimization</span>
+            <span class="track-tag">OR</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="track-item reveal">
+        <div class="track-num">11</div>
+        <div>
+          <h3 data-i18n="trk.t11.t">Retail ERP &amp; Demand Forecasting</h3>
+          <p data-i18n="trk.t11.d">SAP ERP implementation and modernization for a Japanese retail company, including demand forecasting model design, inventory management optimization algorithms, data migration support, and operational optimization.</p>
+          <div class="track-tags">
+            <span class="track-tag">Retail</span>
+            <span class="track-tag">ERP</span>
+            <span class="track-tag">Forecasting</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="track-item reveal">
+        <div class="track-num">12</div>
+        <div>
+          <h3 data-i18n="trk.t12.t">Battery Charge-Discharge Optimization</h3>
+          <p data-i18n="trk.t12.d">Mathematical optimization models for battery system charge-discharge scheduling for a Japanese telecom-energy company, including new business grand design and energy DX strategy formulation.</p>
+          <div class="track-tags">
+            <span class="track-tag">Energy</span>
+            <span class="track-tag">Battery</span>
+            <span class="track-tag">Optimization</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="track-item reveal">
+        <div class="track-num">13</div>
+        <div>
+          <h3 data-i18n="trk.t13.t">Anti-Money Laundering AI Strategy</h3>
+          <p data-i18n="trk.t13.d">Strategic grand design for anti-money laundering systems in the financial sector, including AI-powered screening model development, regulatory compliance advisory, and enterprise-wide DX/AI strategy formulation.</p>
+          <div class="track-tags">
+            <span class="track-tag">AML</span>
+            <span class="track-tag">AI</span>
+            <span class="track-tag">Compliance</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="track-item reveal">
+        <div class="track-num">14</div>
+        <div>
+          <h3 data-i18n="trk.t14.t">Global SCM &amp; Manufacturing DX</h3>
+          <p data-i18n="trk.t14.d">Supply chain management DX strategy for a global IT company and manufacturing DX for a global consulting firm, including workforce-task matching optimization for Sogo Shosha manufacturing operations.</p>
+          <div class="track-tags">
+            <span class="track-tag">SCM</span>
+            <span class="track-tag">Manufacturing</span>
+            <span class="track-tag">DX</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section class="publications" id="publications">
+  <div class="section-container">
+    <div class="section-label reveal" data-i18n="pub.label">06 — Research</div>
+    <h2 class="section-title reveal" data-i18n="pub.title">Academic Publications</h2>
+    <p class="section-desc reveal" data-i18n="pub.desc">Peer-reviewed research indexed in Ei Compendex.</p>
+
+    <div class="pub-list">
+      <div class="pub-item reveal">
+        <div class="pub-num">01</div>
+        <div class="pub-text">J.B. Ke, Y.L. Tsai, "Measures of self-blocking system with infinite space," <em>Journal of Physics: Conference Series</em> 410 (2013) 012114.</div>
+        <div class="pub-badge">Ei Compendex</div>
+      </div>
+
+      <div class="pub-item reveal">
+        <div class="pub-num">02</div>
+        <div class="pub-text">Y.L. Tsai, D. Yanagisawa and K. Nishinari, "Performance Analysis of Series Configuration Queueing System with Four Service Stations," <em>Lecture Notes in Engineering and Computer Science</em>, IMECS 2016, Hong Kong, pp. 931-935.</div>
+        <div class="pub-badge award">Certificate of Merit</div>
+      </div>
+
+      <div class="pub-item reveal">
+        <div class="pub-num">03</div>
+        <div class="pub-text">Y.L. Tsai, D. Yanagisawa and K. Nishinari, "Performance Analysis of Open Queueing Networks Subject to Breakdowns and Repairs," <em>Engineering Letters</em> (2016) 24(2), pp. 207-214.</div>
+        <div class="pub-badge">Ei Compendex</div>
+      </div>
+
+      <div class="pub-item reveal">
+        <div class="pub-num">04</div>
+        <div class="pub-text">Y.L. Tsai, D. Yanagisawa and K. Nishinari, "General Disposition Strategies of Series Configuration Queueing Systems," <em>IAENG International Journal of Applied Mathematics</em> (2016), 46:3, pp. 317-323.</div>
+        <div class="pub-badge">Ei Compendex</div>
+      </div>
+
+      <div class="pub-item reveal">
+        <div class="pub-num">05</div>
+        <div class="pub-text">Y.L. Tsai, D. Yanagisawa and K. Nishinari, "Disposition Strategies for Open Queueing Networks with Different Service Rates," <em>Engineering Letters</em> (2016), 24(4), pp. 418-428.</div>
+        <div class="pub-badge">Ei Compendex</div>
+      </div>
+
+      <div class="pub-item reveal">
+        <div class="pub-num">06</div>
+        <div class="pub-text">Y.L. Tsai, D. Yanagisawa and K. Nishinari, "General Disposition Strategy for Self-Blocking Queueing System," <em>Lecture Notes in Engineering and Computer Science</em>, IMECS 2017, Hong Kong, pp. 989-992.</div>
+        <div class="pub-badge award">Best Student Paper</div>
+      </div>
+
+      <div class="pub-item reveal">
+        <div class="pub-num">07</div>
+        <div class="pub-text">Y.L. Tsai, D. Yanagisawa and K. Nishinari, "Transient Analysis of a Series Configuration Queueing System," <em>Lecture Notes in Engineering and Computer Science</em>, WCECS 2017, San Francisco, pp. 747-753.</div>
+        <div class="pub-badge">Ei Compendex</div>
+      </div>
+
+      <div class="pub-item reveal">
+        <div class="pub-num">08</div>
+        <div class="pub-text">Y.L. Tsai, "Strategies and Performance Analysis of Series Configuration Queueing Systems with Blocking Phenomena," <em>Ph.D. Dissertation</em>, Research Center for Advanced Science and Technology, The University of Tokyo, March 2018.</div>
+        <div class="pub-badge">Dissertation</div>
+      </div>
+
+      <div class="pub-item reveal">
+        <div class="pub-num">09</div>
+        <div class="pub-text">Y.L. Tsai, "Pricing Virtual Power Purchase Agreement by Monte Carlo Simulations," <em>Invited Speaker at Technical Conference</em>, Japan Energy Summit &amp; Exhibition 2024, Tokyo, June 2024.</div>
+        <div class="pub-badge award">Invited Talk</div>
+      </div>
+
+      <div class="pub-item reveal">
+        <div class="pub-num">10</div>
+        <div class="pub-text">Y.L. Tsai, K. Nishinari, "Optimization of Procurement Strategy for Virtual Power Purchase Agreement Subject to Credit Risk Management," <em>Invited Speaker at Technical Conference</em>, Japan Energy Summit &amp; Exhibition 2025, Tokyo, June 2025.</div>
+        <div class="pub-badge award">Invited Talk</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPEAKING -->
+<section class="speaking" id="speaking">
+  <div class="section-container">
+    <div class="section-label reveal" data-i18n="spk.label">07 — Speaking</div>
+    <h2 class="section-title reveal" data-i18n="spk.title">Conference Appearances</h2>
+
+    <div class="speaking-grid">
+      <div class="speaking-card reveal">
+        <div class="speaking-year">2024</div>
+        <h3 data-i18n="spk.s1.t">Japan Energy Summit &amp; Exhibition 2024</h3>
+        <p data-i18n="spk.s1.d">Invited speaker at the Technical Conference presenting on "Pricing Virtual Power Purchase Agreement by Monte Carlo Simulations" — exploring computational methods for renewable energy contract valuation.</p>
+        <div class="speaking-type" data-i18n="spk.s1.type">Invited Speaker &middot; Tokyo</div>
+      </div>
+
+      <div class="speaking-card reveal reveal-delay-1">
+        <div class="speaking-year">2025</div>
+        <h3 data-i18n="spk.s2.t">Japan Energy Summit &amp; Exhibition 2025</h3>
+        <p data-i18n="spk.s2.d">Invited speaker at the Technical Conference presenting on "Optimization of Procurement Strategy for Virtual Power Purchase Agreement Subject to Credit Risk Management."</p>
+        <div class="speaking-type" data-i18n="spk.s2.type">Invited Speaker &middot; Tokyo</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-container">
+    <div class="section-label reveal" data-i18n="cnt.label">08 — Contact</div>
+    <h2 class="section-title reveal" data-i18n="cnt.title">Get in Touch</h2>
+
+    <div class="contact-grid">
+      <div>
+        <p class="contact-text reveal" data-i18n="cnt.text">
+          Whether you're looking for quantitative solutions for risk management, AI model development, portfolio optimization, or digital transformation — we'd be glad to discuss how algorithm design can drive your business forward.
+        </p>
+
+        <div class="contact-info reveal">
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 4L12 13 2 4"/></svg>
+            </div>
+            <div>
+              <div class="contact-item-label">Email</div>
+              <div class="contact-item-value"><a href="mailto:yuli.tsai@tokyocomputing.jp">yuli.tsai@tokyocomputing.jp</a></div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </div>
+            <div>
+              <div class="contact-item-label">LinkedIn</div>
+              <div class="contact-item-value"><a href="https://www.linkedin.com/in/dr-yuli-tsai-4840b7b3/" target="_blank" rel="noopener">Dr. Yu-Li Tsai</a></div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="contact-item-label" data-i18n="cnt.locLabel">Location</div>
+              <div class="contact-item-value" data-i18n="cnt.locValue">〒151-0053 東京都渋谷区代々木5-34-22</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-map reveal">
+        <img src="tokyo-night.webp" alt="Tokyo" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Tokyo Computing</div>
+  <div class="footer-copy" data-i18n="ftr.copy">&copy; 2020 – 2026 Tokyo Computing. All rights reserved.</div>
+</footer>
+
+<script>
+// ─── i18n Translations ───
+var i18n = {
+  en: {
+    "nav.about":"About","nav.services":"Services","nav.impact":"Impact","nav.founder":"Founder","nav.track":"Track Record","nav.research":"Research","nav.contact":"Contact",
+    "hero.subtitle":"Algorithm Design & Analysis for Business Excellence","hero.cta":"Get in Touch","hero.scroll":"Scroll",
+    "about.label":"01 — About","about.title":"Precision Algorithms<br>for Complex Problems",
+    "about.desc1":"Tokyo Computing provides professional services in algorithm design and analysis for corporations across business operations, business analytics, digital transformation, and sustainability transformation.",
+    "about.desc2":"Founded in 2020 by Dr. Yu-Li Tsai, we bring over a decade of experience from the world's leading professional services firms to deliver mathematically rigorous solutions for real-world challenges.",
+    "about.stat1":"Years of Experience","about.stat2":"Languages Spoken","about.stat3":"Successful Industry Projects","about.kanji":"運籌",
+    "svc.label":"02 — Services","svc.title":"What We Do","svc.desc":"End-to-end quantitative solutions — from upstream strategy to model deployment and operational optimization.",
+    "svc.s1.t":"Computational Optimization & Finance","svc.s1.d":"Portfolio optimization, procurement strategy algorithms, computational finance models, and quantitative investment management frameworks.",
+    "svc.s2.t":"AI & Machine Learning Solutions","svc.s2.d":"Custom AI model development, recommendation engines, RAG systems, predictive analytics, and automated decision-making platforms.",
+    "svc.s3.t":"Quantitative Risk Management","svc.s3.d":"Basel-compliant credit risk modeling (F-IRB/A-IRB), stress testing, market risk assessment, and liquidity risk management for global financial institutions.",
+    "svc.s4.t":"Digital Transformation & Analytics","svc.s4.d":"Business intelligence platforms, automated marketing analytics, customer relationship management systems, and data-driven operational improvements.",
+    "svc.s5.t":"Energy Portfolio Optimization","svc.s5.d":"Monte Carlo simulation for energy production, ETRM analytics platforms, virtual power purchase agreement pricing, and renewable investment risk assessment.",
+    "svc.s6.t":"Data Science Education & Training","svc.s6.d":"Cultivating next-generation interdisciplinary data scientists through customized training programs and professional development lectures.",
+    "ach.label":"03 — Impact","ach.title":"Measurable Results","ach.desc":"Quantified outcomes from our algorithm design and analysis engagements.",
+    "ach.a1":"Business efficiency improvement through automated review systems","ach.a2":"CVR (conversion rate) improvement via marketing analytics optimization","ach.a3":"Annual fixed cost reduction achieved through process optimization","ach.a4":"Scale of procurement strategy optimization algorithms designed","ach.a5":"Portfolio optimization scale for investment management frameworks","ach.a6":"RAG system and recommendation engine development & operation",
+    "fdr.label":"04 — Founder","fdr.title":"Leadership","fdr.name":"Dr. Yu-Li Tsai","fdr.role":"President, Tokyo Computing","fdr.bio":"With over a decade of professional experience, Dr. Yu-Li Tsai specializes in algorithm design and analysis for corporations — bridging advanced mathematical theory (AI, machine learning, operations research, computational statistics, computational optimization) with real-world business challenges. His expertise spans across finance, energy, manufacturing, technology, e-commerce, and supply chain management. Previously at PricewaterhouseCoopers (PwC), he has led engagements in financial risk management, investment management, M&A due diligence, and business analytics.",
+    "fdr.education":"Education","fdr.edu1":"Ph.D. Engineering, The University of Tokyo<br>Prof. Katsuhiro Nishinari Laboratory","fdr.edu2":"M.S. Applied Mathematics, NCHU (Summa Cum Laude)","fdr.positions":"Previous Positions","fdr.pos3":"Mitsubishi Research Institute",
+    "fdr.memberships":"Memberships","fdr.mem1":"ACM — Lifetime Professional Member","fdr.mem2":"Gakushikai — Lifetime Member","fdr.mem3":"UTokyo Alumni Association","fdr.mem4":"UTokyo Foundation — Contributed Member",
+    "fdr.languages":"Languages","fdr.lang1":"Chinese (Mandarin) — Native","fdr.lang2":"Japanese — JLPT N1","fdr.lang3":"English — Professional Working","fdr.lang4":"Taiwanese — Native",
+    "trk.label":"05 — Track Record","trk.title":"Major Engagements","trk.desc":"Selected projects demonstrating our expertise across industries.",
+    "trk.t1.t":"Global Credit Risk Management for Mega-Banks","trk.t1.d":"Assurance and validation of quantitative internal credit risk models (F-IRB and A-IRB) for international Japanese mega-banks, ensuring compliance with Basel II/III regulations.",
+    "trk.t2.t":"Credit Risk for Global Trading Companies","trk.t2.d":"Design and validation of global credit risk internal models for international Japanese general trading companies (Sogo Shosha) and investment companies.",
+    "trk.t3.t":"Cross-Border M&A Risk Due Diligence","trk.t3.d":"Comprehensive risk due diligence for mega-bank cross-border acquisitions, covering market risk, credit risk, stress testing, and risk data management frameworks.",
+    "trk.t4.t":"Energy Portfolio Risk Management","trk.t4.d":"Development of quantitative portfolio optimization and investment risk management frameworks for global Japanese energy companies, including $10B procurement strategy optimization.",
+    "trk.t5.t":"AI & Analytics Platform Development","trk.t5.d":"AI model development for advertisement agencies, retail analytics consulting, and Web3.0 technology companies. Includes 1M+ DAU RAG system and recommendation engine development.",
+    "trk.t6.t":"Energy DX & ETRM Solutions","trk.t6.d":"Digital transformation for the energy industry including VaR for portfolio optimization, EaR for trading activities, procurement strategy optimization, and customized ETRM analytics platforms.",
+    "trk.t7.t":"Quantitative Stress Testing for Mega-Banks","trk.t7.d":"Development and enhancement of quantitative stress testing methodologies for international mega-banks, including advanced time-series analysis and enterprise-wide risk management framework modernization.",
+    "trk.t8.t":"E-Commerce Full-Stack DX Strategy","trk.t8.d":"End-to-end digital transformation for a major e-commerce company: in-house recommendation engine achieving +10% CVR improvement over vendor solutions, demand forecasting, inventory management optimization, and ¥100M+ annual cost reduction.",
+    "trk.t9.t":"Multi-Lingual RAG System for Global Tech","trk.t9.d":"Built a large-scale multi-lingual RAG-based auto-response chat system for a world-leading digital company, covering 10,000+ products across US, European, and Japanese markets with LLM quality tuning and statistical evaluation frameworks.",
+    "trk.t10.t":"Logistics Route Optimization & Cost Analytics","trk.t10.d":"Quantitative transportation analysis system for a major logistics company, optimizing delivery routes and transport costs through mathematical modeling and KPI-driven operational management.",
+    "trk.t11.t":"Retail ERP & Demand Forecasting","trk.t11.d":"SAP ERP implementation and modernization for a Japanese retail company, including demand forecasting model design, inventory management optimization algorithms, data migration support, and operational optimization.",
+    "trk.t12.t":"Battery Charge-Discharge Optimization","trk.t12.d":"Mathematical optimization models for battery system charge-discharge scheduling for a Japanese telecom-energy company, including new business grand design and energy DX strategy formulation.",
+    "trk.t13.t":"Anti-Money Laundering AI Strategy","trk.t13.d":"Strategic grand design for anti-money laundering systems in the financial sector, including AI-powered screening model development, regulatory compliance advisory, and enterprise-wide DX/AI strategy formulation.",
+    "trk.t14.t":"Global SCM & Manufacturing DX","trk.t14.d":"Supply chain management DX strategy for a global IT company and manufacturing DX for a global consulting firm, including workforce-task matching optimization for Sogo Shosha manufacturing operations.",
+    "pub.label":"06 — Research","pub.title":"Academic Publications","pub.desc":"Peer-reviewed research indexed in Ei Compendex.",
+    "spk.label":"07 — Speaking","spk.title":"Conference Appearances",
+    "spk.s1.t":"Japan Energy Summit & Exhibition 2024","spk.s1.d":"Invited speaker at the Technical Conference presenting on \"Pricing Virtual Power Purchase Agreement by Monte Carlo Simulations\" — exploring computational methods for renewable energy contract valuation.","spk.s1.type":"Invited Speaker · Tokyo",
+    "spk.s2.t":"Japan Energy Summit & Exhibition 2025","spk.s2.d":"Invited speaker at the Technical Conference presenting on \"Optimization of Procurement Strategy for Virtual Power Purchase Agreement Subject to Credit Risk Management.\"","spk.s2.type":"Invited Speaker · Tokyo",
+    "cnt.label":"08 — Contact","cnt.title":"Get in Touch","cnt.text":"Whether you're looking for quantitative solutions for risk management, AI model development, portfolio optimization, or digital transformation — we'd be glad to discuss how algorithm design can drive your business forward.",
+    "cnt.locLabel":"Location","cnt.locValue":"〒151-0053 Yoyogi 5-34-22, Shibuya-ku, Tokyo","cnt.mapCity":"Tokyo, Japan",
+    "ftr.copy":"© 2020 – 2026 Tokyo Computing. All rights reserved."
+  },
+  ja: {
+    "nav.about":"会社概要","nav.services":"サービス","nav.impact":"実績","nav.founder":"代表","nav.track":"プロジェクト","nav.research":"研究","nav.contact":"お問い合わせ",
+    "hero.subtitle":"ビジネスの卓越性を実現するアルゴリズム設計・分析","hero.cta":"お問い合わせ","hero.scroll":"スクロール",
+    "about.label":"01 — 会社概要","about.title":"複雑な問題に対する<br>精密なアルゴリズム",
+    "about.desc1":"Tokyo Computingは、事業運営、ビジネスアナリティクス、デジタルトランスフォーメーション、サステナビリティトランスフォーメーションにおけるアルゴリズム設計・分析のプロフェッショナルサービスを提供しています。",
+    "about.desc2":"2020年にDr. Yu-Li Tsaiにより設立。世界をリードするプロフェッショナルサービスファームでの10年以上の経験を活かし、数理的に厳密なソリューションを提供いたします。",
+    "about.stat1":"年以上の実務経験","about.stat2":"言語対応","about.stat3":"産業プロジェクトの実績","about.kanji":"運籌",
+    "svc.label":"02 — サービス","svc.title":"提供サービス","svc.desc":"上流戦略からモデル構築・運用最適化まで、エンドツーエンドの定量的ソリューションを提供いたします。",
+    "svc.s1.t":"計算最適化・ファイナンス","svc.s1.d":"ポートフォリオ最適化、調達戦略アルゴリズム、計算ファイナンスモデル、定量的投資運用フレームワークの設計・開発。",
+    "svc.s2.t":"AI・機械学習ソリューション","svc.s2.d":"カスタムAIモデル開発、レコメンドエンジン、RAGシステム、予測分析、自動意思決定プラットフォームの構築。",
+    "svc.s3.t":"定量的リスク管理","svc.s3.d":"Basel準拠の信用リスクモデリング（F-IRB/A-IRB）、ストレステスト、市場リスク評価、グローバル金融機関向け流動性リスク管理。",
+    "svc.s4.t":"デジタルトランスフォーメーション・アナリティクス","svc.s4.d":"ビジネスインテリジェンスプラットフォーム、マーケティングアナリティクス自動化、CRMシステム、データドリブンな業務改善。",
+    "svc.s5.t":"エネルギーポートフォリオ最適化","svc.s5.d":"エネルギー生産のモンテカルロシミュレーション、ETRM分析プラットフォーム、仮想電力購入契約の価格設定、再生可能エネルギー投資リスク評価。",
+    "svc.s6.t":"データサイエンス教育・研修","svc.s6.d":"カスタマイズされたトレーニングプログラムと専門研修を通じた、次世代の学際的データサイエンティストの育成。",
+    "ach.label":"03 — 実績","ach.title":"定量的成果","ach.desc":"アルゴリズム設計・分析プロジェクトにおける成果指標。",
+    "ach.a1":"自動レビューシステムによる業務効率化","ach.a2":"マーケティングアナリティクス最適化によるCVR改善","ach.a3":"プロセス最適化による年間固定費削減","ach.a4":"調達戦略最適化アルゴリズムの設計規模","ach.a5":"投資運用フレームワークにおけるポートフォリオ最適化規模","ach.a6":"RAGシステム・レコメンドエンジンの開発・運用",
+    "fdr.label":"04 — 代表","fdr.title":"リーダーシップ","fdr.name":"工学博士　蔡裕立","fdr.role":"社長, Tokyo Computing","fdr.bio":"10年以上の実務経験を持つ蔡裕立博士は、企業向けアルゴリズム設計・解析を専門とし、高度な数理理論（人工知能、機械学習、オペレーションズ・リサーチ、計算統計学、計算最適化など）と実際のビジネス課題の橋渡しに取り組んでいます。計算最適化、定量的リスク管理、AI/ML、デジタルトランスフォーメーションの専門知識は、金融、エネルギー、製造業、テクノロジー、Eコマース、サプライチェーン管理に及びます。PricewaterhouseCoopers (PwC)において、金融リスク管理、投資管理、M&Aデューデリジェンス、ビジネスアナリティクス等のプロジェクトをリードしてきました。",
+    "fdr.education":"学歴","fdr.edu1":"工学博士、東京大学<br>西成活裕 教授 研究室","fdr.edu2":"修士（応用数学）、NCHU（首席卒業）","fdr.positions":"職歴","fdr.pos3":"三菱総合研究所",
+    "fdr.memberships":"所属団体","fdr.mem1":"ACM — 終身プロフェッショナル会員","fdr.mem2":"学士会 — 終身会員","fdr.mem3":"東京大学校友会","fdr.mem4":"東京大学基金 — 貢献会員",
+    "fdr.languages":"言語","fdr.lang1":"中国語（普通話）— ネイティブ","fdr.lang2":"日本語 — JLPT N1","fdr.lang3":"英語 — ビジネスレベル","fdr.lang4":"台湾語 — ネイティブ",
+    "trk.label":"05 — プロジェクト","trk.title":"主要プロジェクト","trk.desc":"業界を横断する専門性を示す主要プロジェクト。",
+    "trk.t1.t":"メガバンク向けグローバル信用リスク管理","trk.t1.d":"国際的な日系メガバンクの定量的内部信用リスクモデル（F-IRBおよびA-IRB）の保証・検証。Basel II/III規制への準拠を確保。",
+    "trk.t2.t":"グローバル商社向け信用リスク","trk.t2.d":"国際的な日系総合商社および投資会社のグローバル信用リスク内部モデルの設計・検証。",
+    "trk.t3.t":"クロスボーダーM&Aリスクデューデリジェンス","trk.t3.d":"メガバンクのクロスボーダー買収における包括的リスクデューデリジェンス。市場リスク、信用リスク、ストレステスト、リスクデータ管理フレームワークを網羅。",
+    "trk.t4.t":"エネルギーポートフォリオリスク管理","trk.t4.d":"グローバル日系エネルギー企業向けの定量的ポートフォリオ最適化・投資リスク管理フレームワークの開発。100億ドル規模の調達戦略最適化を含む。",
+    "trk.t5.t":"AI・アナリティクスプラットフォーム開発","trk.t5.d":"広告代理店向けAIモデル開発、リテールアナリティクスコンサルティング、Web3.0テクノロジー企業。100万DAU以上のRAGシステム・レコメンドエンジン開発を含む。",
+    "trk.t6.t":"エネルギーDX・ETRMソリューション","trk.t6.d":"エネルギー業界のデジタルトランスフォーメーション。ポートフォリオ最適化のためのVaR、トレーディング活動のためのEaR、調達戦略最適化、カスタマイズETRM分析プラットフォーム。",
+    "trk.t7.t":"メガバンク向け定量的ストレステスト","trk.t7.d":"国際的メガバンクの定量的ストレステスト手法の開発・高度化。高度な時系列分析と全社的リスク管理フレームワークの近代化を含む。",
+    "trk.t8.t":"ECフルスタックDX戦略","trk.t8.d":"大手EC企業のエンドツーエンドDX：自社レコメンドエンジンでベンダーソリューション比+10% CVR改善、需要予測、在庫管理最適化、年間1億円以上のコスト削減を実現。",
+    "trk.t9.t":"グローバルテック向け多言語RAGシステム","trk.t9.d":"世界的デジタル企業向けの大規模多言語RAGベース自動応答チャットシステムの構築。米国・欧州・日本市場にわたる1万点以上の製品をカバーし、LLM品質チューニングと統計的評価フレームワークを実装。",
+    "trk.t10.t":"物流ルート最適化・コスト分析","trk.t10.d":"大手物流企業向けの定量的輸送分析システム。数理モデリングとKPIドリブンの運用管理による配送ルートと輸送コストの最適化。",
+    "trk.t11.t":"リテールERP・需要予測","trk.t11.d":"日系小売企業向けSAP ERP導入・近代化。需要予測モデル設計、在庫管理最適化アルゴリズム、データ移行支援、業務最適化を含む。",
+    "trk.t12.t":"蓄電池充放電最適化","trk.t12.d":"日系通信・エネルギー企業向けの蓄電池充放電スケジューリングの数理最適化モデル。新規事業グランドデザインとエネルギーDX戦略策定を含む。",
+    "trk.t13.t":"アンチマネーロンダリングAI戦略","trk.t13.d":"金融セクターにおけるアンチマネーロンダリングシステムの戦略的グランドデザイン。AI活用スクリーニングモデル開発、規制コンプライアンスアドバイザリー、全社的DX/AI戦略策定を含む。",
+    "trk.t14.t":"グローバルSCM・製造DX","trk.t14.d":"グローバルIT企業向けSCM DX戦略およびグローバルコンサルティングファーム向け製造DX。総合商社の製造オペレーションにおけるワークフォース・タスクマッチング最適化を含む。",
+    "pub.label":"06 — 研究","pub.title":"学術論文","pub.desc":"Ei Compendex収録の査読付き研究論文。",
+    "spk.label":"07 — 講演","spk.title":"カンファレンス登壇",
+    "spk.s1.t":"Japan Energy Summit & Exhibition 2024","spk.s1.d":"テクニカルカンファレンスにて「モンテカルロシミュレーションによる仮想電力購入契約の価格設定」をテーマに招待講演。再生可能エネルギー契約評価の計算手法を探究。","spk.s1.type":"招待講演 · 東京",
+    "spk.s2.t":"Japan Energy Summit & Exhibition 2025","spk.s2.d":"テクニカルカンファレンスにて「信用リスク管理を考慮した仮想電力購入契約の調達戦略最適化」をテーマに招待講演。","spk.s2.type":"招待講演 · 東京",
+    "cnt.label":"08 — お問い合わせ","cnt.title":"お問い合わせ","cnt.text":"リスク管理、AIモデル開発、ポートフォリオ最適化、デジタルトランスフォーメーションなどの定量的ソリューションをお探しでしたら、アルゴリズム設計がビジネスの成長にどのように貢献できるか、ぜひご相談ください。",
+    "cnt.locLabel":"所在地","cnt.locValue":"〒151-0053 東京都渋谷区代々木5-34-22","cnt.mapCity":"東京",
+    "ftr.copy":"© 2020 – 2026 Tokyo Computing. All rights reserved."
+  },
+  zh: {
+    "nav.about":"關於我們","nav.services":"服務項目","nav.impact":"成果","nav.founder":"創辦人","nav.track":"專案實績","nav.research":"研究","nav.contact":"聯繫我們",
+    "hero.subtitle":"卓越商業的演算法設計與分析","hero.cta":"聯繫我們","hero.scroll":"下滑瀏覽",
+    "about.label":"01 — 關於我們","about.title":"精準演算法<br>解決複雜問題",
+    "about.desc1":"Tokyo Computing 為企業提供演算法設計與分析的專業服務，涵蓋業務營運、商業分析、數位轉型及永續轉型。",
+    "about.desc2":"由蔡裕立博士於 2020 年創立，我們匯集世界頂尖專業服務公司超過十年的實務經驗，為現實世界的挑戰提供應用數學/最佳化演算法嚴謹的解決方案。",
+    "about.stat1":"年以上實務經驗","about.stat2":"種語言能力","about.stat3":"成功產業專案","about.kanji":"運籌",
+    "svc.label":"02 — 服務項目","svc.title":"我們的服務","svc.desc":"從上游策略到模型部署與營運最適化，提供端到端的量化解決方案。",
+    "svc.s1.t":"計算最適化與金融","svc.s1.d":"投資組合最適化、採購策略演算法、計算金融模型、量化投資管理框架。",
+    "svc.s2.t":"AI 與機器學習解決方案","svc.s2.d":"客製化 AI 模型開發、推薦引擎、RAG 系統、預測分析、自動化決策平台。",
+    "svc.s3.t":"量化風險管理","svc.s3.d":"符合 Basel 規範的信用風險建模（F-IRB/A-IRB）、壓力測試、市場風險評估、全球金融機構流動性風險管理。",
+    "svc.s4.t":"數位轉型與分析","svc.s4.d":"商業智慧平台、自動化行銷分析、客戶關係管理系統、數據驅動的營運改善。",
+    "svc.s5.t":"能源投資組合最適化","svc.s5.d":"能源生產的蒙地卡羅模擬、ETRM 分析平台、虛擬電力購買協議定價、再生能源投資風險評估。",
+    "svc.s6.t":"資料科學教育與培訓","svc.s6.d":"透過客製化培訓課程與專業發展講座，培育下一代跨領域資料科學家。",
+    "ach.label":"03 — 成果","ach.title":"可量化的成果","ach.desc":"演算法設計與分析專案的量化成果指標。",
+    "ach.a1":"透過自動化審查系統實現的業務效率提升","ach.a2":"透過行銷分析最適化實現的 CVR 提升","ach.a3":"透過流程最適化實現的年度固定成本削減","ach.a4":"採購策略最適化演算法的設計規模","ach.a5":"投資管理框架的投資組合最適化規模","ach.a6":"RAG 系統與推薦引擎的開發及營運",
+    "fdr.label":"04 — 創辦人","fdr.title":"領導團隊","fdr.name":"工學博士　蔡裕立","fdr.role":"社長, Tokyo Computing","fdr.bio":"擁有超過十年專業經驗的蔡裕立博士，專精於企業演算法設計與分析，致力於將高等數學理論（人工智慧、機器學習、作業研究、計算統計學、計算最適化等）與實際商業挑戰相結合。其專業領域涵蓋計算最適化、量化風險管理、AI/ML 與數位轉型，橫跨金融、能源、製造業、科技、電子商務及供應鏈管理等產業。曾任職於 PricewaterhouseCoopers (PwC)，主導金融風險管理、投資管理、併購盡職調查及商業分析等專案。",
+    "fdr.education":"學歷","fdr.edu1":"工學博士、東京大學<br>西成活裕 教授 研究室","fdr.edu2":"理學碩士（應用數學）、國立中興大學（最優等畢業）","fdr.positions":"經歷","fdr.pos3":"三菱總合研究所",
+    "fdr.memberships":"會員資格","fdr.mem1":"ACM — 終身專業會員","fdr.mem2":"學士會 — 終身會員","fdr.mem3":"東京大學校友會","fdr.mem4":"東京大學基金 — 貢獻會員",
+    "fdr.languages":"語言能力","fdr.lang1":"中文（普通話）— 母語","fdr.lang2":"日語 — JLPT N1","fdr.lang3":"英語 — 商務工作級","fdr.lang4":"台語 — 母語",
+    "trk.label":"05 — 專案實績","trk.title":"重要專案","trk.desc":"精選跨產業專案，展示我們的專業能力。",
+    "trk.t1.t":"大型銀行全球信用風險管理","trk.t1.d":"為國際日系大型銀行的量化內部信用風險模型（F-IRB 及 A-IRB）進行保證與驗證，確保符合 Basel II/III 法規。",
+    "trk.t2.t":"全球貿易公司信用風險","trk.t2.d":"為國際日系綜合商社及投資公司設計與驗證全球信用風險內部模型。",
+    "trk.t3.t":"跨國併購風險盡職調查","trk.t3.d":"為大型銀行跨國併購進行全面性風險盡職調查，涵蓋市場風險、信用風險、壓力測試及風險資料管理框架。",
+    "trk.t4.t":"能源投資組合風險管理","trk.t4.d":"為全球日系能源企業開發量化投資組合最適化與投資風險管理框架，包含 100 億美元規模的採購策略最適化。",
+    "trk.t5.t":"AI 與分析平台開發","trk.t5.d":"為廣告代理商開發 AI 模型、零售分析顧問服務及 Web3.0 科技公司。包含百萬 DAU 以上的 RAG 系統與推薦引擎開發。",
+    "trk.t6.t":"能源 DX 與 ETRM 解決方案","trk.t6.d":"能源產業的數位轉型，包含投資組合最適化的 VaR、交易活動的 EaR、採購策略最適化、客製化 ETRM 分析平台。",
+    "trk.t7.t":"大型銀行定量壓力測試","trk.t7.d":"國際大型銀行定量壓力測試方法論的開發與強化，包含先進時間序列分析及全行風險管理框架的現代化。",
+    "trk.t8.t":"電商全端 DX 策略","trk.t8.d":"大型電商企業的端到端數位轉型：自建推薦引擎較供應商方案實現 +10% CVR 提升、需求預測、庫存管理最適化、年度超過一億日圓的成本削減。",
+    "trk.t9.t":"全球科技公司多語言 RAG 系統","trk.t9.d":"為世界領先數位企業打造大規模多語言 RAG 自動回覆聊天系統，涵蓋美國、歐洲及日本市場超過一萬件產品，並實施 LLM 品質調校與統計評估框架。",
+    "trk.t10.t":"物流路線最適化與成本分析","trk.t10.d":"為大型物流企業開發定量運輸分析系統，透過數學建模與 KPI 驅動的營運管理最適化配送路線與運輸成本。",
+    "trk.t11.t":"零售 ERP 與需求預測","trk.t11.d":"日系零售企業 SAP ERP 導入與現代化，包含需求預測模型設計、庫存管理最適化演算法、資料遷移支援及營運最適化。",
+    "trk.t12.t":"蓄電池充放電最適化","trk.t12.d":"為日系電信能源企業開發蓄電池充放電排程的數學最適化模型，包含新事業宏觀設計與能源 DX 策略制定。",
+    "trk.t13.t":"反洗錢 AI 策略","trk.t13.d":"金融業反洗錢系統的策略性宏觀設計，包含 AI 驅動篩查模型開發、法規遵循顧問服務、全企業 DX/AI 策略制定。",
+    "trk.t14.t":"全球 SCM 與製造 DX","trk.t14.d":"全球 IT 企業的供應鏈管理 DX 策略，以及全球顧問公司的製造 DX，包含綜合商社製造營運的人力任務匹配最適化。",
+    "pub.label":"06 — 研究","pub.title":"學術論文","pub.desc":"收錄於 Ei Compendex 的同儕審查研究論文。",
+    "spk.label":"07 — 演講","spk.title":"研討會出席",
+    "spk.s1.t":"Japan Energy Summit & Exhibition 2024","spk.s1.d":"於技術研討會發表「以蒙地卡羅模擬法定價虛擬電力購買協議」主題演講，探索再生能源合約評價的計算方法。","spk.s1.type":"受邀演講 · 東京",
+    "spk.s2.t":"Japan Energy Summit & Exhibition 2025","spk.s2.d":"於技術研討會發表「考量信用風險管理之虛擬電力購買協議採購策略最適化」主題演講。","spk.s2.type":"受邀演講 · 東京",
+    "cnt.label":"08 — 聯繫我們","cnt.title":"與我們聯繫","cnt.text":"無論您在尋找風險管理、AI 模型開發、投資組合最適化或數位轉型的量化解決方案，我們都很樂意與您討論演算法設計如何驅動您的業務成長。",
+    "cnt.locLabel":"地址","cnt.locValue":"〒151-0053 東京都澀谷區代代木5-34-22","cnt.mapCity":"東京",
+    "ftr.copy":"© 2020 – 2026 Tokyo Computing. 版權所有。"
+  },
+  de: {
+    "nav.about":"Über uns","nav.services":"Leistungen","nav.impact":"Ergebnisse","nav.founder":"Gründer","nav.track":"Projekte","nav.research":"Forschung","nav.contact":"Kontakt",
+    "hero.subtitle":"Algorithmendesign & Analyse für unternehmerische Exzellenz","hero.cta":"Kontakt aufnehmen","hero.scroll":"Scrollen",
+    "about.label":"01 — Über uns","about.title":"Präzise Algorithmen für<br>komplexe Herausforderungen",
+    "about.desc1":"Tokyo Computing bietet professionelle Dienstleistungen im Bereich Algorithmendesign und -analyse für Unternehmen — in den Bereichen Geschäftsprozesse, Business Analytics, digitale Transformation und Nachhaltigkeitstransformation.",
+    "about.desc2":"2020 von Dr. Yu-Li Tsai gegründet, bringen wir über ein Jahrzehnt Erfahrung aus weltweit führenden Professional-Services-Firmen ein, um mathematisch fundierte Lösungen für reale Herausforderungen zu liefern.",
+    "about.stat1":"Jahre Berufserfahrung","about.stat2":"Sprachen","about.stat3":"Erfolgreiche Industrieprojekte","about.kanji":"運籌",
+    "svc.label":"02 — Leistungen","svc.title":"Unsere Leistungen","svc.desc":"End-to-End quantitative Lösungen — von der Strategieentwicklung bis zur Modellimplementierung und operativen Optimierung.",
+    "svc.s1.t":"Mathematische Optimierung & Finance","svc.s1.d":"Portfoliooptimierung, Beschaffungsstrategiealgorithmen, Computational-Finance-Modelle und quantitative Investment-Management-Frameworks.",
+    "svc.s2.t":"KI- & Machine-Learning-Lösungen","svc.s2.d":"Individuelle KI-Modellentwicklung, Empfehlungssysteme, RAG-Systeme, Predictive Analytics und automatisierte Entscheidungsplattformen.",
+    "svc.s3.t":"Quantitatives Risikomanagement","svc.s3.d":"Basel-konforme Kreditrisikomodellierung (F-IRB/A-IRB), Stresstests, Marktrisikobeurteilung und Liquiditätsrisikomanagement für globale Finanzinstitute.",
+    "svc.s4.t":"Digitale Transformation & Analytics","svc.s4.d":"Business-Intelligence-Plattformen, automatisierte Marketing-Analytics, CRM-Systeme und datengetriebene operative Verbesserungen.",
+    "svc.s5.t":"Energieportfolio-Optimierung","svc.s5.d":"Monte-Carlo-Simulation für Energieerzeugung, ETRM-Analyseplattformen, Preisgestaltung virtueller Stromkaufverträge und Risikobewertung erneuerbarer Investitionen.",
+    "svc.s6.t":"Data-Science-Ausbildung & Training","svc.s6.d":"Ausbildung interdisziplinärer Data Scientists der nächsten Generation durch maßgeschneiderte Trainingsprogramme und Fachvorträge.",
+    "ach.label":"03 — Ergebnisse","ach.title":"Messbare Resultate","ach.desc":"Quantifizierte Ergebnisse aus unseren Algorithmendesign- und Analyseprojekten.",
+    "ach.a1":"Effizienzsteigerung durch automatisierte Prüfsysteme","ach.a2":"CVR-Verbesserung durch Optimierung der Marketing-Analytics","ach.a3":"Jährliche Fixkostenreduktion durch Prozessoptimierung","ach.a4":"Auslegung von Beschaffungsstrategieoptimierungs-Algorithmen","ach.a5":"Portfoliooptimierung im Investment-Management","ach.a6":"Entwicklung & Betrieb von RAG-Systemen und Empfehlungssystemen",
+    "fdr.label":"04 — Gründer","fdr.title":"Führung","fdr.name":"Dr. Yu-Li Tsai","fdr.role":"Geschäftsführer, Tokyo Computing","fdr.bio":"Mit über einem Jahrzehnt Berufserfahrung ist Dr. Yu-Li Tsai auf Algorithmendesign und -analyse für Unternehmen spezialisiert — er verbindet fortgeschrittene mathematische Theorie (Künstliche Intelligenz, Machine Learning, Operations Research, Computational Statistics, mathematische Optimierung) mit realen geschäftlichen Herausforderungen. Seine Expertise erstreckt sich über Finanzwesen, Energie, Fertigung, Technologie, E-Commerce und Supply-Chain-Management. Bei PricewaterhouseCoopers (PwC) leitete er Projekte in den Bereichen Finanzrisikomanagement, Investmentmanagement, M&A-Due-Diligence und Business Analytics.",
+    "fdr.education":"Ausbildung","fdr.edu1":"Dr.-Ing., The University of Tokyo<br>Prof. Katsuhiro Nishinari Laboratory","fdr.edu2":"M.Sc. Angewandte Mathematik, NCHU (Summa Cum Laude)","fdr.positions":"Frühere Positionen","fdr.pos3":"Mitsubishi Research Institute",
+    "fdr.memberships":"Mitgliedschaften","fdr.mem1":"ACM — Lebenslanges Mitglied (Professional)","fdr.mem2":"Gakushikai — Lebenslanges Mitglied","fdr.mem3":"UTokyo Alumni Association","fdr.mem4":"UTokyo Foundation — Fördermitglied",
+    "fdr.languages":"Sprachen","fdr.lang1":"Chinesisch (Mandarin) — Muttersprache","fdr.lang2":"Japanisch — JLPT N1","fdr.lang3":"Englisch — Beruflich fließend","fdr.lang4":"Taiwanesisch — Muttersprache",
+    "trk.label":"05 — Projekte","trk.title":"Ausgewählte Projekte","trk.desc":"Referenzprojekte, die unsere branchenübergreifende Expertise belegen.",
+    "trk.t1.t":"Globales Kreditrisikomanagement für Großbanken","trk.t1.d":"Prüfung und Validierung quantitativer interner Kreditrisikomodelle (F-IRB und A-IRB) für internationale japanische Großbanken mit Sicherstellung der Basel-II/III-Konformität.",
+    "trk.t2.t":"Kreditrisiko für globale Handelsunternehmen","trk.t2.d":"Entwicklung und Validierung globaler interner Kreditrisikomodelle für internationale japanische Handelshäuser (Sogo Shosha) und Investmentgesellschaften.",
+    "trk.t3.t":"Grenzüberschreitende M&A-Risiko-Due-Diligence","trk.t3.d":"Umfassende Risiko-Due-Diligence für grenzüberschreitende Akquisitionen von Großbanken — Marktrisiko, Kreditrisiko, Stresstests und Risikodatenmanagement-Frameworks.",
+    "trk.t4.t":"Energieportfolio-Risikomanagement","trk.t4.d":"Entwicklung quantitativer Portfoliooptimierungs- und Investitionsrisikomanagement-Frameworks für globale japanische Energieunternehmen, einschließlich Beschaffungsstrategieoptimierung im Umfang von 10 Mrd. USD.",
+    "trk.t5.t":"KI- & Analytics-Plattformentwicklung","trk.t5.d":"KI-Modellentwicklung für Werbeagenturen, Retail-Analytics-Beratung und Web3.0-Technologieunternehmen. Einschließlich RAG-System und Empfehlungssystem mit über 1 Mio. DAU.",
+    "trk.t6.t":"Energie-DX & ETRM-Lösungen","trk.t6.d":"Digitale Transformation der Energiebranche: VaR für Portfoliooptimierung, EaR für Handelsaktivitäten, Beschaffungsstrategieoptimierung und maßgeschneiderte ETRM-Analyseplattformen.",
+    "trk.t7.t":"Quantitative Stresstests für Großbanken","trk.t7.d":"Entwicklung und Weiterentwicklung quantitativer Stresstest-Methoden für internationale Großbanken, einschließlich fortgeschrittener Zeitreihenanalyse und Modernisierung unternehmensweiter Risikomanagement-Frameworks.",
+    "trk.t8.t":"E-Commerce-Full-Stack-DX-Strategie","trk.t8.d":"End-to-End digitale Transformation für ein führendes E-Commerce-Unternehmen: hauseigenes Empfehlungssystem mit +10 % CVR-Verbesserung gegenüber Drittanbieterlösungen, Nachfrageprognose, Bestandsoptimierung und über 100 Mio. ¥ jährliche Kosteneinsparung.",
+    "trk.t9.t":"Mehrsprachiges RAG-System für globalen Technologiekonzern","trk.t9.d":"Aufbau eines groß angelegten mehrsprachigen RAG-basierten Auto-Response-Chatsystems für ein weltweit führendes Digitalunternehmen — über 10.000 Produkte in den USA, Europa und Japan, mit LLM-Qualitätsoptimierung und statistischen Bewertungs-Frameworks.",
+    "trk.t10.t":"Logistik-Routenoptimierung & Kostenanalyse","trk.t10.d":"Quantitatives Transportanalysesystem für ein großes Logistikunternehmen — Optimierung von Lieferwegen und Transportkosten durch mathematische Modellierung und KPI-gesteuerte Betriebsführung.",
+    "trk.t11.t":"Retail-ERP & Nachfrageprognose","trk.t11.d":"SAP-ERP-Einführung und -Modernisierung für ein japanisches Einzelhandelsunternehmen, einschließlich Nachfrageprognosemodell, Bestandsoptimierungsalgorithmen, Datenmigration und operativer Optimierung.",
+    "trk.t12.t":"Batterie-Lade-/Entladeoptimierung","trk.t12.d":"Mathematische Optimierungsmodelle für die Lade-/Entladeplanung von Batteriesystemen eines japanischen Telekommunikations- und Energieunternehmens, einschließlich Geschäftsfeldentwicklung und Energie-DX-Strategie.",
+    "trk.t13.t":"Anti-Geldwäsche-KI-Strategie","trk.t13.d":"Strategisches Gesamtkonzept für Anti-Geldwäsche-Systeme im Finanzsektor: KI-gestützte Screening-Modellentwicklung, regulatorische Compliance-Beratung und unternehmensweite DX/KI-Strategieentwicklung.",
+    "trk.t14.t":"Globales SCM & Fertigungs-DX","trk.t14.d":"Supply-Chain-Management-DX-Strategie für ein globales IT-Unternehmen und Fertigungs-DX für eine globale Beratungsfirma, einschließlich Workforce-Task-Matching-Optimierung für Sogo-Shosha-Fertigungsbetriebe.",
+    "pub.label":"06 — Forschung","pub.title":"Akademische Publikationen","pub.desc":"Begutachtete Forschungsarbeiten, indexiert in Ei Compendex.",
+    "spk.label":"07 — Vorträge","spk.title":"Konferenzauftritte",
+    "spk.s1.t":"Japan Energy Summit & Exhibition 2024","spk.s1.d":"Eingeladener Redner auf der Technical Conference mit dem Vortrag \"Pricing Virtual Power Purchase Agreement by Monte Carlo Simulations\" — Erforschung rechnerischer Methoden zur Bewertung erneuerbarer Energieverträge.","spk.s1.type":"Eingeladener Redner · Tokio",
+    "spk.s2.t":"Japan Energy Summit & Exhibition 2025","spk.s2.d":"Eingeladener Redner auf der Technical Conference mit dem Vortrag \"Optimization of Procurement Strategy for Virtual Power Purchase Agreement Subject to Credit Risk Management.\"","spk.s2.type":"Eingeladener Redner · Tokio",
+    "cnt.label":"08 — Kontakt","cnt.title":"Kontaktieren Sie uns","cnt.text":"Ob quantitative Lösungen für Risikomanagement, KI-Modellentwicklung, Portfoliooptimierung oder digitale Transformation — wir freuen uns darauf, mit Ihnen zu besprechen, wie Algorithmendesign Ihr Unternehmen voranbringen kann.",
+    "cnt.locLabel":"Standort","cnt.locValue":"〒151-0053 Yoyogi 5-34-22, Shibuya-ku, Tokio","cnt.mapCity":"Tokio, Japan",
+    "ftr.copy":"© 2020 – 2026 Tokyo Computing. Alle Rechte vorbehalten."
+  }
+};
+
+function switchLang(lang) {
+  var texts = i18n[lang];
+  if (!texts) return;
+  document.querySelectorAll('[data-i18n]').forEach(function(el) {
+    var key = el.getAttribute('data-i18n');
+    if (texts[key] !== undefined) {
+      if (el.hasAttribute('data-i18n-html') || texts[key].indexOf('<br>') !== -1) {
+        el.innerHTML = texts[key];
+      } else {
+        el.textContent = texts[key];
+      }
+    }
+  });
+  document.querySelectorAll('.lang-btn').forEach(function(btn) { btn.classList.remove('active'); });
+  var map = { en: 0, ja: 1, zh: 2, de: 3 };
+  document.querySelectorAll('.lang-btn')[map[lang]].classList.add('active');
+  var htmlMap = { en: 'en', ja: 'ja', zh: 'zh-Hant', de: 'de' };
+  document.documentElement.lang = htmlMap[lang];
+  try { localStorage.setItem('tc-lang', lang); } catch(e) {}
+}
+
+// restore saved language
+(function() {
+  try {
+    var saved = localStorage.getItem('tc-lang');
+    if (saved && i18n[saved]) switchLang(saved);
+  } catch(e) {}
+})();
+
+// ─── Hero Canvas: Algorithmic Grid ───
+(function() {
+  const canvas = document.getElementById('heroCanvas');
+  const ctx = canvas.getContext('2d');
+  let w, h, nodes = [], mouse = { x: -1000, y: -1000 };
+
+  function resize() {
+    w = canvas.width = canvas.offsetWidth;
+    h = canvas.height = canvas.offsetHeight;
+    initNodes();
+  }
+
+  function initNodes() {
+    nodes = [];
+    const spacing = 60;
+    const cols = Math.ceil(w / spacing) + 2;
+    const rows = Math.ceil(h / spacing) + 2;
+    for (let i = 0; i < cols; i++) {
+      for (let j = 0; j < rows; j++) {
+        nodes.push({
+          x: i * spacing,
+          y: j * spacing,
+          ox: i * spacing,
+          oy: j * spacing,
+          vx: 0,
+          vy: 0
+        });
+      }
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    const gold = [138, 109, 43];
+
+    nodes.forEach(n => {
+      const dx = mouse.x - n.ox;
+      const dy = mouse.y - n.oy;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      const maxDist = 200;
+
+      if (dist < maxDist) {
+        const force = (1 - dist / maxDist) * 12;
+        n.vx += (dx / dist) * force * 0.02;
+        n.vy += (dy / dist) * force * 0.02;
+      }
+
+      n.vx += (n.ox - n.x) * 0.03;
+      n.vy += (n.oy - n.y) * 0.03;
+      n.vx *= 0.92;
+      n.vy *= 0.92;
+      n.x += n.vx;
+      n.y += n.vy;
+    });
+
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const a = nodes[i], b = nodes[j];
+        const dx = a.x - b.x, dy = a.y - b.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 80) {
+          const alpha = (1 - dist / 80) * 0.08;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.strokeStyle = `rgba(${gold[0]},${gold[1]},${gold[2]},${alpha})`;
+          ctx.lineWidth = 0.5;
+          ctx.stroke();
+        }
+      }
+    }
+
+    nodes.forEach(n => {
+      const dx = mouse.x - n.x;
+      const dy = mouse.y - n.y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      const alpha = dist < 200 ? 0.15 + (1 - dist / 200) * 0.35 : 0.08;
+      const radius = dist < 200 ? 1.5 + (1 - dist / 200) * 1.5 : 1;
+
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, radius, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${gold[0]},${gold[1]},${gold[2]},${alpha})`;
+      ctx.fill();
+    });
+
+    requestAnimationFrame(draw);
+  }
+
+  canvas.addEventListener('mousemove', e => {
+    const rect = canvas.getBoundingClientRect();
+    mouse.x = e.clientX - rect.left;
+    mouse.y = e.clientY - rect.top;
+  });
+
+  canvas.addEventListener('mouseleave', () => {
+    mouse.x = -1000;
+    mouse.y = -1000;
+  });
+
+  window.addEventListener('resize', resize);
+  resize();
+  draw();
+})();
+
+// ─── Scroll Reveal ───
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+reveals.forEach(el => observer.observe(el));
+
+// ─── Nav Scroll ───
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ─── Hamburger ───
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('open');
+  });
+});
+</script>
+
+</body>
+</html>
