@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tokyo Computing — 会社紹介</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500;700&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0906;--ink:#f2f0e8;--mute:#8a8678;--acc:#c4a35a;--gold:#8a6d2b;--gold-bright:#d4b96a;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden}
+body{font:400 16px/1.6 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;user-select:none;-webkit-user-select:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#cv{position:fixed;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.2s}
+#cv.on{opacity:1}
+#paper{position:fixed;inset:0;background:#faf8f2;transition:opacity 1.4s .3s}
+#paper.gone{opacity:0}
+#st{position:fixed;inset:0;display:grid;place-items:center;padding:7vh 8vw;cursor:pointer}
+.sl{width:min(1100px,100%);transition:opacity .6s,filter .6s}
+.sl.out{opacity:0;filter:blur(8px)}
+.r{opacity:0;transform:translateY(14px);filter:blur(6px);animation:in 1.4s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d,0s)}
+@keyframes in{to{opacity:1;transform:none;filter:none}}
+.k{font:400 clamp(13px,1.4vw,17px)/1.6 "Cormorant Garamond",serif;color:var(--mute);letter-spacing:.12em;text-transform:uppercase;margin:0 0 1.2em}
+.h{font-weight:300;font-size:clamp(28px,5.2vw,66px);line-height:1.25;margin:0;text-wrap:balance;letter-spacing:.02em;font-family:"Noto Sans JP","Hiragino Sans",sans-serif}
+.h b{font-weight:700;color:var(--acc)}
+.n{font:300 clamp(60px,14vw,200px)/1 "Cormorant Garamond",serif;letter-spacing:-.02em;margin:0;white-space:nowrap;color:var(--gold-bright)}
+.n small{font:700 .3em "Noto Sans JP",sans-serif;letter-spacing:0;margin-left:.1em;color:var(--ink)}
+.c{font-size:clamp(15px,1.7vw,21px);color:#c0bba8;margin:1.4em 0 0;max-width:36em;line-height:1.8}
+.dot{display:inline-block;width:.5em;height:.5em;background:var(--acc);border-radius:50%;margin-right:.6em;vertical-align:.08em}
+.em{color:var(--acc);font-weight:700}
+.g6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4vh 3vw;margin-top:2.2em}
+.g6 div{border-top:1px solid rgba(196,163,90,.25);padding-top:.8em;font-size:clamp(15px,1.7vw,21px);font-weight:700}
+.g6 span{display:block;font-weight:400;font-size:.68em;color:var(--mute);margin-top:.3em}
+.mq{overflow:hidden;margin-top:2.6em;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mq div{display:flex;gap:3em;white-space:nowrap;width:max-content;animation:mq 34s linear infinite;font-size:clamp(15px,1.7vw,21px);color:#d6d0be}
+.mq b{color:var(--acc);font-weight:400}
+@keyframes mq{to{transform:translateX(-50%)}}
+.tech{margin-top:2.4em;font:600 clamp(11px,1.15vw,14px) "DM Sans",sans-serif;color:var(--mute);letter-spacing:.05em}
+.nm{font:300 clamp(36px,6vw,76px)/1.1 "Cormorant Garamond",serif;margin:0;letter-spacing:.02em;color:var(--gold-bright)}
+.cv{list-style:none;padding:0;margin:1.8em 0 0;font-size:clamp(15px,1.7vw,21px);color:#c0bba8}
+.cv li{padding:.35em 0;border-top:1px solid rgba(196,163,90,.15)}
+.sub{font-size:clamp(13px,1.3vw,16px);color:var(--mute);margin-top:2em}
+@media(max-width:700px){.g6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div id="paper"></div><canvas id="cv"></canvas><main id="st"></main>
+
+<style>
+.tpl{position:fixed;inset:0;color:#3a3426;font-family:"DM Sans",Arial,sans-serif;padding:0 8vw 5vh;display:flex;flex-direction:column}
+.tpl .bar{height:12px;background:var(--gold);margin:0 -8vw 9vh}
+.tpl .lg{font:600 14px "DM Sans",sans-serif;color:var(--gold);letter-spacing:.12em;text-transform:uppercase}
+.tpl h1{font:600 clamp(30px,4.6vw,58px)/1.3 "Cormorant Garamond",serif;color:var(--gold);margin:5vh 0 .3em -.2em;padding:.05em .2em;position:relative;align-self:flex-start;min-height:1.3em}
+.tpl h2{font-size:clamp(15px,1.8vw,22px);color:#8a7e6a;font-weight:400;margin:0 0 6vh}
+.tpl ul{font-size:clamp(15px,1.8vw,22px);line-height:2.1;margin:0;padding-left:1.3em;color:#5a5040}
+.tpl .ft{margin-top:auto;display:flex;justify-content:space-between;font-size:13px;color:#a09880;border-top:1px solid #d4c8a8;padding-top:.8em}
+.sel{outline:1.5px solid var(--acc)}
+.sel i{position:absolute;width:9px;height:9px;background:#faf8f2;border:1.5px solid var(--acc)}
+.caret::after{content:"";display:inline-block;width:3px;height:.95em;background:var(--gold);margin-left:3px;vertical-align:-.08em;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.fall{transition:transform 1.7s cubic-bezier(.55,0,.8,.3),opacity 1.5s;opacity:0}
+</style>
+
+<style>
+#pg{position:fixed;left:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--acc));width:0;z-index:3}
+#hud{position:fixed;right:12px;bottom:8px;font:600 12px "DM Sans",sans-serif;color:#fff;mix-blend-mode:difference;display:flex;gap:2px;align-items:center;z-index:3;opacity:.55}
+#hud button{all:unset;cursor:pointer;min-width:36px;min-height:36px;display:grid;place-items:center;font-size:14px}
+#hud button:focus-visible{outline:1px solid #fff}
+</style>
+<div id="pg"></div>
+<div id="hud"><button id="bp" aria-label="前へ">←</button><span id="ct">1 / 13</span><button id="bpl" aria-label="一時停止">❚❚</button><button id="bn" aria-label="次へ">→</button></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const st=$('#st'),cv=$('#cv'),paper=$('#paper'),pg=$('#pg'),ct=$('#ct'),bpl=$('#bpl');
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+const TPL=`<div class="tpl"><div class="bar f"></div><div class="lg f">Tokyo Computing</div>
+<h1 id="tt" class="f"><span id="tx">会社紹介資料</span></h1><h2 class="f">Tokyo Computing　2026年度版</h2>
+<ul><li class="f">会社概要</li><li class="f">サービス紹介</li><li class="f">導入実績</li><li class="f">お問い合わせ</li></ul>
+<div class="ft f"><span>Confidential</span><span>1 / 24</span></div></div>`;
+
+const S=[
+{bg:'terrain',d:15,tpl:1},
+{bg:'terrain',d:12,h:`<p class="h r" style="font-weight:300">毎日、無数の経営判断が下されている。</p>
+<p class="h r" style="--d:2.6s;margin-top:.7em">その多くは、いまも<br>経験と勘に頼っている。</p>`},
+{bg:'converge',d:14,h:`<p class="h r" style="font-weight:300">私たちは、それを</p><p class="h r" style="--d:1.6s"><b>計算</b>に変える。</p>
+<p class="r" style="--d:4.2s;margin:2.6em 0 0;font:300 clamp(20px,2.6vw,32px) 'Cormorant Garamond',serif;color:var(--gold-bright);letter-spacing:.08em"><span class="dot"></span>Tokyo Computing</p>
+<p class="c r" style="--d:4.8s;margin-top:.3em">Algorithm Design & Analysis for Business Excellence</p>`},
+{bg:'terrain',d:11,h:`<p class="k r"><span class="dot"></span>Portfolio Optimization Scale</p>
+<p class="n r" style="--d:.3s"><span data-to="2000">0</span><small>億円</small></p>
+<p class="c r" style="--d:2.6s">モンテカルロ・シミュレーションと数理最適化で、<br>リスクとリターンを同時に設計する。</p>`},
+{bg:'converge',d:11,h:`<p class="k r"><span class="dot"></span>Procurement Strategy Scale</p>
+<p class="n r" style="--d:.3s">$<span data-to="10">0</span><small>Billion</small></p>
+<p class="c r" style="--d:2.6s">価格、供給、リスク。<br>いくつもの制約を、ひとつの最適化問題として解く。</p>`},
+{bg:'terrain',d:11,h:`<p class="k r"><span class="dot"></span>Annual Cost Reduction</p>
+<p class="n r" style="--d:.3s">¥<span data-to="1">0</span><small>億</small></p>
+<p class="c r" style="--d:2.6s">一度きりの改善ではなく、<br>毎年の利益に積み上がる改善を。</p>`},
+{bg:'net',d:12,h:`<p class="k r"><span class="dot"></span>Business Efficiency Improvement</p>
+<p class="n r" style="--d:.3s"><span data-to="90">0</span><small>%</small></p>
+<p class="c r" style="--d:3s"><span class="em">+10%</span>　マーケティング分析によるコンバージョン率の改善</p>`},
+{bg:'stars',d:11,h:`<p class="k r"><span class="dot"></span>RAG System &amp; Recommendation Engine DAU</p>
+<p class="n r" style="--d:.3s"><span data-to="1000000">0</span><small>+</small></p>
+<p class="c r" style="--d:2.8s">研究室のモデルではなく、毎日使われるシステムを。</p>`},
+{bg:'net',d:16,h:`<p class="k r">Six Domains of Expertise</p><p class="h r" style="--d:.3s">数学が効くところ、<b>すべて</b>に。</p>
+<div class="g6">${[['計算最適化・ファイナンス','ポートフォリオ・調達・定量投資'],['AI・機械学習','予測モデル・レコメンド・RAG'],['定量リスク管理','バーゼル準拠の信用リスク・ストレステスト'],['DX・アナリティクス','BI・マーケティング分析・CRM'],['エネルギー最適化','モンテカルロ・ETRM・仮想PPA'],['データサイエンス教育','企業研修・人材育成']].map((a,i)=>`<div class="r" style="--d:${1.4+i*.5}s">${a[0]}<span>${a[1]}</span></div>`).join('')}</div>
+<p class="tech r" style="--d:5s">Python · R · SAS · Matlab · SQL · CUDA · Databricks · Snowflake · GCP · Azure · AWS · Tableau</p>`},
+{bg:'terrain',d:16,h:`<p class="k r"><span class="dot"></span>Major Engagements</p>
+<p class="n r" style="--d:.3s"><span data-to="30">0</span><small>件+</small></p>
+<p class="h r" style="--d:1.6s;font-size:clamp(20px,2.8vw,36px);margin-top:.6em;font-weight:300">メガバンクから、エネルギー、物流、小売まで。</p>
+<div class="mq r" style="--d:2.6s"><div>${(()=>{const L=['メガバンクの信用リスクモデル検証','商社の信用リスクモデル構築','クロスボーダーM&Aリスク・デューデリジェンス','エネルギー・ポートフォリオ最適化','銀行のストレステスト','EC事業のDX戦略','多言語RAGチャットシステム','物流ルート最適化','小売ERPと需要予測','蓄電池の充放電最適化','AML（マネロン対策）AI戦略','グローバルSCM・製造DX'].map(s=>`<span><b>◆</b> ${s}</span>`).join('');return L+L})()}</div></div>`},
+{bg:'converge',d:16,h:`<p class="k r">Founder &amp; President</p><p class="nm r" style="--d:.3s">Dr. Yu-Li Tsai</p>
+<ul class="cv"><li class="r" style="--d:1.6s">東京大学 先端科学技術研究センター　工学博士</li>
+<li class="r" style="--d:2.4s">PwC · デロイト トーマツ · 三菱総合研究所</li>
+<li class="r" style="--d:3.2s">実務経験 15年以上　·　4言語　·　ACM 終身会員</li>
+<li class="r" style="--d:4s">Japan Energy Summit 2024 · 2025 招待講演</li></ul>`},
+{bg:'terrain',d:10,h:`<p class="h r" style="font-weight:300">数学は、</p><p class="h r" style="--d:1.4s"><b>経営の言語</b>になる。</p>`},
+{bg:'stars',d:18,h:`<p class="k r">One Last Question</p>
+<p class="h r" style="--d:2.2s">御社で、まだ計算されていない<br><b>意思決定</b>は何ですか？</p>
+<p class="sub r" style="--d:7s">Tokyo Computing　·　yuli.tsai@tokyocomputing.jp<br>〒151-0053 東京都渋谷区代々木5-34-22</p>`}
+];
+const TOT=S.reduce((a,s)=>a+s.d,0);
+
+let cur=-1,el=0,play=true,timers=[];
+const T=(ms,f)=>timers.push(setTimeout(f,ms));
+
+function counters(){
+  st.querySelectorAll('[data-to]').forEach(e=>{
+    const to=+e.dataset.to,t0=performance.now()+500,D=RM?1:2200;
+    const step=now=>{if(!e.isConnected)return;const p=Math.min(1,Math.max(0,(now-t0)/D)),v=Math.round(to*(1-Math.pow(1-p,3)));
+      e.textContent=v.toLocaleString('ja-JP');if(p<1)requestAnimationFrame(step)};
+    requestAnimationFrame(step);
+  });
+}
+
+function tplRun(){
+  const h=$('#tt'),tx=$('#tx');let s=tx.textContent;
+  T(2200,()=>{h.classList.add('sel');h.insertAdjacentHTML('beforeend','<i style="left:-5px;top:-5px"></i><i style="right:-5px;top:-5px"></i><i style="left:-5px;bottom:-5px"></i><i style="right:-5px;bottom:-5px"></i>')});
+  T(3400,()=>{h.classList.add('caret');del()});
+  function del(){if(s.length){s=s.slice(0,-1);tx.textContent=s;T(70,del)}else T(600,()=>type('……この資料、退屈ですね。',0))}
+  function type(str,k){tx.textContent=str.slice(0,k);if(k<str.length)T(k<2?280:115,()=>type(str,k+1));else T(1500,collapse)}
+  function collapse(){
+    h.classList.remove('caret','sel');
+    document.querySelectorAll('.tpl .f').forEach((e,j)=>{e.classList.add('fall');e.style.transitionDelay=j*.07+'s';
+      e.style.transform=`translateY(${70+Math.random()*40}vh) rotate(${(Math.random()-.5)*36}deg)`});
+    T(900,()=>{paper.classList.add('gone');cv.classList.add('on')});
+    T(3000,()=>{st.innerHTML='<div class="sl"><p class="h r">作り直します。</p></div>'});
+  }
+}
+
+function go(i){
+  i=Math.max(0,Math.min(S.length-1,i));
+  timers.forEach(clearTimeout);timers=[];
+  const s=S[i],old=st.firstElementChild;cur=i;el=0;
+  ct.textContent=(i+1)+' / '+S.length;
+  if(s.tpl){
+    paper.classList.remove('gone');cv.classList.remove('on');setMode(s.bg,true);
+    st.innerHTML=TPL;tplRun();return;
+  }
+  paper.classList.add('gone');setMode(s.bg);
+  const put=()=>{st.innerHTML='<div class="sl">'+s.h+'</div>';counters()};
+  if(old&&!old.classList.contains('tpl')){old.classList.add('out');T(550,put)}else put();
+}
+
+/* ---------- generative backgrounds ---------- */
+const x=cv.getContext('2d');let W=0,H=0,mode='',P=[],clock=0;
+function rs(){const r=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;x.setTransform(r,0,0,r,0,0);init()}
+function setMode(m,silent){
+  if(m===mode){if(!silent)cv.classList.add('on');return}
+  if(silent){mode=m;init();return}
+  cv.classList.remove('on');T(550,()=>{mode=m;init();cv.classList.add('on')});
+}
+const R=Math.random;
+function init(){
+  P=[];
+  if(mode==='converge')for(let i=0;i<900;i++)P.push(spawn());
+  if(mode==='net')for(let i=0;i<70;i++)P.push({x:R()*W,y:R()*H,vx:(R()-.5)*.25,vy:(R()-.5)*.25,a:i<7});
+  if(mode==='stars')for(let i=0;i<600;i++)P.push({x:(R()-.5)*2,y:(R()-.5)*2,z:R()});
+  x.fillStyle='#0a0906';x.fillRect(0,0,W,H);
+}
+function spawn(){const a=R()*6.283,r=Math.max(W,H)*(.55+R()*.3);return{x:W*.7+Math.cos(a)*r,y:H*.5+Math.sin(a)*r}}
+const f=(a,b)=>Math.sin(a*1.1+b*.7)*.5+Math.sin(a*2.3-b*1.3)*.25+Math.sin(b*.9+a*.4)*.6+Math.sin(a*.5-b*.3)*.4;
+
+function terrain(t){
+  x.fillStyle='#0a0906';x.fillRect(0,0,W,H);
+  const rows=44,cols=110,hor=H*.42,ph=(t*.9)%1;let best=null;
+  for(let j=rows;j>=0;j--){
+    const z=(j+1-ph)/rows,wz=(j-Math.floor(t*.9))*.22,amp=H*.05/(z+.12);
+    const pts=[];
+    for(let i=0;i<=cols;i++){const u=i/cols,sx=W/2+(u-.5)*W*1.5/(z+.35);
+      const hh=f(u*7,wz)*(1-Math.abs(u-.5)*.9);const sy=hor+H*.03/(z+.05)-Math.max(0,hh+.4)*amp;pts.push([sx,sy]);
+      if(j===14&&(!best||sy<best[1]))best=[sx,sy];}
+    x.beginPath();x.moveTo(pts[0][0],H);pts.forEach(p=>x.lineTo(p[0],p[1]));x.lineTo(pts[cols][0],H);x.closePath();
+    x.fillStyle='#0a0906';x.fill();
+    x.beginPath();pts.forEach((p,k)=>k?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));
+    x.strokeStyle=`rgba(196,163,90,${(1-z)*.45+.04})`;x.lineWidth=1;x.stroke();
+  }
+  if(best){const pu=.5+.5*Math.sin(t*3);x.fillStyle='#c4a35a';x.beginPath();x.arc(best[0],best[1]-6,3.5,0,7);x.fill();
+    x.strokeStyle=`rgba(196,163,90,${.6-pu*.5})`;x.beginPath();x.arc(best[0],best[1]-6,8+pu*16,0,7);x.stroke();}
+}
+function converge(t){
+  x.fillStyle='rgba(10,9,6,.14)';x.fillRect(0,0,W,H);
+  const cx=W*.7,cy=H*.5;
+  x.strokeStyle='rgba(196,163,90,.06)';for(let k=1;k<7;k++){x.beginPath();x.ellipse(cx,cy,k*W*.07,k*H*.08,.3,0,7);x.stroke()}
+  x.fillStyle='rgba(212,185,106,.65)';
+  for(const p of P){const dx=cx-p.x,dy=cy-p.y,d=Math.hypot(dx,dy);
+    p.x+=dx*.006-dy*.009;p.y+=dy*.006+dx*.009;
+    if(d<5){Object.assign(p,spawn())}x.fillRect(p.x,p.y,1.3,1.3)}
+  const pu=.5+.5*Math.sin(t*2.4);x.fillStyle='#c4a35a';x.beginPath();x.arc(cx,cy,4,0,7);x.fill();
+  x.strokeStyle=`rgba(196,163,90,${.5-pu*.4})`;x.beginPath();x.arc(cx,cy,10+pu*22,0,7);x.stroke();
+}
+function net(){
+  x.fillStyle='#0a0906';x.fillRect(0,0,W,H);const L=Math.min(W,H)*.22;
+  for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+  for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+    if(d<L){x.strokeStyle=(a.a&&b.a)?`rgba(196,163,90,${.8*(1-d/L)})`:`rgba(242,240,232,${.15*(1-d/L)})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+  for(const p of P){x.fillStyle=p.a?'#c4a35a':'rgba(242,240,232,.7)';x.beginPath();x.arc(p.x,p.y,p.a?3.2:1.6,0,7);x.fill()}
+}
+function stars(dt){
+  x.fillStyle='#0a0906';x.fillRect(0,0,W,H);const cx=W/2,cy=H/2,s=Math.max(W,H)*.5;
+  for(const p of P){const z0=p.z;p.z-=dt*.035;if(p.z<=.02){p.x=(R()-.5)*2;p.y=(R()-.5)*2;p.z=1;continue}
+    const X=cx+p.x/p.z*s*.3,Y=cy+p.y/p.z*s*.3,X0=cx+p.x/z0*s*.3,Y0=cy+p.y/z0*s*.3;
+    x.strokeStyle=`rgba(212,185,106,${Math.min(1,(1-p.z)*1.2)})`;x.lineWidth=(1-p.z)*1.8;x.beginPath();x.moveTo(X0,Y0);x.lineTo(X,Y);x.stroke()}
+  x.lineWidth=1;
+}
+
+let last=performance.now();
+function loop(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  const k=RM?0:1;clock+=dt*k;
+  if(mode==='terrain')terrain(clock);else if(mode==='converge'&&k)converge(clock);else if(mode==='net'&&k)net();else if(mode==='stars')stars(dt*k);
+  if(play&&cur>=0){el+=dt;if(el>=S[cur].d&&cur<S.length-1)go(cur+1)}
+  const before=S.slice(0,Math.max(cur,0)).reduce((a,s)=>a+s.d,0);
+  pg.style.width=Math.min(100,(before+Math.min(el,S[Math.max(cur,0)].d))/TOT*100)+'%';
+  requestAnimationFrame(loop);
+}
+
+function toggle(){play=!play;bpl.textContent=play?'❚❚':'▶';bpl.setAttribute('aria-label',play?'一時停止':'再生')}
+st.addEventListener('click',e=>{e.clientX<innerWidth/3?go(cur-1):go(cur+1)});
+$('#bp').onclick=()=>go(cur-1);$('#bn').onclick=()=>go(cur+1);bpl.onclick=toggle;
+addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(cur+1)}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}
+  else if(e.key===' '){e.preventDefault();toggle()}
+  else if(e.key==='f'){document.documentElement.requestFullscreen?.().catch(()=>{})}
+});
+addEventListener('resize',rs);
+rs();go(0);requestAnimationFrame(loop);
+}
+</script>
+</body></html>
