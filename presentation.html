@@ -1,319 +1,200 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tokyo Computing — The Next Revolution</title>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500;700&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500;700&family=Noto+Sans+JP:wght@300;400;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#060504;--ink:#f0ece0;--gold:#c4a35a;--gold-dim:#8a6d2b;--gold-bright:#dfc07a;color-scheme:dark}
+:root{--bg:#f5e6d0;--bg2:#ecdac0;--ink:#1a1208;--ink2:#3d2e18;--gold:#8a6d2b;--gold-bright:#6b520f;--accent:#c4a35a;color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink)}
 body{font-family:"Noto Sans JP","Hiragino Sans",sans-serif;user-select:none;-webkit-user-select:none}
-canvas.webgl{position:fixed;inset:0;width:100%!important;height:100%!important;z-index:0}
-#overlay{position:fixed;inset:0;z-index:1;display:grid;place-items:center;padding:6vh 7vw;pointer-events:none}
-.slide{position:absolute;inset:0;display:grid;place-items:center;padding:6vh 7vw;opacity:0;transition:opacity .8s,transform .8s;transform:translateY(20px);pointer-events:auto}
+
+/* math formulas background */
+#math-bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.math-formula{position:absolute;font-family:"EB Garamond","Cormorant Garamond",serif;font-style:italic;white-space:nowrap;opacity:0;animation:floatFormula linear infinite}
+@keyframes floatFormula{
+  0%{transform:translateY(0) rotate(var(--rot,0deg));opacity:0}
+  5%{opacity:var(--op,.08)}
+  90%{opacity:var(--op,.08)}
+  100%{transform:translateY(calc(-100vh - 80px)) rotate(var(--rot,0deg));opacity:0}
+}
+
+/* subtle canvas particles */
+canvas#particles{position:fixed;inset:0;z-index:1;pointer-events:none}
+
+#overlay{position:fixed;inset:0;z-index:2;display:grid;place-items:center;padding:6vh 7vw;pointer-events:none}
+.slide{position:absolute;inset:0;display:grid;place-items:center;padding:6vh 7vw;opacity:0;transition:opacity .9s cubic-bezier(.4,0,.2,1),transform .9s cubic-bezier(.4,0,.2,1);transform:translateY(24px);pointer-events:auto}
 .slide.active{opacity:1;transform:none}
 .slide-inner{width:min(1200px,100%)}
+
 .r{opacity:0;transform:translateY(18px);filter:blur(4px);animation:reveal 1.6s cubic-bezier(.16,.73,.2,1) forwards;animation-delay:var(--d,0s)}
 @keyframes reveal{to{opacity:1;transform:none;filter:none}}
-.kicker{font:400 clamp(11px,1.2vw,15px)/1 "Cormorant Garamond",serif;color:var(--gold);letter-spacing:.2em;text-transform:uppercase;margin-bottom:1.5em}
-.headline{font-weight:300;font-size:clamp(32px,5.5vw,80px);line-height:1.2;letter-spacing:.01em;text-wrap:balance}
+
+.kicker{font:400 clamp(11px,1.2vw,15px)/1 "Cormorant Garamond",serif;color:var(--gold);letter-spacing:.25em;text-transform:uppercase;margin-bottom:1.5em}
+.headline{font-weight:300;font-size:clamp(32px,5.5vw,80px);line-height:1.2;letter-spacing:.01em;text-wrap:balance;color:var(--ink)}
 .headline b,.headline strong{font-weight:700;color:var(--gold-bright)}
 .headline em{font-style:normal;color:var(--gold)}
-.body-text{font-size:clamp(15px,1.6vw,22px);color:#b8b3a0;line-height:1.8;margin-top:1.6em;max-width:38em}
+.body-text{font-size:clamp(15px,1.6vw,22px);color:var(--ink2);line-height:1.8;margin-top:1.6em;max-width:38em}
 .number{font:300 clamp(72px,16vw,220px)/1 "Cormorant Garamond",serif;color:var(--gold-bright);letter-spacing:-.03em;white-space:nowrap}
-.number small{font:700 .28em "Noto Sans JP",sans-serif;color:var(--ink);letter-spacing:0;margin-left:.12em;vertical-align:.15em}
-.dot{display:inline-block;width:8px;height:8px;background:var(--gold);border-radius:50%;margin-right:.7em}
+.number small{font:700 .28em "Noto Sans JP",sans-serif;color:var(--ink2);letter-spacing:0;margin-left:.12em;vertical-align:.15em}
+.dot{display:inline-block;width:8px;height:8px;background:var(--accent);border-radius:50%;margin-right:.7em}
 .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5vh 3vw;margin-top:2.4em}
-.grid-3 .cell{border-top:1px solid rgba(196,163,90,.2);padding-top:1em}
-.cell-title{font-size:clamp(16px,1.8vw,24px);font-weight:700;margin-bottom:.3em}
-.cell-desc{font-size:clamp(13px,1.2vw,16px);color:var(--gold-dim);line-height:1.5}
+.grid-3 .cell{border-top:1px solid rgba(138,109,43,.18);padding-top:1em}
+.cell-title{font-size:clamp(16px,1.8vw,24px);font-weight:700;color:var(--ink);margin-bottom:.3em}
+.cell-desc{font-size:clamp(13px,1.2vw,16px);color:var(--gold);line-height:1.5}
 .marquee{overflow:hidden;margin-top:2.5em;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
-.marquee-inner{display:flex;gap:2.5em;white-space:nowrap;width:max-content;animation:scroll 40s linear infinite;font-size:clamp(14px,1.5vw,20px);color:#a09880}
-.marquee-inner span::before{content:"◆ ";color:var(--gold)}
+.marquee-inner{display:flex;gap:2.5em;white-space:nowrap;width:max-content;animation:scroll 40s linear infinite;font-size:clamp(14px,1.5vw,20px);color:var(--gold)}
+.marquee-inner span::before{content:"◆ ";color:var(--accent)}
 @keyframes scroll{to{transform:translateX(-50%)}}
 .founder-name{font:300 clamp(40px,7vw,90px)/1.1 "Cormorant Garamond",serif;color:var(--gold-bright);letter-spacing:.02em}
-.founder-list{list-style:none;margin-top:2em;font-size:clamp(15px,1.6vw,21px);color:#b8b3a0}
-.founder-list li{padding:.4em 0;border-top:1px solid rgba(196,163,90,.12)}
-.contact-line{font-size:clamp(13px,1.3vw,17px);color:var(--gold-dim);margin-top:2.5em;line-height:1.8}
-.tech-bar{margin-top:2.2em;font:500 clamp(10px,1vw,13px) "DM Sans",sans-serif;color:var(--gold-dim);letter-spacing:.06em}
+.founder-list{list-style:none;margin-top:2em;font-size:clamp(15px,1.6vw,21px);color:var(--ink2)}
+.founder-list li{padding:.4em 0;border-top:1px solid rgba(138,109,43,.12)}
+.contact-line{font-size:clamp(13px,1.3vw,17px);color:var(--gold);margin-top:2.5em;line-height:1.8}
+.tech-bar{margin-top:2.2em;font:500 clamp(10px,1vw,13px) "DM Sans",sans-serif;color:var(--gold);letter-spacing:.06em}
 @media(max-width:700px){.grid-3{grid-template-columns:repeat(2,1fr)}}
-#progress{position:fixed;bottom:0;left:0;height:2px;background:linear-gradient(90deg,var(--gold-dim),var(--gold));z-index:10;width:0;transition:width .4s}
-#hud{position:fixed;right:16px;bottom:10px;z-index:10;font:600 11px "DM Sans",sans-serif;color:rgba(255,255,255,.4);display:flex;align-items:center;gap:4px}
-#hud button{all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;font-size:13px;border-radius:4px}
-#hud button:hover{background:rgba(255,255,255,.08)}
+
+#progress{position:fixed;bottom:0;left:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--gold-bright));z-index:10;width:0;transition:width .4s}
+#hud{position:fixed;right:16px;bottom:10px;z-index:10;font:600 11px "DM Sans",sans-serif;color:rgba(0,0,0,.3);display:flex;align-items:center;gap:4px}
+#hud button{all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;font-size:13px;border-radius:4px;color:var(--gold)}
+#hud button:hover{background:rgba(0,0,0,.06)}
 </style>
 </head><body>
-<canvas class="webgl"></canvas>
+<div id="math-bg"></div>
+<canvas id="particles"></canvas>
 <div id="overlay"></div>
 <div id="progress"></div>
 <div id="hud"><button id="bp">←</button><span id="counter">1/13</span><button id="bpp">❚❚</button><button id="bn">→</button></div>
 
-<script type="module">
-import*as THREE from 'three';
-import{EffectComposer}from'three/addons/postprocessing/EffectComposer.js';
-import{RenderPass}from'three/addons/postprocessing/RenderPass.js';
-import{UnrealBloomPass}from'three/addons/postprocessing/UnrealBloomPass.js';
-import{ShaderPass}from'three/addons/postprocessing/ShaderPass.js';
+<script>
+/* ═══ MATH FORMULAS BACKGROUND ═══ */
+const FORMULAS=[
+  'min cᵀx',
+  's.t. Ax ≤ b, x ≥ 0',
+  '∇f(x*) = 0',
+  'L(x,λ) = f(x) + λᵀg(x)',
+  'E[X] = Σᵢ xᵢ pᵢ',
+  'σ² = E[(X − μ)²]',
+  'max Σⱼ cⱼ xⱼ',
+  'P(A|B) = P(B|A)P(A) / P(B)',
+  '∂f/∂xᵢ + λ ∂gⱼ/∂xᵢ = 0',
+  '∫₀∞ e⁻λᵗ dt = 1/λ',
+  'θ̂ = 1/N Σᵢ f(Xᵢ)',
+  'min ½ xᵀQx + cᵀx',
+  'VaR_α = F⁻¹(α)',
+  'CVaR = E[X | X ≤ VaR]',
+  'xₖ₊₁ = xₖ − αₖ∇f(xₖ)',
+  'det(A − λI) = 0',
+  'Σᵢ aᵢⱼ xⱼ ≤ bᵢ',
+  'f* = inf { f(x) : x ∈ S }',
+  'd(x,y) = √Σ(xᵢ−yᵢ)²',
+  'H(X) = −Σ p(x) log p(x)',
+  'ρ(X,Y) = Cov(X,Y) / σₓσᵧ',
+  'Rₚ = Σ wᵢ Rᵢ',
+  'σₚ² = wᵀΣw',
+  'max U(w) = E[Rₚ] − λσₚ²',
+  'KKT: ∇f + Σλᵢ∇gᵢ = 0',
+  'LP: min{cᵀx : Ax=b, x≥0}',
+  'Bellman: V(s) = max_a [R + γV(s′)]',
+  'Black-Scholes: ∂V/∂t + ½σ²S²∂²V/∂S²',
+  'SDE: dS = μS dt + σS dW',
+  'argmin ‖Ax − b‖₂²',
+  'Sharpe = (Rₚ − Rf) / σₚ',
+  'Newton: xₙ₊₁ = xₙ − f(xₙ)/f′(xₙ)',
+  'Euler: yₙ₊₁ = yₙ + h·f(tₙ,yₙ)',
+  'FFT: Xₖ = Σₙ xₙ e⁻²πikn/N',
+  'Itô: df = (∂f/∂t + μ∂f/∂x + ½σ²∂²f/∂x²)dt',
+  'Markov: P(Xₙ₊₁|Xₙ,...,X₀) = P(Xₙ₊₁|Xₙ)',
+  'Simplex pivot: x_B = B⁻¹b',
+  'Dual: max bᵀy s.t. Aᵀy ≤ c',
+];
 
-/* ─── renderer ─── */
-const canvas=document.querySelector('.webgl');
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.setSize(innerWidth,innerHeight);
-renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.6;
+const mathBg = document.getElementById('math-bg');
+const COLS = 8;
+const colWidth = 100 / COLS;
 
-const scene=new THREE.Scene();
-scene.fog=new THREE.FogExp2(0x0a0806,.0008);
-const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,2000);
-camera.position.set(0,30,80);
-
-/* ─── post-processing ─── */
-const composer=new EffectComposer(renderer);
-composer.addPass(new RenderPass(scene,camera));
-const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),1.6,.3,.75);
-composer.addPass(bloom);
-
-const vignetteShader={uniforms:{tDiffuse:{value:null},darkness:{value:1.0},offset:{value:1.3}},
-vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-fragmentShader:`uniform sampler2D tDiffuse;uniform float darkness;uniform float offset;varying vec2 vUv;
-void main(){vec4 c=texture2D(tDiffuse,vUv);vec2 u=vUv*2.-1.;float vig=1.-dot(u,u)*darkness*.5;
-c.rgb*=smoothstep(0.,offset,vig);c.rgb=pow(c.rgb,vec3(.95));gl_FragColor=c;}`};
-composer.addPass(new ShaderPass(vignetteShader));
-
-/* ─── lights ─── */
-const hemiLight=new THREE.HemisphereLight(0xdfc07a,0x1a1510,0.6);
-scene.add(hemiLight);
-const ambLight=new THREE.AmbientLight(0x2a2015,1.2);
-scene.add(ambLight);
-const dirLight=new THREE.DirectionalLight(0xdfc07a,2.0);
-dirLight.position.set(50,80,30);scene.add(dirLight);
-const dirLight2=new THREE.DirectionalLight(0xc4a35a,0.8);
-dirLight2.position.set(-40,60,-20);scene.add(dirLight2);
-const pointLight=new THREE.PointLight(0xdfc07a,4,300);
-pointLight.position.set(0,40,0);scene.add(pointLight);
-const rimLight=new THREE.PointLight(0xc4a35a,2,250);
-rimLight.position.set(-60,20,60);scene.add(rimLight);
-
-/* ─── terrain ─── */
-const terrainGeo=new THREE.PlaneGeometry(600,600,256,256);
-terrainGeo.rotateX(-Math.PI/2);
-const terrainMat=new THREE.MeshStandardMaterial({color:0x3d2e18,metalness:.4,roughness:.6,flatShading:true,emissive:0x1a1208,emissiveIntensity:.4});
-const terrain=new THREE.Mesh(terrainGeo,terrainMat);
-terrain.position.y=-20;scene.add(terrain);
-
-const wireGeo=new THREE.PlaneGeometry(600,600,64,64);
-wireGeo.rotateX(-Math.PI/2);
-const wireMat=new THREE.MeshBasicMaterial({color:0xc4a35a,wireframe:true,transparent:true,opacity:.06});
-const wireframe=new THREE.Mesh(wireGeo,wireMat);
-wireframe.position.y=-19.5;scene.add(wireframe);
-
-function updateTerrain(t){
-  const pos=terrainGeo.attributes.position;
-  const wPos=wireGeo.attributes.position;
-  for(let i=0;i<pos.count;i++){
-    const x=pos.getX(i),z=pos.getZ(i);
-    const h=Math.sin(x*.008+t*.3)*Math.cos(z*.012+t*.2)*18
-           +Math.sin(x*.02+z*.015+t*.5)*6
-           +Math.cos(x*.005-t*.15)*Math.sin(z*.008+t*.25)*12;
-    pos.setY(i,h);
-  }
-  pos.needsUpdate=true;
-  terrainGeo.computeVertexNormals();
-  for(let i=0;i<wPos.count;i++){
-    const x=wPos.getX(i),z=wPos.getZ(i);
-    const h=Math.sin(x*.008+t*.3)*Math.cos(z*.012+t*.2)*18
-           +Math.sin(x*.02+z*.015+t*.5)*6
-           +Math.cos(x*.005-t*.15)*Math.sin(z*.008+t*.25)*12;
-    wPos.setY(i,h+.5);
-  }
-  wPos.needsUpdate=true;
+function spawnFormula(){
+  const el = document.createElement('div');
+  el.className = 'math-formula';
+  el.textContent = FORMULAS[Math.floor(Math.random()*FORMULAS.length)];
+  const size = 14 + Math.random()*18;
+  const col = Math.floor(Math.random()*COLS);
+  const leftBase = col * colWidth;
+  const left = leftBase + Math.random() * (colWidth - 5);
+  const dur = 25 + Math.random()*35;
+  const delay = Math.random()*dur;
+  const opacity = .04 + Math.random()*.06;
+  const rot = (Math.random()-.5)*8;
+  el.style.cssText = `font-size:${size}px;left:${left}%;bottom:-60px;--op:${opacity};--rot:${rot}deg;animation-duration:${dur}s;animation-delay:-${delay}s;color:var(--gold)`;
+  mathBg.appendChild(el);
 }
-
-/* ─── ground glow plane ─── */
-const glowGeo=new THREE.PlaneGeometry(800,800);
-glowGeo.rotateX(-Math.PI/2);
-const glowMat=new THREE.ShaderMaterial({
-  uniforms:{uTime:{value:0}},
-  vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-  fragmentShader:`uniform float uTime;varying vec2 vUv;
-    void main(){
-      vec2 c=vUv-.5;float d=length(c);
-      float ring=smoothstep(.35,.0,abs(d-.2-.03*sin(uTime)))*.15;
-      float core=exp(-d*d*8.)*.2;
-      float pulse=.5+.5*sin(uTime*1.5);
-      vec3 col=vec3(.77,.64,.35)*(ring+core)*(1.+pulse*.3);
-      gl_FragColor=vec4(col,ring+core);
-    }`,
-  transparent:true,depthWrite:false,blending:THREE.AdditiveBlending
-});
-const glowPlane=new THREE.Mesh(glowGeo,glowMat);
-glowPlane.position.y=-19;scene.add(glowPlane);
-
-/* ─── horizon haze ─── */
-const hazeGeo=new THREE.PlaneGeometry(1200,80);
-const hazeMat=new THREE.ShaderMaterial({
-  vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-  fragmentShader:`varying vec2 vUv;
-    void main(){
-      float a=smoothstep(0.,.5,vUv.y)*smoothstep(1.,.5,vUv.y);
-      a*=smoothstep(0.,.15,vUv.x)*smoothstep(1.,.85,vUv.x);
-      gl_FragColor=vec4(.6,.48,.25,a*.12);
-    }`,
-  transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide
-});
-const haze=new THREE.Mesh(hazeGeo,hazeMat);
-haze.position.set(0,10,-200);scene.add(haze);
-
-/* ─── particles ─── */
-const PCOUNT=10000;
-const pGeo=new THREE.BufferGeometry();
-const pPos=new Float32Array(PCOUNT*3);
-const pVel=new Float32Array(PCOUNT*3);
-const pSizes=new Float32Array(PCOUNT);
-for(let i=0;i<PCOUNT;i++){
-  pPos[i*3]=(Math.random()-.5)*500;
-  pPos[i*3+1]=Math.random()*140-30;
-  pPos[i*3+2]=(Math.random()-.5)*500;
-  pVel[i*3]=(Math.random()-.5)*.12;
-  pVel[i*3+1]=Math.random()*.06+.015;
-  pVel[i*3+2]=(Math.random()-.5)*.12;
-  pSizes[i]=Math.random()*3+.8;
-}
-pGeo.setAttribute('position',new THREE.BufferAttribute(pPos,3));
-pGeo.setAttribute('size',new THREE.BufferAttribute(pSizes,1));
-
-const pMat=new THREE.ShaderMaterial({
-  uniforms:{uTime:{value:0},uColor:{value:new THREE.Color(0xdfc07a)}},
-  vertexShader:`attribute float size;uniform float uTime;varying float vAlpha;
-    void main(){vec4 mv=modelViewMatrix*vec4(position,1.);
-    float d=length(mv.xyz);vAlpha=smoothstep(350.,15.,d)*.85;
-    gl_PointSize=size*(220./d);gl_Position=projectionMatrix*mv;}`,
-  fragmentShader:`uniform vec3 uColor;varying float vAlpha;
-    void main(){float r=length(gl_PointCoord-.5);if(r>.5)discard;
-    float glow=exp(-r*r*6.);gl_FragColor=vec4(uColor,glow*vAlpha);}`,
-  transparent:true,depthWrite:false,blending:THREE.AdditiveBlending
-});
-const particles=new THREE.Points(pGeo,pMat);
-scene.add(particles);
-
-/* ─── light beams (multiple) ─── */
-function makeBeam(radius,height,x,z,opacity){
-  const geo=new THREE.CylinderGeometry(radius*.2,radius,height,16,1,true);
-  const mat=new THREE.ShaderMaterial({
-    uniforms:{uTime:{value:0},uOpacity:{value:opacity}},
-    vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-    fragmentShader:`uniform float uTime;uniform float uOpacity;varying vec2 vUv;
-      void main(){float a=smoothstep(0.,.3,vUv.y)*smoothstep(1.,.4,vUv.y);
-      a*=smoothstep(.5,.0,abs(vUv.x-.5));a*=(.2+.08*sin(uTime*2.+vUv.y*10.))*uOpacity;
-      vec3 col=mix(vec3(.77,.64,.35),vec3(.93,.82,.55),vUv.y);
-      gl_FragColor=vec4(col,a);}`,
-    transparent:true,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending
+for(let i=0;i<55;i++) spawnFormula();
+setInterval(()=>{
+  if(mathBg.children.length<70) spawnFormula();
+  Array.from(mathBg.children).forEach(el=>{
+    const rect=el.getBoundingClientRect();
+    if(rect.bottom<-50)el.remove();
   });
-  const mesh=new THREE.Mesh(geo,mat);
-  mesh.position.set(x,height/2-20,z);
-  scene.add(mesh);
-  return{mesh,mat};
-}
-const beams=[makeBeam(5,220,0,0,.9),makeBeam(3,180,-80,-40,.4),makeBeam(3,160,70,-60,.35)];
+},3000);
 
-/* ─── data bars ─── */
-const barGroup=new THREE.Group();scene.add(barGroup);
-barGroup.visible=false;
-const barMat=new THREE.MeshStandardMaterial({color:0xdfc07a,metalness:.5,roughness:.3,emissive:0xc4a35a,emissiveIntensity:.5});
-for(let i=0;i<80;i++){
-  const h=Math.random()*50+5;
-  const geo=new THREE.BoxGeometry(1.8,h,1.8);
-  const bar=new THREE.Mesh(geo,barMat);
-  bar.position.set((Math.random()-.5)*140,h/2-20,(Math.random()-.5)*140);
-  bar.userData.targetH=h;bar.scale.y=0;
-  barGroup.add(bar);
-}
+/* ═══ SUBTLE PARTICLES (canvas 2D) ═══ */
+const pCanvas=document.getElementById('particles');
+const ctx=pCanvas.getContext('2d');
+let W,H;
+function resizeCanvas(){W=pCanvas.width=innerWidth;H=pCanvas.height=innerHeight;}
+resizeCanvas();
+addEventListener('resize',resizeCanvas);
 
-/* ─── neural network ─── */
-const nnGroup=new THREE.Group();scene.add(nnGroup);
-nnGroup.visible=false;
-const nodeMat=new THREE.MeshStandardMaterial({color:0xdfc07a,emissive:0xdfc07a,emissiveIntensity:.8});
-const edgeMat=new THREE.LineBasicMaterial({color:0xc4a35a,transparent:true,opacity:.4});
-const nnNodes=[];
-for(let layer=0;layer<5;layer++){
-  const count=layer===0?4:layer===4?2:6;
-  for(let n=0;n<count;n++){
-    const sphere=new THREE.Mesh(new THREE.SphereGeometry(1.2,16,16),nodeMat);
-    const x=(layer-2)*25;const y=(n-(count-1)/2)*12;const z=(Math.random()-.5)*10;
-    sphere.position.set(x,y,z);nnGroup.add(sphere);
-    nnNodes.push({mesh:sphere,layer,idx:n,baseY:y});
-  }
+const dots=[];
+for(let i=0;i<60;i++){
+  dots.push({x:Math.random()*2000,y:Math.random()*1200,vx:(Math.random()-.5)*.3,vy:-.1-Math.random()*.2,
+    r:1.5+Math.random()*2,a:.06+Math.random()*.08});
 }
-for(let i=0;i<nnNodes.length;i++){
-  for(let j=i+1;j<nnNodes.length;j++){
-    if(nnNodes[j].layer===nnNodes[i].layer+1){
-      const pts=[nnNodes[i].mesh.position.clone(),nnNodes[j].mesh.position.clone()];
-      const lineGeo=new THREE.BufferGeometry().setFromPoints(pts);
-      nnGroup.add(new THREE.Line(lineGeo,edgeMat));
-    }
-  }
+function drawParticles(){
+  ctx.clearRect(0,0,W,H);
+  dots.forEach(d=>{
+    d.x+=d.vx;d.y+=d.vy;
+    if(d.y<-10){d.y=H+10;d.x=Math.random()*W;}
+    if(d.x<-10)d.x=W+10;if(d.x>W+10)d.x=-10;
+    ctx.beginPath();ctx.arc(d.x,d.y,d.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(196,163,90,${d.a})`;ctx.fill();
+  });
+  requestAnimationFrame(drawParticles);
 }
+drawParticles();
 
-/* ─── floating ring ─── */
-const ringGeo=new THREE.TorusGeometry(35,0.3,8,120);
-const ringMat=new THREE.MeshStandardMaterial({color:0xc4a35a,emissive:0xc4a35a,emissiveIntensity:.6,transparent:true,opacity:.3});
-const ring=new THREE.Mesh(ringGeo,ringMat);
-ring.rotation.x=Math.PI/2;ring.position.y=5;scene.add(ring);
-
-/* ─── scene modes ─── */
-let sceneMode='terrain';
-const camTargets={
-  terrain:{pos:[0,35,80],look:[0,0,-20]},
-  rise:{pos:[60,50,60],look:[0,10,0]},
-  neural:{pos:[0,5,70],look:[0,0,0]},
-  bars:{pos:[40,60,80],look:[0,0,0]},
-  orbit:{pos:[0,25,60],look:[0,10,0]},
-  ascend:{pos:[0,30,50],look:[0,60,0]},
-  wide:{pos:[-30,45,90],look:[10,0,-10]},
-};
-function setScene(mode){
-  sceneMode=mode;
-  barGroup.visible=mode==='bars';
-  nnGroup.visible=mode==='neural';
-  beams.forEach(b=>{b.mesh.visible=mode!=='neural'});
-  if(mode==='bars')barGroup.children.forEach(b=>{if(b.isMesh)b.scale.y=0});
-}
-
-/* ─── slides ─── */
+/* ═══ SLIDES ═══ */
 const overlay=document.getElementById('overlay');
 const progress=document.getElementById('progress');
 const counter=document.getElementById('counter');
 
 const SLIDES=[
-{d:9,scene:'terrain',html:`<p class="kicker r">The Next Industrial Revolution</p>
+{d:9,html:`<p class="kicker r">The Next Industrial Revolution</p>
 <p class="headline r" style="--d:.6s">すべての産業が、<br><strong>AI</strong>によって<br>書き換えられようとしている。</p>`},
 
-{d:8,scene:'rise',html:`<p class="headline r" style="font-weight:300">問われているのは、<br>変わるか否かではない。</p>
+{d:8,html:`<p class="headline r" style="font-weight:300">問われているのは、<br>変わるか否かではない。</p>
 <p class="headline r" style="--d:1.8s;margin-top:.4em"><strong>どう変わるか</strong>だ。</p>`},
 
-{d:9,scene:'neural',html:`<p class="kicker r"><span class="dot"></span>Tokyo Computing</p>
+{d:9,html:`<p class="kicker r"><span class="dot"></span>Tokyo Computing</p>
 <p class="headline r" style="--d:.5s"><em>数学</em> × <em>産業知見</em> × <em>AI</em></p>
 <p class="body-text r" style="--d:2s">高度な数理理論と実ビジネスを橋渡しし、<br>企業のアルゴリズム設計と産業変革を支える。</p>`},
 
-{d:9,scene:'bars',html:`<p class="kicker r"><span class="dot"></span>Portfolio Optimization</p>
+{d:9,html:`<p class="kicker r"><span class="dot"></span>Portfolio Optimization</p>
 <p class="number r" style="--d:.3s"><span data-to="2000">0</span><small>億円</small></p>
 <p class="body-text r" style="--d:2.4s">モンテカルロ・シミュレーションと数理最適化で、<br>リスクとリターンを同時に設計する。</p>`},
 
-{d:9,scene:'terrain',html:`<p class="kicker r"><span class="dot"></span>Procurement Strategy</p>
+{d:9,html:`<p class="kicker r"><span class="dot"></span>Procurement Strategy</p>
 <p class="number r" style="--d:.3s">$<span data-to="10">0</span><small>Billion</small></p>
 <p class="body-text r" style="--d:2.4s">価格、供給、リスク。<br>いくつもの制約を、ひとつの最適化問題として解く。</p>`},
 
-{d:8,scene:'rise',html:`<p class="kicker r"><span class="dot"></span>Efficiency & Conversion</p>
+{d:8,html:`<p class="kicker r"><span class="dot"></span>Efficiency & Conversion</p>
 <p class="number r" style="--d:.3s"><span data-to="90">0</span><small>%</small></p>
 <p class="body-text r" style="--d:2.4s">自動審査による業務効率化　·　<span style="color:var(--gold);font-weight:700">+10%</span> CVR改善</p>`},
 
-{d:8,scene:'neural',html:`<p class="kicker r"><span class="dot"></span>RAG & Recommendation Engine</p>
+{d:8,html:`<p class="kicker r"><span class="dot"></span>RAG & Recommendation Engine</p>
 <p class="number r" style="--d:.3s"><span data-to="1000000">0</span><small>+ DAU</small></p>
 <p class="body-text r" style="--d:2.4s">研究室のモデルではなく、毎日100万人が使うシステムを。</p>`},
 
-{d:14,scene:'bars',html:`<p class="kicker r">Six Domains of Expertise</p>
+{d:14,html:`<p class="kicker r">Six Domains of Expertise</p>
 <p class="headline r" style="--d:.3s;font-size:clamp(26px,4vw,54px)">数学が効くところ、<strong>すべて</strong>に。</p>
 <div class="grid-3">${[
 ['計算最適化','ポートフォリオ・調達・定量投資'],
@@ -325,11 +206,11 @@ const SLIDES=[
 ].map((a,i)=>`<div class="cell r" style="--d:${1.2+i*.4}s"><div class="cell-title">${a[0]}</div><div class="cell-desc">${a[1]}</div></div>`).join('')}</div>
 <p class="tech-bar r" style="--d:4.2s">Python · R · SAS · Matlab · SQL · CUDA · Databricks · Snowflake · GCP · Azure · AWS</p>`},
 
-{d:14,scene:'wide',html:`<p class="kicker r"><span class="dot"></span>30+ Major Engagements</p>
+{d:14,html:`<p class="kicker r"><span class="dot"></span>30+ Major Engagements</p>
 <p class="headline r" style="--d:.3s;font-size:clamp(22px,3vw,42px)">メガバンクから、エネルギー、<br>物流、小売まで。</p>
 <div class="marquee r" style="--d:1.6s"><div class="marquee-inner">${(()=>{const items=['メガバンク信用リスクモデル検証','クロスボーダーM&Aデューデリジェンス','エネルギー・ポートフォリオ最適化','銀行ストレステスト','EC事業DX戦略','多言語RAGチャットシステム','物流ルート最適化','小売ERP需要予測','蓄電池充放電最適化','AML AI戦略','グローバルSCM・製造DX','商社信用リスクモデル構築'];return items.concat(items).map(s=>`<span>${s}</span>`).join('')})()}</div></div>`},
 
-{d:12,scene:'orbit',html:`<p class="kicker r">Founder & President</p>
+{d:12,html:`<p class="kicker r">Founder & President</p>
 <p class="founder-name r" style="--d:.4s">Dr. Yu-Li Tsai</p>
 <ul class="founder-list">
 <li class="r" style="--d:1.4s">東京大学 先端科学技術研究センター　工学博士</li>
@@ -338,13 +219,13 @@ const SLIDES=[
 <li class="r" style="--d:3.2s">Japan Energy Summit 2024 · 2025 招待講演</li>
 </ul>`},
 
-{d:8,scene:'rise',html:`<p class="headline r" style="font-weight:300">数学は、</p>
+{d:8,html:`<p class="headline r" style="font-weight:300">数学は、</p>
 <p class="headline r" style="--d:1.4s"><strong>経営の言語</strong>になる。</p>`},
 
-{d:8,scene:'terrain',html:`<p class="headline r" style="font-weight:300">アルゴリズムは、</p>
+{d:8,html:`<p class="headline r" style="font-weight:300">アルゴリズムは、</p>
 <p class="headline r" style="--d:1.4s"><strong>産業革命の設計図</strong>になる。</p>`},
 
-{d:14,scene:'ascend',html:`<p class="kicker r">One Last Question</p>
+{d:14,html:`<p class="kicker r">One Last Question</p>
 <p class="headline r" style="--d:1.8s">御社の次の<strong>産業革命</strong>を、<br>一緒に設計しませんか。</p>
 <p class="contact-line r" style="--d:5s">Tokyo Computing　·　yuli.tsai@tokyocomputing.jp<br>〒151-0053 東京都渋谷区代々木5-34-22<br>www.tokyocomputing.jp</p>`}
 ];
@@ -356,7 +237,6 @@ function showSlide(i){
   i=Math.max(0,Math.min(SLIDES.length-1,i));
   cur=i;elapsed=0;
   counter.textContent=`${i+1}/${SLIDES.length}`;
-  setScene(SLIDES[i].scene);
   overlay.querySelectorAll('.slide').forEach(el=>el.remove());
   const div=document.createElement('div');div.className='slide';
   div.innerHTML=`<div class="slide-inner">${SLIDES[i].html}</div>`;
@@ -389,74 +269,20 @@ addEventListener('keydown',e=>{
 });
 overlay.addEventListener('click',e=>{e.clientX<innerWidth/3?showSlide(cur-1):showSlide(cur+1)});
 
-/* ─── animation loop ─── */
-const clock=new THREE.Clock();
-function animate(){
-  requestAnimationFrame(animate);
-  const dt=Math.min(clock.getDelta(),.05);
-  const t=clock.getElapsedTime();
-
-  if(playing){elapsed+=dt;if(elapsed>=SLIDES[cur].d&&cur<SLIDES.length-1)showSlide(cur+1)}
+/* ─── auto-advance ─── */
+let lastTime=performance.now();
+function tick(now){
+  requestAnimationFrame(tick);
+  const dt=Math.min((now-lastTime)/1000,.05);lastTime=now;
+  if(playing){
+    elapsed+=dt;
+    if(elapsed>=SLIDES[cur].d&&cur<SLIDES.length-1)showSlide(cur+1);
+  }
   const before=SLIDES.slice(0,cur).reduce((a,s)=>a+s.d,0);
   progress.style.width=Math.min(100,(before+Math.min(elapsed,SLIDES[cur].d))/TOTAL*100)+'%';
-
-  updateTerrain(t);
-
-  const pp=pGeo.attributes.position.array;
-  for(let i=0;i<PCOUNT;i++){
-    pp[i*3]+=pVel[i*3];pp[i*3+1]+=pVel[i*3+1];pp[i*3+2]+=pVel[i*3+2];
-    if(pp[i*3+1]>110){pp[i*3+1]=-30;pp[i*3]=(Math.random()-.5)*500;pp[i*3+2]=(Math.random()-.5)*500;}
-  }
-  pGeo.attributes.position.needsUpdate=true;
-  pMat.uniforms.uTime.value=t;
-
-  beams.forEach(b=>{b.mat.uniforms.uTime.value=t});
-  beams[0].mesh.position.x=Math.sin(t*.3)*10;
-
-  glowMat.uniforms.uTime.value=t;
-
-  ring.rotation.z=t*.08;
-  ring.position.y=5+Math.sin(t*.5)*2;
-
-  if(barGroup.visible){
-    barGroup.children.forEach(b=>{if(b.isMesh&&b.scale.y<1)b.scale.y=Math.min(1,b.scale.y+dt*.8)});
-  }
-
-  if(nnGroup.visible){
-    nnNodes.forEach((n,i)=>{
-      n.mesh.position.y=n.baseY+Math.sin(t*2+i)*1.5;
-      const s=1+Math.sin(t*3+i*.7)*.2;n.mesh.scale.setScalar(s);
-    });
-    nnGroup.rotation.y=Math.sin(t*.3)*.2;
-  }
-
-  const target=camTargets[sceneMode]||camTargets.terrain;
-  const orbitAngle=sceneMode==='orbit'?t*.15:0;
-  const breathX=Math.sin(t*.4)*3;
-  const breathY=Math.sin(t*.3)*1.5;
-  const tx=target.pos[0]+Math.sin(orbitAngle)*20+breathX;
-  const ty=target.pos[1]+breathY;
-  const tz=target.pos[2]+Math.cos(orbitAngle)*20;
-  camera.position.x+=(tx-camera.position.x)*.02;
-  camera.position.y+=(ty-camera.position.y)*.02;
-  camera.position.z+=(tz-camera.position.z)*.02;
-  const lookTarget=new THREE.Vector3(target.look[0],target.look[1],target.look[2]);
-  camera.lookAt(lookTarget);
-
-  pointLight.intensity=3+Math.sin(t*1.5)*1;
-  dirLight.intensity=1.5+Math.sin(t*.8)*.5;
-
-  composer.render();
 }
 
-/* ─── resize ─── */
-addEventListener('resize',()=>{
-  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
-  renderer.setSize(innerWidth,innerHeight);
-  composer.setSize(innerWidth,innerHeight);
-});
-
 /* ─── start ─── */
-showSlide(0);animate();
+showSlide(0);requestAnimationFrame(tick);
 </script>
 </body></html>
