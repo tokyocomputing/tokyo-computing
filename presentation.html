@@ -2,7 +2,9 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tokyo Computing — The Next Revolution</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500;700&family=Noto+Sans+JP:wght@300;400;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500;700&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <style>
 :root{
   --bg-primary:#ffffff;--bg-secondary:#f6f5f2;
@@ -11,7 +13,6 @@
   --border:rgba(0,0,0,.08);--border-gold:rgba(138,109,43,.3);
   --font-display:'Cormorant Garamond',Georgia,serif;
   --font-body:'DM Sans',system-ui,sans-serif;
-  --font-math:'Permanent Marker',cursive;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;background:var(--bg-primary);color:var(--text-primary)}
@@ -24,13 +25,14 @@ body{font-family:'Noto Sans JP','Hiragino Sans',var(--font-body);user-select:non
 .slide-content{z-index:1}
 .slide-math{z-index:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-left:2vw;overflow:hidden;height:80vh;position:relative}
 
-.math-line{font-family:var(--font-math);color:var(--gold);font-size:clamp(16px,1.8vw,26px);line-height:2.4;opacity:0;transform:translateX(30px);white-space:nowrap}
+.math-line{color:var(--gold);font-size:clamp(14px,1.5vw,22px);line-height:2.6;opacity:0;transform:translateX(30px);white-space:nowrap}
+.math-line .katex{color:inherit}
 .math-line.show{animation:mathReveal .8s cubic-bezier(.16,.73,.2,1) forwards}
 @keyframes mathReveal{to{opacity:.4;transform:translateX(0)}}
-.math-line.bright{font-size:clamp(20px,2.2vw,34px)}
+.math-line.bright{font-size:clamp(17px,1.9vw,28px)}
 .math-line.bright.show{animation:mathRevealBright .8s cubic-bezier(.16,.73,.2,1) forwards}
 @keyframes mathRevealBright{to{opacity:.65;transform:translateX(0)}}
-.math-line.dim{font-size:clamp(13px,1.3vw,18px)}
+.math-line.dim{font-size:clamp(11px,1.1vw,16px)}
 .math-line.dim.show{animation:mathRevealDim .8s cubic-bezier(.16,.73,.2,1) forwards}
 @keyframes mathRevealDim{to{opacity:.22;transform:translateX(0)}}
 
@@ -51,7 +53,7 @@ body{font-family:'Noto Sans JP','Hiragino Sans',var(--font-body);user-select:non
 .cell-desc{font-size:clamp(12px,1.1vw,15px);color:var(--gold-dim);line-height:1.5}
 .marquee{overflow:hidden;margin-top:2em;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
 .marquee-inner{display:flex;gap:2.5em;white-space:nowrap;width:max-content;animation:scroll 40s linear infinite;font-size:clamp(14px,1.4vw,19px);color:var(--gold)}
-.marquee-inner span::before{content:"◆ ";color:var(--gold-dim)}
+.marquee-inner span::before{content:"\25C6 ";color:var(--gold-dim)}
 @keyframes scroll{to{transform:translateX(-50%)}}
 .founder-name{font:300 clamp(36px,6vw,80px)/1.1 var(--font-display);color:var(--gold-light);letter-spacing:.02em}
 .founder-list{list-style:none;margin-top:1.8em;font-size:clamp(14px,1.4vw,20px);color:var(--text-secondary)}
@@ -78,182 +80,176 @@ body{font-family:'Noto Sans JP','Hiragino Sans',var(--font-body);user-select:non
 <div id="brand">Tokyo Computing</div>
 <div id="overlay"></div>
 <div id="progress"></div>
-<div id="hud"><button id="bp">←</button><span id="counter">1/13</span><button id="bpp">❚❚</button><button id="bn">→</button></div>
+<div id="hud"><button id="bp">&larr;</button><span id="counter">1/13</span><button id="bpp">&#10074;&#10074;</button><button id="bn">&rarr;</button></div>
 
 <script>
 const SLIDE_MATH = [
   // 0: AI Industrial Revolution — Bayes + Information theory
   [
-    {t:'P(A|B) = P(B|A) · P(A) / P(B)', cls:'bright'},
+    {t:String.raw`P(A \mid B) = \frac{P(B \mid A)\, P(A)}{P(B)}`, cls:'bright'},
     {t:''},
-    {t:'H(X) = −Σᵢ p(xᵢ) log p(xᵢ)', cls:'bright'},
+    {t:String.raw`H(X) = -\sum_{i} p(x_i) \log p(x_i)`, cls:'bright'},
     {t:''},
-    {t:'DKL(P‖Q) = Σ P(x) log P(x)/Q(x)'},
+    {t:String.raw`D_{\mathrm{KL}}(P \,\|\, Q) = \sum_{x} P(x) \ln \frac{P(x)}{Q(x)}`},
     {t:''},
-    {t:'I(X;Y) = H(X) − H(X|Y)', cls:'dim'},
+    {t:String.raw`I(X;Y) = H(X) - H(X \mid Y)`, cls:'dim'},
     {t:''},
-    {t:'E[X] = ∫ x dF(x)'},
-    {t:'Var(X) = E[X²] − (E[X])²', cls:'dim'},
+    {t:String.raw`\mathbb{E}[X] = \int_{-\infty}^{\infty} x \, dF(x)`},
+    {t:String.raw`\mathrm{Var}(X) = \mathbb{E}[X^2] - \bigl(\mathbb{E}[X]\bigr)^2`, cls:'dim'},
   ],
-  // 1: どう変わるか — Bellman + Policy gradient
+  // 1: Bellman + Policy gradient
   [
-    {t:'V*(s) = max_a [ R(s,a) +', cls:'bright'},
-    {t:'          γ Σₛ′ P(s′|s,a) V*(s′) ]', cls:'bright'},
+    {t:String.raw`V^{*}(s) = \max_{a} \biggl[ R(s,a) + \gamma \sum_{s'} P(s' \mid s,a)\, V^{*}(s') \biggr]`, cls:'bright'},
     {t:''},
-    {t:'π*(s) = argmax_a Q*(s, a)'},
+    {t:String.raw`\pi^{*}(s) = \arg\max_{a} Q^{*}(s, a)`},
     {t:''},
-    {t:'Q(s,a) ← Q(s,a) +', cls:'dim'},
-    {t:'  α[r + γ max_a′ Q(s′,a′) − Q(s,a)]', cls:'dim'},
+    {t:String.raw`Q(s,a) \leftarrow Q(s,a) + \alpha \bigl[ r + \gamma \max_{a'} Q(s',a') - Q(s,a) \bigr]`, cls:'dim'},
     {t:''},
-    {t:'∇_θ J(θ) = E[ ∇_θ log π_θ(a|s) · A(s,a) ]', cls:'bright'},
+    {t:String.raw`\nabla_{\theta} J(\theta) = \mathbb{E}_{\pi_\theta} \bigl[ \nabla_{\theta} \log \pi_{\theta}(a \mid s) \cdot A(s,a) \bigr]`, cls:'bright'},
+    {t:''},
+    {t:String.raw`L(\theta) = \mathbb{E}_t \bigl[ \min\bigl( r_t(\theta)\, \hat{A}_t,\; \mathrm{clip}(r_t, 1\!-\!\epsilon, 1\!+\!\epsilon)\, \hat{A}_t \bigr) \bigr]`, cls:'dim'},
   ],
   // 2: Tokyo Computing — KKT + Lagrangian duality
   [
-    {t:'L(x,λ,μ) = f(x) + Σᵢ λᵢ gᵢ(x) + Σⱼ μⱼ hⱼ(x)', cls:'bright'},
+    {t:String.raw`\mathcal{L}(x,\lambda,\mu) = f(x) + \sum_{i} \lambda_i\, g_i(x) + \sum_{j} \mu_j\, h_j(x)`, cls:'bright'},
     {t:''},
-    {t:'∇ₓL(x*,λ*,μ*) = 0'},
-    {t:'gᵢ(x*) ≤ 0,   λᵢ* ≥ 0'},
-    {t:'λᵢ* gᵢ(x*) = 0    ∀i', cls:'dim'},
+    {t:String.raw`\nabla_x \mathcal{L}(x^*,\lambda^*,\mu^*) = 0`},
+    {t:String.raw`g_i(x^*) \le 0, \quad \lambda_i^* \ge 0`},
+    {t:String.raw`\lambda_i^*\, g_i(x^*) = 0 \quad \forall\, i`, cls:'dim'},
     {t:''},
-    {t:'max_λ≥0  min_x  L(x,λ)', cls:'bright'},
-    {t:'d* ≤ p*   (weak duality)'},
-    {t:'d* = p*   (strong duality, Slater)', cls:'dim'},
+    {t:String.raw`\max_{\lambda \ge 0}\; \min_{x}\; \mathcal{L}(x, \lambda)`, cls:'bright'},
+    {t:String.raw`d^* \le p^* \quad \text{(weak duality)}`},
+    {t:String.raw`d^* = p^* \quad \text{(strong duality, Slater)}`, cls:'dim'},
   ],
-  // 3: Portfolio Optimization — Markowitz + Black-Scholes + Itô
+  // 3: Portfolio Optimization — Markowitz + Black-Scholes + Ito
   [
-    {t:'min  ½ wᵀΣw', cls:'bright'},
-    {t:'s.t.  wᵀμ ≥ r₀,   wᵀ𝟙 = 1'},
+    {t:String.raw`\min_{w}\; \tfrac{1}{2}\, w^\top \Sigma\, w \quad \text{s.t.}\; w^\top \mu \ge r_0,\; w^\top \mathbf{1} = 1`, cls:'bright'},
     {t:''},
-    {t:'w* = Σ⁻¹(μ−r_f 𝟙) / 𝟙ᵀΣ⁻¹(μ−r_f 𝟙)', cls:'bright'},
+    {t:String.raw`w^* = \frac{\Sigma^{-1}(\mu - r_f \mathbf{1})}{\mathbf{1}^\top \Sigma^{-1}(\mu - r_f \mathbf{1})}`, cls:'bright'},
     {t:''},
-    {t:'dS = μS dt + σS dWₜ   (GBM)', cls:'dim'},
+    {t:String.raw`dS_t = \mu\, S_t\, dt + \sigma\, S_t\, dW_t`, cls:'dim'},
     {t:''},
-    {t:'∂V/∂t + ½σ²S²∂²V/∂S² + rS∂V/∂S − rV = 0', cls:'bright'},
+    {t:String.raw`\frac{\partial V}{\partial t} + \frac{1}{2}\sigma^2 S^2 \frac{\partial^2 V}{\partial S^2} + r S \frac{\partial V}{\partial S} - rV = 0`, cls:'bright'},
     {t:''},
-    {t:'C = SΦ(d₁) − Ke⁻ʳᵀΦ(d₂)'},
-    {t:'d₁ = [ln(S/K)+(r+σ²/2)T] / σ√T', cls:'dim'},
+    {t:String.raw`C = S\,\Phi(d_1) - K e^{-rT}\Phi(d_2)`},
+    {t:String.raw`d_1 = \frac{\ln(S/K) + (r + \sigma^2/2)\,T}{\sigma\sqrt{T}}`, cls:'dim'},
   ],
   // 4: Procurement — LP duality + Simplex + Assignment
   [
-    {t:'min  cᵀx    s.t.  Ax = b,  x ≥ 0', cls:'bright'},
+    {t:String.raw`\min\; \mathbf{c}^\top \mathbf{x} \quad \text{s.t.}\; A\mathbf{x} = \mathbf{b},\; \mathbf{x} \ge \mathbf{0}`, cls:'bright'},
     {t:''},
-    {t:'max  bᵀy    s.t.  Aᵀy ≤ c', cls:'bright'},
+    {t:String.raw`\max\; \mathbf{b}^\top \mathbf{y} \quad \text{s.t.}\; A^\top \mathbf{y} \le \mathbf{c}`, cls:'bright'},
     {t:''},
-    {t:'cᵀx* = bᵀy*   (strong duality)', cls:'dim'},
+    {t:String.raw`\mathbf{c}^\top \mathbf{x}^* = \mathbf{b}^\top \mathbf{y}^* \quad \text{(strong duality)}`, cls:'dim'},
     {t:''},
-    {t:'x_B = B⁻¹b − B⁻¹Nxₙ'},
-    {t:'z̄ⱼ = cⱼ − c_Bᵀ B⁻¹ aⱼ', cls:'dim'},
+    {t:String.raw`\mathbf{x}_B = B^{-1}\mathbf{b} - B^{-1}N\,\mathbf{x}_N`},
+    {t:String.raw`\bar{z}_j = c_j - \mathbf{c}_B^\top B^{-1} \mathbf{a}_j`, cls:'dim'},
     {t:''},
-    {t:'min Σᵢ Σⱼ cᵢⱼ xᵢⱼ', cls:'bright'},
-    {t:'s.t.  Σⱼ xᵢⱼ = 1,  Σᵢ xᵢⱼ = 1,  xᵢⱼ ∈ {0,1}'},
+    {t:String.raw`\min \sum_{i}\sum_{j} c_{ij}\, x_{ij} \quad \text{s.t.}\; \sum_j x_{ij}=1,\; \sum_i x_{ij}=1`, cls:'bright'},
   ],
   // 5: Efficiency — MLE + Fisher information + Neyman-Pearson
   [
-    {t:'θ̂_ML = argmax_θ Σᵢ log f(xᵢ|θ)', cls:'bright'},
+    {t:String.raw`\hat{\theta}_{\mathrm{ML}} = \arg\max_{\theta} \sum_{i=1}^{n} \log f(x_i \mid \theta)`, cls:'bright'},
     {t:''},
-    {t:'I(θ) = −E[ ∂² log f(X|θ) / ∂θ² ]', cls:'bright'},
+    {t:String.raw`\mathcal{I}(\theta) = -\mathbb{E}\!\left[\frac{\partial^2 \log f(X \mid \theta)}{\partial \theta^2}\right]`, cls:'bright'},
     {t:''},
-    {t:'Var(θ̂) ≥ 1 / nI(θ)   (Cramér-Rao)', cls:'dim'},
+    {t:String.raw`\mathrm{Var}(\hat{\theta}) \ge \frac{1}{n\,\mathcal{I}(\theta)} \quad \text{(Cram\'{e}r–Rao)}`, cls:'dim'},
     {t:''},
-    {t:'Λ(x) = L(θ₁|x) / L(θ₀|x)'},
-    {t:'reject H₀ if Λ(x) > kα', cls:'dim'},
+    {t:String.raw`\Lambda(\mathbf{x}) = \frac{L(\theta_1 \mid \mathbf{x})}{L(\theta_0 \mid \mathbf{x})}`},
     {t:''},
-    {t:'E_θ₀[φ(X)] = α'},
-    {t:'max E_θ₁[φ(X)]   (Neyman-Pearson)', cls:'bright'},
+    {t:String.raw`\mathbb{E}_{\theta_0}[\varphi(X)] = \alpha`},
+    {t:String.raw`\max\; \mathbb{E}_{\theta_1}[\varphi(X)] \quad \text{(Neyman–Pearson)}`, cls:'bright'},
   ],
   // 6: RAG — Attention + EM algorithm + ELBO
   [
-    {t:'Attn(Q,K,V) = softmax(QKᵀ/√dₖ) V', cls:'bright'},
+    {t:String.raw`\mathrm{Attention}(Q,K,V) = \mathrm{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right) V`, cls:'bright'},
     {t:''},
-    {t:'softmax(zᵢ) = eᶻⁱ / Σⱼ eᶻʲ'},
+    {t:String.raw`\mathrm{softmax}(z_i) = \frac{e^{z_i}}{\sum_{j} e^{z_j}}`},
     {t:''},
-    {t:'E-step:  q(z) = P(z|x, θ⁽ᵗ⁾)', cls:'bright'},
-    {t:'M-step:  θ⁽ᵗ⁺¹⁾ = argmax_θ E_q[log P(x,z|θ)]', cls:'bright'},
+    {t:String.raw`\text{E-step:}\quad q(z) = P(z \mid x,\, \theta^{(t)})`, cls:'bright'},
+    {t:String.raw`\text{M-step:}\quad \theta^{(t+1)} = \arg\max_{\theta}\, \mathbb{E}_{q}\!\bigl[\log P(x,z \mid \theta)\bigr]`, cls:'bright'},
     {t:''},
-    {t:'ELBO = E_q[log P(x,z|θ)] − E_q[log q(z)]', cls:'dim'},
+    {t:String.raw`\mathcal{L}(\theta,q) = \mathbb{E}_{q}[\log P(x,z \mid \theta)] - \mathbb{E}_{q}[\log q(z)]`, cls:'dim'},
     {t:''},
-    {t:'log P(x|θ) ≥ ELBO   (Jensen)'},
-    {t:'KL(q‖p) = log P(x|θ) − ELBO', cls:'dim'},
+    {t:String.raw`\log P(x \mid \theta) \ge \mathcal{L}(\theta, q) \quad \text{(ELBO)}`, cls:'dim'},
   ],
   // 7: Six Domains (full-width, no math panel)
   [
-    {t:'min f(x)  s.t. gᵢ(x) ≤ 0', cls:'bright'},
+    {t:String.raw`\min_{x}\, f(x) \quad \text{s.t.}\; g_i(x) \le 0`},
     {t:''},
-    {t:'CVaRα = E[X | X ≤ VaRα]'},
+    {t:String.raw`\mathrm{CVaR}_\alpha = \mathbb{E}[X \mid X \le \mathrm{VaR}_\alpha]`},
     {t:''},
-    {t:'ŷ = argmax_y P(y|x; θ)', cls:'bright'},
+    {t:String.raw`\hat{y} = \arg\max_{y}\, P(y \mid x;\, \theta)`, cls:'bright'},
     {t:''},
-    {t:'max Σₜ pₜ qₜ − C(qₜ)'},
+    {t:String.raw`\max \sum_t p_t\, q_t - C(q_t)`},
     {t:''},
-    {t:'dXₜ = μ(Xₜ)dt + σ(Xₜ)dWₜ', cls:'dim'},
+    {t:String.raw`dX_t = \mu(X_t)\,dt + \sigma(X_t)\,dW_t`, cls:'dim'},
   ],
   // 8: 30+ Engagements — ARIMA + Max-flow + Queueing + HJB
   [
-    {t:'yₜ = c + Σᵢ φᵢ yₜ₋ᵢ + Σⱼ θⱼ εₜ₋ⱼ + εₜ', cls:'bright'},
-    {t:'  ARIMA(p,d,q)'},
+    {t:String.raw`y_t = c + \sum_{i=1}^{p} \phi_i\, y_{t-i} + \sum_{j=1}^{q} \theta_j\, \varepsilon_{t-j} + \varepsilon_t`, cls:'bright'},
+    {t:String.raw`\quad \text{ARIMA}(p,d,q)`, cls:'dim'},
     {t:''},
-    {t:'max flow = min cut   (Ford-Fulkerson)', cls:'bright'},
+    {t:String.raw`\max\;\mathrm{flow} = \min\;\mathrm{cut} \quad \text{(Ford–Fulkerson)}`, cls:'bright'},
     {t:''},
-    {t:'L = λ/μ,   W = 1/(μ−λ)', cls:'dim'},
-    {t:'Lq = λ²/μ(μ−λ)   (M/M/1)'},
+    {t:String.raw`L = \frac{\lambda}{\mu}, \quad W = \frac{1}{\mu - \lambda}`, cls:'dim'},
+    {t:String.raw`L_q = \frac{\lambda^2}{\mu(\mu - \lambda)} \quad \text{(M/M/1)}`},
     {t:''},
-    {t:'V(x,t) = max_u ∫ₜᵀ L(x,u) ds + Φ(x(T))', cls:'bright'},
-    {t:'ẋ = f(x, u),   x(t₀) = x₀'},
+    {t:String.raw`V(x,t) = \max_{u} \int_t^T \! L(x,u)\, ds + \Phi\bigl(x(T)\bigr)`, cls:'bright'},
   ],
   // 9: Founder — Continuity eq + Social force + Nash + HJB
   [
-    {t:'∂ρ/∂t + ∇·(ρ v) = 0', cls:'bright'},
+    {t:String.raw`\frac{\partial \rho}{\partial t} + \nabla \cdot (\rho\, \mathbf{v}) = 0`, cls:'bright'},
     {t:''},
-    {t:'m dvᵢ/dt = mₐ(v⁰ᵢ−vᵢ)/τ +', cls:'bright'},
-    {t:'  Σⱼ f_soc(rᵢⱼ) + Σ_W f_wall(rᵢ_W)'},
+    {t:String.raw`m\,\frac{d\mathbf{v}_i}{dt} = m_a \frac{\mathbf{v}_i^0 - \mathbf{v}_i}{\tau} + \sum_j \mathbf{f}_{\mathrm{soc}}(r_{ij}) + \sum_W \mathbf{f}_{\mathrm{wall}}`, cls:'bright'},
     {t:''},
-    {t:'uᵢ(sᵢ*,s₋ᵢ*) ≥ uᵢ(sᵢ,s₋ᵢ*)   ∀sᵢ', cls:'dim'},
+    {t:String.raw`u_i(s_i^*,\, s_{-i}^*) \ge u_i(s_i,\, s_{-i}^*) \quad \forall\, s_i`, cls:'dim'},
     {t:''},
-    {t:'Φ(x) = −kT ln Z'},
-    {t:'Z = Σ_states exp(−E(s)/kT)', cls:'dim'},
+    {t:String.raw`\Phi(x) = -k_B T \ln \mathcal{Z}`},
+    {t:String.raw`\mathcal{Z} = \sum_{\text{states}} \exp\!\bigl(-E(s)/k_B T\bigr)`, cls:'dim'},
     {t:''},
-    {t:'H(∂ₓV, ∂ₜV, x, t) = 0   (HJB)', cls:'bright'},
+    {t:String.raw`H\!\left(\frac{\partial V}{\partial x},\, \frac{\partial V}{\partial t},\, x,\, t\right) = 0 \quad \text{(HJB)}`, cls:'bright'},
   ],
-  // 10: 数学は経営の言語 — CIR + Reinsurance + Solvency
+  // 10: Mathematics as the Language of Management — CIR + Reinsurance + Solvency
   [
-    {t:'dr = κ(θ−r)dt + σ√r dW   (CIR)', cls:'bright'},
+    {t:String.raw`dr_t = \kappa(\theta - r_t)\,dt + \sigma\sqrt{r_t}\, dW_t \quad \text{(CIR)}`, cls:'bright'},
     {t:''},
-    {t:'P(t,T) = A(t,T) e⁻ᴮ⁽ᵗ·ᵀ⁾ʳ⁽ᵗ⁾', cls:'dim'},
+    {t:String.raw`P(t,T) = A(t,T)\, e^{-B(t,T)\, r(t)}`, cls:'dim'},
     {t:''},
-    {t:'min_d E[(X−d)₊] + (1+ρ)E[min(X,d)]', cls:'bright'},
+    {t:String.raw`\min_{d}\; \mathbb{E}\bigl[(X - d)_+\bigr] + (1+\rho)\,\mathbb{E}\bigl[\min(X,d)\bigr]`, cls:'bright'},
     {t:''},
-    {t:'ψ(u) = P(sup_{t≥0} Σᵢ Xᵢ − ct > u)', cls:'dim'},
+    {t:String.raw`\psi(u) = \Pr\!\left(\sup_{t \ge 0} \sum_{i=1}^{N(t)} X_i - ct > u\right)`, cls:'dim'},
     {t:''},
-    {t:'SCR = VaR₉₉.₅(L) − E[L]', cls:'bright'},
+    {t:String.raw`\mathrm{SCR} = \mathrm{VaR}_{99.5\%}(L) - \mathbb{E}[L]`, cls:'bright'},
     {t:''},
-    {t:'R(π) = E[Rₚ] − λ · VaRα(Rₚ)'},
+    {t:String.raw`R(\pi) = \mathbb{E}[R_p] - \lambda \cdot \mathrm{VaR}_\alpha(R_p)`},
   ],
-  // 11: アルゴリズムは設計図 — Pontryagin + LQR + SVM
+  // 11: Algorithms as Blueprints — Pontryagin + LQR + SVM
   [
-    {t:'∂H/∂u = 0,   λ̇ = −∂H/∂x', cls:'bright'},
-    {t:'H = L(x,u) + λᵀf(x,u)   (Pontryagin)'},
+    {t:String.raw`\frac{\partial H}{\partial u} = 0, \quad \dot{\lambda} = -\frac{\partial H}{\partial x}`, cls:'bright'},
+    {t:String.raw`H = L(x,u) + \lambda^\top f(x,u) \quad \text{(Pontryagin)}`, cls:'dim'},
     {t:''},
-    {t:'J = ∫₀∞ (xᵀQx + uᵀRu) dt', cls:'bright'},
-    {t:'u* = −R⁻¹BᵀPx   (LQR)'},
-    {t:'AᵀP + PA − PBR⁻¹BᵀP + Q = 0', cls:'dim'},
+    {t:String.raw`J = \int_0^\infty \!\bigl(x^\top Q\, x + u^\top R\, u\bigr) dt`, cls:'bright'},
+    {t:String.raw`u^* = -R^{-1} B^\top P\, x \quad \text{(LQR)}`},
+    {t:String.raw`A^\top P + PA - PBR^{-1}B^\top P + Q = 0 \quad \text{(Riccati)}`, cls:'dim'},
     {t:''},
-    {t:'min ½‖w‖² + C Σᵢ ξᵢ', cls:'bright'},
-    {t:'s.t.  yᵢ(wᵀφ(xᵢ)+b) ≥ 1−ξᵢ'},
-    {t:'K(x,x′) = ⟨φ(x), φ(x′)⟩', cls:'dim'},
+    {t:String.raw`\min_{w,\xi}\; \frac{1}{2}\|w\|^2 + C\sum_{i=1}^{n} \xi_i`, cls:'bright'},
+    {t:String.raw`\text{s.t.}\; y_i\bigl(w^\top \varphi(x_i) + b\bigr) \ge 1 - \xi_i`},
+    {t:String.raw`K(x, x') = \langle\, \varphi(x),\, \varphi(x') \,\rangle`, cls:'dim'},
   ],
   // 12: CTA — Euler-Lagrange + CLT + Chebyshev
   [
-    {t:'δJ/δy = ∂F/∂y − d/dx(∂F/∂y′) = 0', cls:'bright'},
+    {t:String.raw`\frac{\delta J}{\delta y} = \frac{\partial F}{\partial y} - \frac{d}{dx}\!\left(\frac{\partial F}{\partial y'}\right) = 0`, cls:'bright'},
     {t:''},
-    {t:'√n (X̄ₙ − μ)/σ  →  N(0,1)', cls:'bright'},
+    {t:String.raw`\frac{\sqrt{n}\,(\bar{X}_n - \mu)}{\sigma} \xrightarrow{d} \mathcal{N}(0,1)`, cls:'bright'},
     {t:''},
-    {t:'E[g(X)] ≥ g(E[X])   (Jensen)', cls:'dim'},
+    {t:String.raw`\mathbb{E}[g(X)] \ge g\bigl(\mathbb{E}[X]\bigr) \quad \text{(Jensen)}`, cls:'dim'},
     {t:''},
-    {t:'P(|X−μ| ≥ kσ) ≤ 1/k²   (Chebyshev)'},
+    {t:String.raw`\Pr\bigl(|X - \mu| \ge k\sigma\bigr) \le \frac{1}{k^2} \quad \text{(Chebyshev)}`},
     {t:''},
-    {t:'∂u/∂t = ∇²u   (Heat equation)'},
+    {t:String.raw`\frac{\partial u}{\partial t} = \nabla^2 u \quad \text{(Heat equation)}`},
     {t:''},
-    {t:'∎   Q.E.D.', cls:'bright'},
+    {t:String.raw`\blacksquare \quad \text{Q.E.D.}`, cls:'bright'},
   ],
 ];
 
@@ -329,6 +325,16 @@ const TOTAL=SLIDES.reduce((a,s)=>a+s.d,0);
 let cur=0,elapsed=0,playing=true;
 let mathTimers=[];
 
+function renderMath(container){
+  container.querySelectorAll('.math-line[data-mi]').forEach(el=>{
+    const tex=el.getAttribute('data-tex');
+    if(tex){
+      try{katex.render(tex,el,{displayMode:false,throwOnError:false,strict:false});}
+      catch(e){el.textContent=tex;}
+    }
+  });
+}
+
 function showSlide(i){
   i=Math.max(0,Math.min(SLIDES.length-1,i));
   cur=i;elapsed=0;
@@ -343,13 +349,17 @@ function showSlide(i){
   let mathHTML='';
   if(!SLIDES[i].full&&mathLines.length){
     mathHTML=`<div class="slide-math">${mathLines.map((m,j)=>
-      m.t?`<div class="math-line${m.cls?' '+m.cls:''}" data-mi="${j}">${m.t}</div>`
+      m.t?`<div class="math-line${m.cls?' '+m.cls:''}" data-mi="${j}" data-tex="${m.t.replace(/"/g,'&quot;')}">&nbsp;</div>`
       :'<div class="math-line" data-mi="'+j+'" style="height:.6em"></div>'
     ).join('')}</div>`;
   }
 
   div.innerHTML=`<div class="slide-content">${SLIDES[i].html}</div>${mathHTML}`;
   overlay.appendChild(div);
+
+  if(typeof katex!=='undefined') renderMath(div);
+  else document.querySelector('script[src*="katex"]').addEventListener('load',()=>renderMath(div),{once:true});
+
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
     div.classList.add('active');
     div.querySelectorAll('.math-line[data-mi]').forEach(el=>{
