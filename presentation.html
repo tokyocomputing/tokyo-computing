@@ -28,13 +28,13 @@ body{font-family:'Noto Sans JP','Hiragino Sans',var(--font-body);user-select:non
 .math-line{color:var(--gold);font-size:clamp(14px,1.5vw,22px);line-height:2.6;opacity:0;transform:translateX(30px);white-space:nowrap}
 .math-line .katex{color:inherit}
 .math-line.show{animation:mathReveal .8s cubic-bezier(.16,.73,.2,1) forwards}
-@keyframes mathReveal{to{opacity:.4;transform:translateX(0)}}
+@keyframes mathReveal{to{opacity:.85;transform:translateX(0)}}
 .math-line.bright{font-size:clamp(17px,1.9vw,28px)}
 .math-line.bright.show{animation:mathRevealBright .8s cubic-bezier(.16,.73,.2,1) forwards}
-@keyframes mathRevealBright{to{opacity:.65;transform:translateX(0)}}
+@keyframes mathRevealBright{to{opacity:1;transform:translateX(0)}}
 .math-line.dim{font-size:clamp(11px,1.1vw,16px)}
 .math-line.dim.show{animation:mathRevealDim .8s cubic-bezier(.16,.73,.2,1) forwards}
-@keyframes mathRevealDim{to{opacity:.22;transform:translateX(0)}}
+@keyframes mathRevealDim{to{opacity:.55;transform:translateX(0)}}
 
 .r{opacity:0;transform:translateY(18px);filter:blur(4px);animation:reveal 1.6s cubic-bezier(.16,.73,.2,1) forwards;animation-delay:var(--d,0s)}
 @keyframes reveal{to{opacity:1;transform:none;filter:none}}
