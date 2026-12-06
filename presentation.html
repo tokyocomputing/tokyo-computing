@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500;700&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <style>
 :root{
   --bg-primary:#ffffff;--bg-secondary:#f6f5f2;
@@ -325,16 +325,6 @@ const TOTAL=SLIDES.reduce((a,s)=>a+s.d,0);
 let cur=0,elapsed=0,playing=true;
 let mathTimers=[];
 
-function renderMath(container){
-  container.querySelectorAll('.math-line[data-mi]').forEach(el=>{
-    const tex=el.getAttribute('data-tex');
-    if(tex){
-      try{katex.render(tex,el,{displayMode:false,throwOnError:false,strict:false});}
-      catch(e){el.textContent=tex;}
-    }
-  });
-}
-
 function showSlide(i){
   i=Math.max(0,Math.min(SLIDES.length-1,i));
   cur=i;elapsed=0;
@@ -349,7 +339,7 @@ function showSlide(i){
   let mathHTML='';
   if(!SLIDES[i].full&&mathLines.length){
     mathHTML=`<div class="slide-math">${mathLines.map((m,j)=>
-      m.t?`<div class="math-line${m.cls?' '+m.cls:''}" data-mi="${j}" data-tex="${m.t.replace(/"/g,'&quot;')}">&nbsp;</div>`
+      m.t?`<div class="math-line${m.cls?' '+m.cls:''}" data-mi="${j}"></div>`
       :'<div class="math-line" data-mi="'+j+'" style="height:.6em"></div>'
     ).join('')}</div>`;
   }
@@ -357,8 +347,14 @@ function showSlide(i){
   div.innerHTML=`<div class="slide-content">${SLIDES[i].html}</div>${mathHTML}`;
   overlay.appendChild(div);
 
-  if(typeof katex!=='undefined') renderMath(div);
-  else document.querySelector('script[src*="katex"]').addEventListener('load',()=>renderMath(div),{once:true});
+  div.querySelectorAll('.math-line[data-mi]').forEach(el=>{
+    const idx=+el.dataset.mi;
+    const m=mathLines[idx];
+    if(m&&m.t){
+      try{katex.render(m.t,el,{displayMode:false,throwOnError:false,strict:false});}
+      catch(e){el.textContent=m.t;}
+    }
+  });
 
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
     div.classList.add('active');
