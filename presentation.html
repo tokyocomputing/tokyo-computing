@@ -2,167 +2,278 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tokyo Computing — The Next Revolution</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500;700&family=Noto+Sans+JP:wght@300;400;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500;700&family=Noto+Sans+JP:wght@300;400;700&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f5e6d0;--bg2:#ecdac0;--ink:#1a1208;--ink2:#3d2e18;--gold:#8a6d2b;--gold-bright:#6b520f;--accent:#c4a35a;color-scheme:light}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink)}
-body{font-family:"Noto Sans JP","Hiragino Sans",sans-serif;user-select:none;-webkit-user-select:none}
-
-/* math formulas background */
-#math-bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-.math-formula{position:absolute;font-family:"EB Garamond","Cormorant Garamond",serif;font-style:italic;white-space:nowrap;opacity:0;animation:floatFormula linear infinite}
-@keyframes floatFormula{
-  0%{transform:translateY(0) rotate(var(--rot,0deg));opacity:0}
-  5%{opacity:var(--op,.08)}
-  90%{opacity:var(--op,.08)}
-  100%{transform:translateY(calc(-100vh - 80px)) rotate(var(--rot,0deg));opacity:0}
+:root{
+  --bg-primary:#ffffff;--bg-secondary:#f6f5f2;
+  --gold:#8a6d2b;--gold-light:#6b5420;--gold-dim:#a8884a;
+  --text-primary:#1a1a1a;--text-secondary:#3a3a3a;--text-muted:#666;
+  --border:rgba(0,0,0,.08);--border-gold:rgba(138,109,43,.3);
+  --font-display:'Cormorant Garamond',Georgia,serif;
+  --font-body:'DM Sans',system-ui,sans-serif;
+  --font-math:'Caveat',cursive;
 }
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--bg-primary);color:var(--text-primary)}
+body{font-family:'Noto Sans JP','Hiragino Sans',var(--font-body);user-select:none;-webkit-user-select:none}
 
-/* subtle canvas particles */
-canvas#particles{position:fixed;inset:0;z-index:1;pointer-events:none}
-
-#overlay{position:fixed;inset:0;z-index:2;display:grid;place-items:center;padding:6vh 7vw;pointer-events:none}
-.slide{position:absolute;inset:0;display:grid;place-items:center;padding:6vh 7vw;opacity:0;transition:opacity .9s cubic-bezier(.4,0,.2,1),transform .9s cubic-bezier(.4,0,.2,1);transform:translateY(24px);pointer-events:auto}
+#overlay{position:fixed;inset:0;z-index:2;display:grid;place-items:center;pointer-events:none}
+.slide{position:absolute;inset:0;display:grid;align-items:center;grid-template-columns:1fr 42%;padding:6vh 5vw;gap:4vw;opacity:0;transition:opacity .9s cubic-bezier(.4,0,.2,1),transform .9s cubic-bezier(.4,0,.2,1);transform:translateY(24px);pointer-events:auto}
 .slide.active{opacity:1;transform:none}
-.slide-inner{width:min(1200px,100%)}
+.slide.full-width{grid-template-columns:1fr}
+.slide-content{z-index:1}
+.slide-math{z-index:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-left:2vw;overflow:hidden;height:80vh;position:relative}
+
+.math-line{font-family:var(--font-math);color:var(--gold);font-size:clamp(20px,2.2vw,32px);line-height:2.2;opacity:0;transform:translateX(30px);white-space:nowrap}
+.math-line.show{animation:mathReveal .8s cubic-bezier(.16,.73,.2,1) forwards}
+@keyframes mathReveal{to{opacity:.45;transform:translateX(0)}}
+.math-line.bright{font-size:clamp(26px,2.8vw,42px);font-weight:600}
+.math-line.bright.show{animation:mathRevealBright .8s cubic-bezier(.16,.73,.2,1) forwards}
+@keyframes mathRevealBright{to{opacity:.7;transform:translateX(0)}}
+.math-line.dim{font-size:clamp(16px,1.6vw,22px)}
+.math-line.dim.show{animation:mathRevealDim .8s cubic-bezier(.16,.73,.2,1) forwards}
+@keyframes mathRevealDim{to{opacity:.25;transform:translateX(0)}}
 
 .r{opacity:0;transform:translateY(18px);filter:blur(4px);animation:reveal 1.6s cubic-bezier(.16,.73,.2,1) forwards;animation-delay:var(--d,0s)}
 @keyframes reveal{to{opacity:1;transform:none;filter:none}}
 
-.kicker{font:400 clamp(11px,1.2vw,15px)/1 "Cormorant Garamond",serif;color:var(--gold);letter-spacing:.25em;text-transform:uppercase;margin-bottom:1.5em}
-.headline{font-weight:300;font-size:clamp(32px,5.5vw,80px);line-height:1.2;letter-spacing:.01em;text-wrap:balance;color:var(--ink)}
-.headline b,.headline strong{font-weight:700;color:var(--gold-bright)}
+.kicker{font:400 clamp(11px,1.2vw,15px)/1 var(--font-display);color:var(--gold);letter-spacing:.25em;text-transform:uppercase;margin-bottom:1.5em}
+.headline{font-weight:300;font-size:clamp(32px,5vw,72px);line-height:1.2;letter-spacing:.01em;text-wrap:balance;color:var(--text-primary)}
+.headline b,.headline strong{font-weight:700;color:var(--gold-light)}
 .headline em{font-style:normal;color:var(--gold)}
-.body-text{font-size:clamp(15px,1.6vw,22px);color:var(--ink2);line-height:1.8;margin-top:1.6em;max-width:38em}
-.number{font:300 clamp(72px,16vw,220px)/1 "Cormorant Garamond",serif;color:var(--gold-bright);letter-spacing:-.03em;white-space:nowrap}
-.number small{font:700 .28em "Noto Sans JP",sans-serif;color:var(--ink2);letter-spacing:0;margin-left:.12em;vertical-align:.15em}
-.dot{display:inline-block;width:8px;height:8px;background:var(--accent);border-radius:50%;margin-right:.7em}
-.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5vh 3vw;margin-top:2.4em}
-.grid-3 .cell{border-top:1px solid rgba(138,109,43,.18);padding-top:1em}
-.cell-title{font-size:clamp(16px,1.8vw,24px);font-weight:700;color:var(--ink);margin-bottom:.3em}
-.cell-desc{font-size:clamp(13px,1.2vw,16px);color:var(--gold);line-height:1.5}
-.marquee{overflow:hidden;margin-top:2.5em;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
-.marquee-inner{display:flex;gap:2.5em;white-space:nowrap;width:max-content;animation:scroll 40s linear infinite;font-size:clamp(14px,1.5vw,20px);color:var(--gold)}
-.marquee-inner span::before{content:"◆ ";color:var(--accent)}
+.body-text{font-size:clamp(15px,1.5vw,21px);color:var(--text-secondary);line-height:1.8;margin-top:1.6em;max-width:38em}
+.number{font:300 clamp(64px,14vw,180px)/1 var(--font-display);color:var(--gold-light);letter-spacing:-.03em;white-space:nowrap}
+.number small{font:700 .28em 'Noto Sans JP',sans-serif;color:var(--text-secondary);letter-spacing:0;margin-left:.12em;vertical-align:.15em}
+.dot{display:inline-block;width:8px;height:8px;background:var(--gold);border-radius:50%;margin-right:.7em}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:2vh 2.5vw;margin-top:2em}
+.grid-3 .cell{border-top:1px solid var(--border-gold);padding-top:.8em}
+.cell-title{font-size:clamp(15px,1.6vw,22px);font-weight:700;color:var(--text-primary);margin-bottom:.2em}
+.cell-desc{font-size:clamp(12px,1.1vw,15px);color:var(--gold-dim);line-height:1.5}
+.marquee{overflow:hidden;margin-top:2em;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marquee-inner{display:flex;gap:2.5em;white-space:nowrap;width:max-content;animation:scroll 40s linear infinite;font-size:clamp(14px,1.4vw,19px);color:var(--gold)}
+.marquee-inner span::before{content:"◆ ";color:var(--gold-dim)}
 @keyframes scroll{to{transform:translateX(-50%)}}
-.founder-name{font:300 clamp(40px,7vw,90px)/1.1 "Cormorant Garamond",serif;color:var(--gold-bright);letter-spacing:.02em}
-.founder-list{list-style:none;margin-top:2em;font-size:clamp(15px,1.6vw,21px);color:var(--ink2)}
-.founder-list li{padding:.4em 0;border-top:1px solid rgba(138,109,43,.12)}
-.contact-line{font-size:clamp(13px,1.3vw,17px);color:var(--gold);margin-top:2.5em;line-height:1.8}
-.tech-bar{margin-top:2.2em;font:500 clamp(10px,1vw,13px) "DM Sans",sans-serif;color:var(--gold);letter-spacing:.06em}
-@media(max-width:700px){.grid-3{grid-template-columns:repeat(2,1fr)}}
+.founder-name{font:300 clamp(36px,6vw,80px)/1.1 var(--font-display);color:var(--gold-light);letter-spacing:.02em}
+.founder-list{list-style:none;margin-top:1.8em;font-size:clamp(14px,1.4vw,20px);color:var(--text-secondary)}
+.founder-list li{padding:.35em 0;border-top:1px solid rgba(138,109,43,.12)}
+.contact-line{font-size:clamp(13px,1.2vw,16px);color:var(--gold-dim);margin-top:2em;line-height:1.8}
+.tech-bar{margin-top:1.8em;font:500 clamp(10px,1vw,13px) var(--font-body);color:var(--gold-dim);letter-spacing:.06em}
+@media(max-width:800px){
+  .slide{grid-template-columns:1fr!important;gap:2vh}
+  .slide-math{height:auto;max-height:25vh}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+}
 
-#progress{position:fixed;bottom:0;left:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--gold-bright));z-index:10;width:0;transition:width .4s}
-#hud{position:fixed;right:16px;bottom:10px;z-index:10;font:600 11px "DM Sans",sans-serif;color:rgba(0,0,0,.3);display:flex;align-items:center;gap:4px}
+#progress{position:fixed;bottom:0;left:0;height:2px;background:linear-gradient(90deg,var(--gold-dim),var(--gold));z-index:10;width:0;transition:width .4s}
+#hud{position:fixed;right:16px;bottom:10px;z-index:10;font:600 11px var(--font-body);color:var(--text-muted);display:flex;align-items:center;gap:4px}
 #hud button{all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;font-size:13px;border-radius:4px;color:var(--gold)}
-#hud button:hover{background:rgba(0,0,0,.06)}
+#hud button:hover{background:rgba(138,109,43,.08)}
+
+.sep{width:60px;height:1px;background:var(--border-gold);margin:1.2em 0}
 </style>
 </head><body>
-<div id="math-bg"></div>
-<canvas id="particles"></canvas>
 <div id="overlay"></div>
 <div id="progress"></div>
 <div id="hud"><button id="bp">←</button><span id="counter">1/13</span><button id="bpp">❚❚</button><button id="bn">→</button></div>
 
 <script>
-/* ═══ MATH FORMULAS BACKGROUND ═══ */
-const FORMULAS=[
-  'min cᵀx',
-  's.t. Ax ≤ b, x ≥ 0',
-  '∇f(x*) = 0',
-  'L(x,λ) = f(x) + λᵀg(x)',
-  'E[X] = Σᵢ xᵢ pᵢ',
-  'σ² = E[(X − μ)²]',
-  'max Σⱼ cⱼ xⱼ',
-  'P(A|B) = P(B|A)P(A) / P(B)',
-  '∂f/∂xᵢ + λ ∂gⱼ/∂xᵢ = 0',
-  '∫₀∞ e⁻λᵗ dt = 1/λ',
-  'θ̂ = 1/N Σᵢ f(Xᵢ)',
-  'min ½ xᵀQx + cᵀx',
-  'VaR_α = F⁻¹(α)',
-  'CVaR = E[X | X ≤ VaR]',
-  'xₖ₊₁ = xₖ − αₖ∇f(xₖ)',
-  'det(A − λI) = 0',
-  'Σᵢ aᵢⱼ xⱼ ≤ bᵢ',
-  'f* = inf { f(x) : x ∈ S }',
-  'd(x,y) = √Σ(xᵢ−yᵢ)²',
-  'H(X) = −Σ p(x) log p(x)',
-  'ρ(X,Y) = Cov(X,Y) / σₓσᵧ',
-  'Rₚ = Σ wᵢ Rᵢ',
-  'σₚ² = wᵀΣw',
-  'max U(w) = E[Rₚ] − λσₚ²',
-  'KKT: ∇f + Σλᵢ∇gᵢ = 0',
-  'LP: min{cᵀx : Ax=b, x≥0}',
-  'Bellman: V(s) = max_a [R + γV(s′)]',
-  'Black-Scholes: ∂V/∂t + ½σ²S²∂²V/∂S²',
-  'SDE: dS = μS dt + σS dW',
-  'argmin ‖Ax − b‖₂²',
-  'Sharpe = (Rₚ − Rf) / σₚ',
-  'Newton: xₙ₊₁ = xₙ − f(xₙ)/f′(xₙ)',
-  'Euler: yₙ₊₁ = yₙ + h·f(tₙ,yₙ)',
-  'FFT: Xₖ = Σₙ xₙ e⁻²πikn/N',
-  'Itô: df = (∂f/∂t + μ∂f/∂x + ½σ²∂²f/∂x²)dt',
-  'Markov: P(Xₙ₊₁|Xₙ,...,X₀) = P(Xₙ₊₁|Xₙ)',
-  'Simplex pivot: x_B = B⁻¹b',
-  'Dual: max bᵀy s.t. Aᵀy ≤ c',
+const SLIDE_MATH = [
+  // 0: AI Industrial Revolution
+  [
+    {t:'∂/∂t [Industry] = α · AI(t)', cls:'bright'},
+    {t:'s.t.  Σ constraints ≤ ∞'},
+    {t:''},
+    {t:'Revolution(t) = ∫₀ᵗ Innovation(τ) dτ', cls:'bright'},
+    {t:''},
+    {t:'lim    Δ(productivity) → ∞'},
+    {t:'t→∞', cls:'dim'},
+    {t:''},
+    {t:'∀ industry ∈ {manufacturing, finance,'},
+    {t:'    energy, logistics, retail, ...}', cls:'dim'},
+    {t:''},
+    {t:'P(transformation) → 1'},
+  ],
+  // 1: どう変わるか
+  [
+    {t:'xₖ₊₁ = f(xₖ, strategy)', cls:'bright'},
+    {t:''},
+    {t:'if  ∇f(x*) = 0 :'},
+    {t:'    x* = optimal state', cls:'dim'},
+    {t:''},
+    {t:'else :'},
+    {t:'    divergence → obsolescence', cls:'dim'},
+    {t:''},
+    {t:'Δcompetitiveness = ∂strategy/∂t · Δt', cls:'bright'},
+    {t:''},
+    {t:'convergence rate:  O(1/k²)'},
+  ],
+  // 2: Tokyo Computing — 数学 × 産業知見 × AI
+  [
+    {t:'L(x, λ) = f(x) + Σᵢ λᵢ gᵢ(x)', cls:'bright'},
+    {t:''},
+    {t:'KKT conditions:'},
+    {t:'  ∇ₓL = 0'},
+    {t:'  λᵢ gᵢ(x*) = 0    ∀i'},
+    {t:'  λᵢ ≥ 0', cls:'dim'},
+    {t:''},
+    {t:'Solution = Math ⊗ Domain ⊗ AI', cls:'bright'},
+    {t:''},
+    {t:'where ⊗ = synergistic composition'},
+    {t:'      dim(Solution) > Σ dim(parts)', cls:'dim'},
+  ],
+  // 3: Portfolio Optimization 2000億円
+  [
+    {t:'max  E[Rₚ] − λ · σₚ²', cls:'bright'},
+    {t:''},
+    {t:'Rₚ = Σᵢ wᵢ Rᵢ'},
+    {t:'σₚ² = wᵀ Σ w'},
+    {t:''},
+    {t:'s.t.  Σ wᵢ = 1,  wᵢ ≥ 0'},
+    {t:''},
+    {t:'Sharpe = (Rₚ − Rf) / σₚ', cls:'bright'},
+    {t:''},
+    {t:'Monte Carlo:  θ̂ = 1/N Σᵢ f(Xᵢ)'},
+    {t:'N = 10⁶ scenarios', cls:'dim'},
+    {t:'VaR₉₉ = F⁻¹(0.01)'},
+  ],
+  // 4: Procurement $10 Billion
+  [
+    {t:'min  cᵀx', cls:'bright'},
+    {t:'s.t.  Ax ≤ b'},
+    {t:'      x ≥ 0'},
+    {t:''},
+    {t:'Dual:  max  bᵀy', cls:'bright'},
+    {t:'s.t.  Aᵀy ≤ c'},
+    {t:'      y ≥ 0'},
+    {t:''},
+    {t:'Strong duality:  cᵀx* = bᵀy*'},
+    {t:''},
+    {t:'Simplex pivot:  x_B = B⁻¹b'},
+    {t:'Reduced cost:  c̄ⱼ = cⱼ − cᵀ_B B⁻¹ aⱼ', cls:'dim'},
+  ],
+  // 5: Efficiency 90%
+  [
+    {t:'P(y=1|x) = σ(wᵀx + b)', cls:'bright'},
+    {t:''},
+    {t:'σ(z) = 1 / (1 + e⁻ᶻ)'},
+    {t:''},
+    {t:'Loss = −Σ [yᵢ log ŷᵢ + (1−yᵢ)log(1−ŷᵢ)]', cls:'bright'},
+    {t:''},
+    {t:'AUC = ∫₀¹ TPR(FPR⁻¹(t)) dt'},
+    {t:''},
+    {t:'Precision = TP / (TP + FP)'},
+    {t:'Recall    = TP / (TP + FN)', cls:'dim'},
+    {t:''},
+    {t:'F₁ = 2 · P·R / (P+R)'},
+  ],
+  // 6: RAG 1M DAU
+  [
+    {t:'sim(q, d) = qᵀd / (‖q‖·‖d‖)', cls:'bright'},
+    {t:''},
+    {t:'Attention(Q,K,V) = softmax(QKᵀ/√dₖ)V', cls:'bright'},
+    {t:''},
+    {t:'TF-IDF(t,d) = tf(t,d) · log(N/df(t))'},
+    {t:''},
+    {t:'BM25(q,d) = Σ IDF(qᵢ) ·'},
+    {t:'  tf(qᵢ,d)·(k₁+1) / (tf + k₁(1−b+b·|d|/avgdl))', cls:'dim'},
+    {t:''},
+    {t:'BLEU = BP · exp(Σ wₙ log pₙ)'},
+    {t:''},
+    {t:'Perplexity = exp(H(p))'},
+  ],
+  // 7: Six Domains
+  [
+    {t:'// Optimization'},
+    {t:'min f(x)  s.t. x ∈ S', cls:'bright'},
+    {t:''},
+    {t:'// Risk Management'},
+    {t:'CVaR_α = E[X | X ≤ VaR_α]'},
+    {t:''},
+    {t:'// Machine Learning'},
+    {t:'ŷ = argmax P(y|x; θ)', cls:'bright'},
+    {t:''},
+    {t:'// Energy'},
+    {t:'max Σₜ (pₜ · discharge_t − cₜ · charge_t)'},
+    {t:''},
+    {t:'// Stochastic'},
+    {t:'dS = μS dt + σS dW', cls:'dim'},
+  ],
+  // 8: 30+ Engagements
+  [
+    {t:'Basel III:  K = EAD · LGD · PD · M', cls:'bright'},
+    {t:''},
+    {t:'Route:  min Σᵢⱼ cᵢⱼ xᵢⱼ'},
+    {t:'s.t.  Σⱼ xᵢⱼ = 1  ∀i'},
+    {t:''},
+    {t:'Demand:  ŷₜ = Σᵢ αᵢ yₜ₋ᵢ + Σⱼ βⱼ εₜ₋ⱼ', cls:'bright'},
+    {t:''},
+    {t:'AML Score = Σ wₖ · feature_k(txn)'},
+    {t:''},
+    {t:'SCM:  min inventory + transport + delay'},
+    {t:'s.t.  service_level ≥ 95%', cls:'dim'},
+  ],
+  // 9: Founder
+  [
+    {t:'// Ph.D. Engineering — UTokyo RCAST'},
+    {t:''},
+    {t:'Pedestrian flow:'},
+    {t:'∂ρ/∂t + ∇·(ρv) = 0', cls:'bright'},
+    {t:''},
+    {t:'Social force model:'},
+    {t:'m dv/dt = F_desire + F_social + F_wall', cls:'bright'},
+    {t:''},
+    {t:'Cellular automaton:'},
+    {t:'σᵢ(t+1) = f(σᵢ(t), σⱼ(t))  j∈N(i)'},
+    {t:''},
+    {t:'Nash: uᵢ(s*ᵢ,s*₋ᵢ) ≥ uᵢ(sᵢ,s*₋ᵢ)', cls:'dim'},
+  ],
+  // 10: 数学は経営の言語
+  [
+    {t:'Decision:  max E[U(w)]', cls:'bright'},
+    {t:''},
+    {t:'U(w) = Σₛ πₛ · u(wₛ)'},
+    {t:''},
+    {t:'Risk aversion:  u″(w) < 0'},
+    {t:''},
+    {t:'Arrow-Pratt:  r(w) = −u″/u′', cls:'bright'},
+    {t:''},
+    {t:'Game theory:'},
+    {t:'V(S) = max min Σ aᵢⱼ xᵢ yⱼ'},
+    {t:'        x    y', cls:'dim'},
+  ],
+  // 11: アルゴリズムは設計図
+  [
+    {t:'Algorithm A : O(n log n)', cls:'bright'},
+    {t:''},
+    {t:'Divide:    T(n) = 2T(n/2) + O(n)'},
+    {t:'Conquer:   merge(left, right)'},
+    {t:''},
+    {t:'Dynamic programming:', cls:'bright'},
+    {t:'V(i,j) = max { V(i-1,j), vᵢ + V(i-1,j-wᵢ) }'},
+    {t:''},
+    {t:'Graph:  shortest = Dijkstra(G, s)'},
+    {t:'        d[v] = min(d[v], d[u]+w(u,v))', cls:'dim'},
+    {t:''},
+    {t:'NP-hard → approximation ratio α'},
+  ],
+  // 12: CTA
+  [
+    {t:'Let x* = your next revolution', cls:'bright'},
+    {t:''},
+    {t:'Objective:'},
+    {t:'max  value(x*)', cls:'bright'},
+    {t:''},
+    {t:'s.t.  feasibility(x*) = true'},
+    {t:'      timeline(x*) ≤ T'},
+    {t:'      partner = Tokyo Computing'},
+    {t:''},
+    {t:'Solution exists.'},
+    {t:'It starts with a conversation.', cls:'bright'},
+    {t:''},
+    {t:'Q.E.D.  ∎'},
+  ],
 ];
 
-const mathBg = document.getElementById('math-bg');
-const COLS = 8;
-const colWidth = 100 / COLS;
-
-function spawnFormula(){
-  const el = document.createElement('div');
-  el.className = 'math-formula';
-  el.textContent = FORMULAS[Math.floor(Math.random()*FORMULAS.length)];
-  const size = 14 + Math.random()*18;
-  const col = Math.floor(Math.random()*COLS);
-  const leftBase = col * colWidth;
-  const left = leftBase + Math.random() * (colWidth - 5);
-  const dur = 25 + Math.random()*35;
-  const delay = Math.random()*dur;
-  const opacity = .04 + Math.random()*.06;
-  const rot = (Math.random()-.5)*8;
-  el.style.cssText = `font-size:${size}px;left:${left}%;bottom:-60px;--op:${opacity};--rot:${rot}deg;animation-duration:${dur}s;animation-delay:-${delay}s;color:var(--gold)`;
-  mathBg.appendChild(el);
-}
-for(let i=0;i<55;i++) spawnFormula();
-setInterval(()=>{
-  if(mathBg.children.length<70) spawnFormula();
-  Array.from(mathBg.children).forEach(el=>{
-    const rect=el.getBoundingClientRect();
-    if(rect.bottom<-50)el.remove();
-  });
-},3000);
-
-/* ═══ SUBTLE PARTICLES (canvas 2D) ═══ */
-const pCanvas=document.getElementById('particles');
-const ctx=pCanvas.getContext('2d');
-let W,H;
-function resizeCanvas(){W=pCanvas.width=innerWidth;H=pCanvas.height=innerHeight;}
-resizeCanvas();
-addEventListener('resize',resizeCanvas);
-
-const dots=[];
-for(let i=0;i<60;i++){
-  dots.push({x:Math.random()*2000,y:Math.random()*1200,vx:(Math.random()-.5)*.3,vy:-.1-Math.random()*.2,
-    r:1.5+Math.random()*2,a:.06+Math.random()*.08});
-}
-function drawParticles(){
-  ctx.clearRect(0,0,W,H);
-  dots.forEach(d=>{
-    d.x+=d.vx;d.y+=d.vy;
-    if(d.y<-10){d.y=H+10;d.x=Math.random()*W;}
-    if(d.x<-10)d.x=W+10;if(d.x>W+10)d.x=-10;
-    ctx.beginPath();ctx.arc(d.x,d.y,d.r,0,Math.PI*2);
-    ctx.fillStyle=`rgba(196,163,90,${d.a})`;ctx.fill();
-  });
-  requestAnimationFrame(drawParticles);
-}
-drawParticles();
-
-/* ═══ SLIDES ═══ */
 const overlay=document.getElementById('overlay');
 const progress=document.getElementById('progress');
 const counter=document.getElementById('counter');
@@ -194,8 +305,8 @@ const SLIDES=[
 <p class="number r" style="--d:.3s"><span data-to="1000000">0</span><small>+ DAU</small></p>
 <p class="body-text r" style="--d:2.4s">研究室のモデルではなく、毎日100万人が使うシステムを。</p>`},
 
-{d:14,html:`<p class="kicker r">Six Domains of Expertise</p>
-<p class="headline r" style="--d:.3s;font-size:clamp(26px,4vw,54px)">数学が効くところ、<strong>すべて</strong>に。</p>
+{d:14,full:true,html:`<p class="kicker r">Six Domains of Expertise</p>
+<p class="headline r" style="--d:.3s;font-size:clamp(24px,3.5vw,50px)">数学が効くところ、<strong>すべて</strong>に。</p>
 <div class="grid-3">${[
 ['計算最適化','ポートフォリオ・調達・定量投資'],
 ['AI・機械学習','レコメンド・RAG・予測モデル'],
@@ -231,19 +342,41 @@ const SLIDES=[
 ];
 const TOTAL=SLIDES.reduce((a,s)=>a+s.d,0);
 
-/* ─── slide engine ─── */
 let cur=0,elapsed=0,playing=true;
+let mathTimers=[];
+
 function showSlide(i){
   i=Math.max(0,Math.min(SLIDES.length-1,i));
   cur=i;elapsed=0;
   counter.textContent=`${i+1}/${SLIDES.length}`;
+  mathTimers.forEach(t=>clearTimeout(t));mathTimers=[];
   overlay.querySelectorAll('.slide').forEach(el=>el.remove());
-  const div=document.createElement('div');div.className='slide';
-  div.innerHTML=`<div class="slide-inner">${SLIDES[i].html}</div>`;
+
+  const div=document.createElement('div');
+  div.className='slide'+(SLIDES[i].full?' full-width':'');
+
+  const mathLines=SLIDE_MATH[i]||[];
+  let mathHTML='';
+  if(!SLIDES[i].full&&mathLines.length){
+    mathHTML=`<div class="slide-math">${mathLines.map((m,j)=>
+      m.t?`<div class="math-line${m.cls?' '+m.cls:''}" data-mi="${j}">${m.t}</div>`
+      :'<div class="math-line" data-mi="'+j+'" style="height:.6em"></div>'
+    ).join('')}</div>`;
+  }
+
+  div.innerHTML=`<div class="slide-content">${SLIDES[i].html}</div>${mathHTML}`;
   overlay.appendChild(div);
-  requestAnimationFrame(()=>requestAnimationFrame(()=>div.classList.add('active')));
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    div.classList.add('active');
+    div.querySelectorAll('.math-line[data-mi]').forEach(el=>{
+      const idx=+el.dataset.mi;
+      const timer=setTimeout(()=>el.classList.add('show'), 400+idx*220);
+      mathTimers.push(timer);
+    });
+  }));
   runCounters();
 }
+
 function runCounters(){
   overlay.querySelectorAll('[data-to]').forEach(el=>{
     const to=+el.dataset.to,start=performance.now()+600,dur=2400;
@@ -255,7 +388,6 @@ function runCounters(){
   });
 }
 
-/* ─── controls ─── */
 const bpp=document.getElementById('bpp');
 function toggle(){playing=!playing;bpp.textContent=playing?'❚❚':'▶'}
 document.getElementById('bp').onclick=()=>showSlide(cur-1);
@@ -269,20 +401,15 @@ addEventListener('keydown',e=>{
 });
 overlay.addEventListener('click',e=>{e.clientX<innerWidth/3?showSlide(cur-1):showSlide(cur+1)});
 
-/* ─── auto-advance ─── */
 let lastTime=performance.now();
 function tick(now){
   requestAnimationFrame(tick);
   const dt=Math.min((now-lastTime)/1000,.05);lastTime=now;
-  if(playing){
-    elapsed+=dt;
-    if(elapsed>=SLIDES[cur].d&&cur<SLIDES.length-1)showSlide(cur+1);
-  }
+  if(playing){elapsed+=dt;if(elapsed>=SLIDES[cur].d&&cur<SLIDES.length-1)showSlide(cur+1)}
   const before=SLIDES.slice(0,cur).reduce((a,s)=>a+s.d,0);
   progress.style.width=Math.min(100,(before+Math.min(elapsed,SLIDES[cur].d))/TOTAL*100)+'%';
 }
 
-/* ─── start ─── */
 showSlide(0);requestAnimationFrame(tick);
 </script>
 </body></html>
