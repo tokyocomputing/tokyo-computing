@@ -70,6 +70,8 @@ body{font-family:'Noto Sans JP','Hiragino Sans',var(--font-body);user-select:non
 #hud button:hover{background:rgba(138,109,43,.08)}
 
 .sep{width:60px;height:1px;background:var(--border-gold);margin:1.2em 0}
+.founder-photo{width:clamp(120px,12vw,180px);height:clamp(120px,12vw,180px);border-radius:50%;object-fit:cover;border:3px solid var(--border-gold);margin-bottom:1.2em;opacity:0;transform:scale(.9);animation:photoReveal 1.2s cubic-bezier(.16,.73,.2,1) forwards;animation-delay:.2s}
+@keyframes photoReveal{to{opacity:1;transform:scale(1)}}
 </style>
 </head><body>
 <div id="overlay"></div>
@@ -322,6 +324,7 @@ const SLIDES=[
 <div class="marquee r" style="--d:1.6s"><div class="marquee-inner">${(()=>{const items=['メガバンク信用リスクモデル検証','クロスボーダーM&Aデューデリジェンス','エネルギー・ポートフォリオ最適化','銀行ストレステスト','EC事業DX戦略','多言語RAGチャットシステム','物流ルート最適化','小売ERP需要予測','蓄電池充放電最適化','AML AI戦略','グローバルSCM・製造DX','商社信用リスクモデル構築'];return items.concat(items).map(s=>`<span>${s}</span>`).join('')})()}</div></div>`},
 
 {d:12,html:`<p class="kicker r">Founder & President</p>
+<img src="founder-photo.webp" alt="Dr. Yu-Li Tsai" class="founder-photo">
 <p class="founder-name r" style="--d:.4s">Dr. Yu-Li Tsai</p>
 <ul class="founder-list">
 <li class="r" style="--d:1.4s">東京大学 先端科学技術研究センター　工学博士</li>
