@@ -471,15 +471,15 @@ section {
 }
 
 /* ─── SERVICES ─── */
-.services-grid {
+.services-categories {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
   margin-top: 3.5rem;
 }
 
-.service-card {
-  padding: 2.5rem 2rem;
+.svc-category {
+  padding: 2.2rem 2rem;
   background: var(--bg-card);
   border: 1px solid var(--border);
   transition: all 0.4s ease;
@@ -487,7 +487,7 @@ section {
   overflow: hidden;
 }
 
-.service-card::before {
+.svc-category::before {
   content: '';
   position: absolute;
   top: 0;
@@ -499,34 +499,47 @@ section {
   transition: opacity 0.4s;
 }
 
-.service-card:hover {
+.svc-category:hover {
   background: var(--bg-card-hover);
   border-color: var(--border-strong);
   transform: translateY(-4px);
 }
 
-.service-card:hover::before { opacity: 1; }
+.svc-category:hover::before { opacity: 1; }
 
-.service-icon {
-  width: 40px;
-  height: 40px;
-  margin-bottom: 1.5rem;
-  color: var(--gold);
-  opacity: 0.8;
-}
-
-.service-card h3 {
+.svc-cat-title {
   font-family: var(--font-display);
   font-size: 1.35rem;
   font-weight: 500;
-  margin-bottom: 0.8rem;
-  color: var(--text-primary);
+  color: var(--gold);
+  margin-bottom: 1.2rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--border);
 }
 
-.service-card p {
-  font-size: 0.88rem;
+.svc-list {
+  list-style: none;
+  padding: 0;
+}
+
+.svc-list li {
+  font-size: 0.85rem;
   color: var(--text-secondary);
-  line-height: 1.7;
+  line-height: 1.6;
+  padding: 0.4rem 0 0.4rem 1.2rem;
+  position: relative;
+}
+
+.svc-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.85rem;
+  width: 5px;
+  height: 5px;
+  background: var(--gold);
+  border-radius: 50%;
+  opacity: 0.6;
 }
 
 /* ─── ACHIEVEMENTS ─── */
@@ -1027,7 +1040,7 @@ footer {
 /* ─── RESPONSIVE ─── */
 @media (max-width: 1024px) {
   section { padding: 5rem 2rem; }
-  .services-grid, .achievements-grid { grid-template-columns: repeat(2, 1fr); }
+  .services-categories, .achievements-grid { grid-template-columns: repeat(2, 1fr); }
   .founder-grid { grid-template-columns: 1fr; gap: 3rem; }
   .founder-portrait { max-width: 200px; }
   .about-grid { grid-template-columns: 1fr; gap: 3rem; }
@@ -1053,7 +1066,7 @@ footer {
     border-bottom: 1px solid var(--border);
   }
   section { padding: 4rem 1.5rem; }
-  .services-grid, .achievements-grid { grid-template-columns: 1fr; }
+  .services-categories, .achievements-grid { grid-template-columns: 1fr; }
   .founder-details { grid-template-columns: 1fr; }
   .about-stats { grid-template-columns: 1fr; }
   .pub-item { grid-template-columns: 30px 1fr; }
@@ -1163,58 +1176,75 @@ footer {
     <h2 class="section-title reveal" data-i18n="svc.title">What We Do</h2>
     <p class="section-desc reveal" data-i18n="svc.desc">End-to-end quantitative solutions — from upstream strategy to model deployment and operational optimization.</p>
 
-    <div class="services-grid">
-      <div class="service-card reveal reveal-delay-1">
-        <svg class="service-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2">
-          <path d="M8 32L16 12L24 28L32 8"/>
-          <circle cx="16" cy="12" r="2"/><circle cx="24" cy="28" r="2"/><circle cx="32" cy="8" r="2"/>
-        </svg>
-        <h3 data-i18n="svc.s1.t">Computational Optimization &amp; Finance</h3>
-        <p data-i18n="svc.s1.d">Portfolio optimization, procurement strategy algorithms, computational finance models, and quantitative investment management frameworks.</p>
+    <div class="services-categories">
+      <div class="svc-category reveal reveal-delay-1">
+        <h3 class="svc-cat-title" data-i18n="svc.c1.t">Finance</h3>
+        <ul class="svc-list">
+          <li data-i18n="svc.c1.i1">Banking Market Risk</li>
+          <li data-i18n="svc.c1.i2">Banking Credit Risk</li>
+          <li data-i18n="svc.c1.i3">Insurance ALM, Solvency &amp; Economic Capital</li>
+          <li data-i18n="svc.c1.i4">Portfolio Optimization</li>
+          <li data-i18n="svc.c1.i5">Complex Financial Instrument Valuation</li>
+          <li data-i18n="svc.c1.i6">Financial Engineering Design</li>
+          <li data-i18n="svc.c1.i7">Basel Regulations</li>
+        </ul>
       </div>
 
-      <div class="service-card reveal reveal-delay-2">
-        <svg class="service-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2">
-          <circle cx="20" cy="14" r="6"/><path d="M8 36c0-6.6 5.4-12 12-12s12 5.4 12 12"/>
-          <path d="M28 10l4-4M30 14l4 0M28 18l4 4"/>
-        </svg>
-        <h3 data-i18n="svc.s2.t">AI &amp; Machine Learning Solutions</h3>
-        <p data-i18n="svc.s2.d">Custom AI model development, recommendation engines, RAG systems, predictive analytics, and automated decision-making platforms.</p>
+      <div class="svc-category reveal reveal-delay-2">
+        <h3 class="svc-cat-title" data-i18n="svc.c2.t">Energy</h3>
+        <ul class="svc-list">
+          <li data-i18n="svc.c2.i1">Battery Charge-Discharge Optimization (JEPX, Demand-Supply Adjustment Market) &amp; Business Structure Design</li>
+          <li data-i18n="svc.c2.i2">Power Procurement Plan Optimization &amp; Quantitative Risk Management</li>
+          <li data-i18n="svc.c2.i3">Primary Fuel Portfolio Procurement Optimization (Oil, LNG, Coal)</li>
+          <li data-i18n="svc.c2.i4">Energy Supply Chain Visualization &amp; Optimization</li>
+          <li data-i18n="svc.c2.i5">Cross-Border Investment Optimization in Energy</li>
+          <li data-i18n="svc.c2.i6">Advanced Patent Research &amp; Investment Advisory</li>
+        </ul>
       </div>
 
-      <div class="service-card reveal reveal-delay-3">
-        <svg class="service-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2">
-          <rect x="6" y="6" width="28" height="28" rx="2"/>
-          <path d="M6 16h28M16 6v28M6 26h28"/>
-        </svg>
-        <h3 data-i18n="svc.s3.t">Quantitative Risk Management</h3>
-        <p data-i18n="svc.s3.d">Basel-compliant credit risk modeling (F-IRB/A-IRB), stress testing, market risk assessment, and liquidity risk management for global financial institutions.</p>
+      <div class="svc-category reveal reveal-delay-3">
+        <h3 class="svc-cat-title" data-i18n="svc.c3.t">Manufacturing</h3>
+        <ul class="svc-list">
+          <li data-i18n="svc.c3.i1">Automated Quality Inspection for Industrial Products (Materials R&amp;D Industry)</li>
+          <li data-i18n="svc.c3.i2">IoT Advanced Analytics (Automotive Industry)</li>
+          <li data-i18n="svc.c3.i3">Factory Operations Scheduling Optimization</li>
+          <li data-i18n="svc.c3.i4">Production Shift Scheduling Optimization</li>
+        </ul>
       </div>
 
-      <div class="service-card reveal reveal-delay-1">
-        <svg class="service-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2">
-          <path d="M12 28V20M20 28V14M28 28V8"/>
-          <circle cx="12" cy="20" r="2"/><circle cx="20" cy="14" r="2"/><circle cx="28" cy="8" r="2"/>
-        </svg>
-        <h3 data-i18n="svc.s4.t">Digital Transformation &amp; Analytics</h3>
-        <p data-i18n="svc.s4.d">Business intelligence platforms, automated marketing analytics, customer relationship management systems, and data-driven operational improvements.</p>
+      <div class="svc-category reveal reveal-delay-1">
+        <h3 class="svc-cat-title" data-i18n="svc.c4.t">Supply Chain</h3>
+        <ul class="svc-list">
+          <li data-i18n="svc.c4.i1">SCM Optimization</li>
+          <li data-i18n="svc.c4.i2">Demand Forecasting</li>
+          <li data-i18n="svc.c4.i3">Production Planning Optimization</li>
+          <li data-i18n="svc.c4.i4">Inventory Optimization</li>
+          <li data-i18n="svc.c4.i5">Logistics Route Optimization</li>
+          <li data-i18n="svc.c4.i6">Supply Chain Cash Flow Improvement</li>
+        </ul>
       </div>
 
-      <div class="service-card reveal reveal-delay-2">
-        <svg class="service-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2">
-          <circle cx="20" cy="20" r="12"/>
-          <path d="M14 20a6 6 0 0112 0M20 8v4M20 28v4M8 20h4M28 20h4"/>
-        </svg>
-        <h3 data-i18n="svc.s5.t">Energy Portfolio Optimization</h3>
-        <p data-i18n="svc.s5.d">Monte Carlo simulation for energy production, ETRM analytics platforms, virtual power purchase agreement pricing, and renewable investment risk assessment.</p>
+      <div class="svc-category reveal reveal-delay-2">
+        <h3 class="svc-cat-title" data-i18n="svc.c5.t">E-Commerce</h3>
+        <ul class="svc-list">
+          <li data-i18n="svc.c5.i1">In-House Recommendation Engine Development</li>
+          <li data-i18n="svc.c5.i2">Marketing Budget Optimization</li>
+          <li data-i18n="svc.c5.i3">Product Portfolio Management</li>
+          <li data-i18n="svc.c5.i4">Dynamic Business &amp; Financial Model Integration</li>
+          <li data-i18n="svc.c5.i5">E-Commerce Supply Chain Optimization</li>
+        </ul>
       </div>
 
-      <div class="service-card reveal reveal-delay-3">
-        <svg class="service-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2">
-          <path d="M8 8h24v6H8zM12 18h16v4H12zM16 26h8v6h-8z"/>
-        </svg>
-        <h3 data-i18n="svc.s6.t">Data Science Education &amp; Training</h3>
-        <p data-i18n="svc.s6.d">Cultivating next-generation interdisciplinary data scientists through customized training programs and professional development lectures.</p>
+      <div class="svc-category reveal reveal-delay-3">
+        <h3 class="svc-cat-title" data-i18n="svc.c6.t">Agentic Engineering</h3>
+        <ul class="svc-list">
+          <li data-i18n="svc.c6.i1">In-House AI Agent Development &amp; Deployment</li>
+          <li data-i18n="svc.c6.i2">Machine Learning Model Development</li>
+          <li data-i18n="svc.c6.i3">Operations Research Model Development</li>
+          <li data-i18n="svc.c6.i4">Intelligent Workflow Automation</li>
+          <li data-i18n="svc.c6.i5">Intelligent Workflow Reporting</li>
+          <li data-i18n="svc.c6.i6">Mathematical Models with Local LLM for On-Site Applications</li>
+        </ul>
       </div>
     </div>
   </div>
@@ -1693,12 +1723,12 @@ var i18n = {
     "about.desc2":"Founded in 2020 by Dr. Yu-Li Tsai, we bring over a decade of experience from the world's leading professional services firms to deliver mathematically rigorous solutions for real-world challenges.",
     "about.stat1":"Years of Experience","about.stat2":"Languages Spoken","about.stat3":"Successful Industry Projects","about.kanji":"運籌",
     "svc.label":"02 — Services","svc.title":"What We Do","svc.desc":"End-to-end quantitative solutions — from upstream strategy to model deployment and operational optimization.",
-    "svc.s1.t":"Computational Optimization & Finance","svc.s1.d":"Portfolio optimization, procurement strategy algorithms, computational finance models, and quantitative investment management frameworks.",
-    "svc.s2.t":"AI & Machine Learning Solutions","svc.s2.d":"Custom AI model development, recommendation engines, RAG systems, predictive analytics, and automated decision-making platforms.",
-    "svc.s3.t":"Quantitative Risk Management","svc.s3.d":"Basel-compliant credit risk modeling (F-IRB/A-IRB), stress testing, market risk assessment, and liquidity risk management for global financial institutions.",
-    "svc.s4.t":"Digital Transformation & Analytics","svc.s4.d":"Business intelligence platforms, automated marketing analytics, customer relationship management systems, and data-driven operational improvements.",
-    "svc.s5.t":"Energy Portfolio Optimization","svc.s5.d":"Monte Carlo simulation for energy production, ETRM analytics platforms, virtual power purchase agreement pricing, and renewable investment risk assessment.",
-    "svc.s6.t":"Data Science Education & Training","svc.s6.d":"Cultivating next-generation interdisciplinary data scientists through customized training programs and professional development lectures.",
+    "svc.c1.t":"Finance","svc.c1.i1":"Banking Market Risk","svc.c1.i2":"Banking Credit Risk","svc.c1.i3":"Insurance ALM, Solvency & Economic Capital","svc.c1.i4":"Portfolio Optimization","svc.c1.i5":"Complex Financial Instrument Valuation","svc.c1.i6":"Financial Engineering Design","svc.c1.i7":"Basel Regulations",
+    "svc.c2.t":"Energy","svc.c2.i1":"Battery Charge-Discharge Optimization (JEPX, Demand-Supply Adjustment Market) & Business Structure Design","svc.c2.i2":"Power Procurement Plan Optimization & Quantitative Risk Management","svc.c2.i3":"Primary Fuel Portfolio Procurement Optimization (Oil, LNG, Coal)","svc.c2.i4":"Energy Supply Chain Visualization & Optimization","svc.c2.i5":"Cross-Border Investment Optimization in Energy","svc.c2.i6":"Advanced Patent Research & Investment Advisory",
+    "svc.c3.t":"Manufacturing","svc.c3.i1":"Automated Quality Inspection for Industrial Products (Materials R&D Industry)","svc.c3.i2":"IoT Advanced Analytics (Automotive Industry)","svc.c3.i3":"Factory Operations Scheduling Optimization","svc.c3.i4":"Production Shift Scheduling Optimization",
+    "svc.c4.t":"Supply Chain","svc.c4.i1":"SCM Optimization","svc.c4.i2":"Demand Forecasting","svc.c4.i3":"Production Planning Optimization","svc.c4.i4":"Inventory Optimization","svc.c4.i5":"Logistics Route Optimization","svc.c4.i6":"Supply Chain Cash Flow Improvement",
+    "svc.c5.t":"E-Commerce","svc.c5.i1":"In-House Recommendation Engine Development","svc.c5.i2":"Marketing Budget Optimization","svc.c5.i3":"Product Portfolio Management","svc.c5.i4":"Dynamic Business & Financial Model Integration","svc.c5.i5":"E-Commerce Supply Chain Optimization",
+    "svc.c6.t":"Agentic Engineering","svc.c6.i1":"In-House AI Agent Development & Deployment","svc.c6.i2":"Machine Learning Model Development","svc.c6.i3":"Operations Research Model Development","svc.c6.i4":"Intelligent Workflow Automation","svc.c6.i5":"Intelligent Workflow Reporting","svc.c6.i6":"Mathematical Models with Local LLM for On-Site Applications",
     "ach.label":"03 — Impact","ach.title":"Measurable Results","ach.desc":"Quantified outcomes from our algorithm design and analysis engagements.",
     "ach.a1":"Business efficiency improvement through automated review systems","ach.a2":"CVR (conversion rate) improvement via marketing analytics optimization","ach.a3":"Annual fixed cost reduction achieved through process optimization","ach.a4":"Scale of procurement strategy optimization algorithms designed","ach.a5":"Portfolio optimization scale for investment management frameworks","ach.a6":"RAG system and recommendation engine development & operation","ach.v3":"¥100 Million","ach.v4":"$10 Billion","ach.v5":"¥200 Billion",
     "fdr.label":"04 — Founder","fdr.title":"Leadership","fdr.name":"Dr. Yu-Li Tsai","fdr.role":"President, Tokyo Computing","fdr.bio":"With over a decade of professional experience, Dr. Yu-Li Tsai specializes in algorithm design and analysis for corporations — bridging advanced mathematical theory (AI, machine learning, operations research, computational statistics, computational optimization) with real-world business challenges. His expertise spans across finance, energy, manufacturing, information technology, e-commerce, and supply chain management. Previously at PricewaterhouseCoopers (PwC), he has led engagements in financial risk management, investment management, M&A due diligence, and business analytics.",
@@ -1736,12 +1766,12 @@ var i18n = {
     "about.desc2":"2020年に蔡裕立博士により設立。世界をリードするプロフェッショナルサービスファームでの10年以上の経験を活かし、数理的に厳密なソリューションを提供いたします。",
     "about.stat1":"年以上の実務経験","about.stat2":"言語対応","about.stat3":"産業プロジェクトの実績","about.kanji":"運籌",
     "svc.label":"02 — サービス","svc.title":"提供サービス","svc.desc":"上流戦略からモデル構築・運用最適化まで、エンドツーエンドの定量的ソリューションを提供いたします。",
-    "svc.s1.t":"計算最適化・ファイナンス","svc.s1.d":"ポートフォリオ最適化、調達戦略アルゴリズム、計算ファイナンスモデル、定量的投資運用フレームワークの設計・開発。",
-    "svc.s2.t":"AI・機械学習ソリューション","svc.s2.d":"カスタムAIモデル開発、レコメンドエンジン、RAGシステム、予測分析、自動意思決定プラットフォームの構築。",
-    "svc.s3.t":"定量的リスク管理","svc.s3.d":"Basel準拠の信用リスクモデリング（F-IRB/A-IRB）、ストレステスト、市場リスク評価、グローバル金融機関向け流動性リスク管理。",
-    "svc.s4.t":"デジタルトランスフォーメーション・アナリティクス","svc.s4.d":"ビジネスインテリジェンスプラットフォーム、マーケティングアナリティクス自動化、CRMシステム、データドリブンな業務改善。",
-    "svc.s5.t":"エネルギーポートフォリオ最適化","svc.s5.d":"エネルギー生産のモンテカルロシミュレーション、ETRM分析プラットフォーム、仮想電力購入契約の価格設定、再生可能エネルギー投資リスク評価。",
-    "svc.s6.t":"データサイエンス教育・研修","svc.s6.d":"カスタマイズされたトレーニングプログラムと専門研修を通じた、次世代の学際的データサイエンティストの育成。",
+    "svc.c1.t":"金融","svc.c1.i1":"銀行業 市場リスク","svc.c1.i2":"銀行業 信用リスク","svc.c1.i3":"保険業 ALM・ソルベンシー・経済資本","svc.c1.i4":"ポートフォリオ最適化","svc.c1.i5":"複雑な金融商品の評価","svc.c1.i6":"金融工学設計","svc.c1.i7":"バーゼル規制",
+    "svc.c2.t":"エネルギー","svc.c2.i1":"蓄電池充放電最適化（JEPX・需給調整市場）・事業構造構築","svc.c2.i2":"電力調達計画最適化・定量的リスク管理","svc.c2.i3":"一次燃料ポートフォリオ調達最適化（石油・LNG・石炭）","svc.c2.i4":"エネルギーサプライチェーンの可視化・最適化","svc.c2.i5":"エネルギー分野のクロスボーダー投資最適化","svc.c2.i6":"先端特許調査・投資助言",
+    "svc.c3.t":"製造業","svc.c3.i1":"工業製品の品質自動検査（素材研究開発産業）","svc.c3.i2":"IoT高度分析（自動車産業）","svc.c3.i3":"工場作業スケジューリング最適化","svc.c3.i4":"生産シフトスケジューリング最適化",
+    "svc.c4.t":"サプライチェーン","svc.c4.i1":"SCM最適化","svc.c4.i2":"需要予測","svc.c4.i3":"生産計画最適化","svc.c4.i4":"在庫最適化","svc.c4.i5":"物流ルート最適化","svc.c4.i6":"サプライチェーンキャッシュフロー改善",
+    "svc.c5.t":"Eコマース","svc.c5.i1":"レコメンドエンジン内製化","svc.c5.i2":"マーケティング予算最適化","svc.c5.i3":"プロダクトポートフォリオマネジメント","svc.c5.i4":"動的ビジネス・財務連動モデル構築","svc.c5.i5":"ECサプライチェーン最適化",
+    "svc.c6.t":"Agentic Engineering","svc.c6.i1":"AIエージェント内製化開発・応用","svc.c6.i2":"機械学習モデル開発","svc.c6.i3":"オペレーションズ・リサーチモデル開発","svc.c6.i4":"業務プロセスのインテリジェント自動化","svc.c6.i5":"業務プロセスレポートのインテリジェント化","svc.c6.i6":"解析数理モデルとローカルLLMの現場応用",
     "ach.label":"03 — 実績","ach.title":"定量的成果","ach.desc":"アルゴリズム設計・分析プロジェクトにおける成果指標。",
     "ach.a1":"自動レビューシステムによる業務効率化","ach.a2":"マーケティングアナリティクス最適化によるCVR改善","ach.a3":"プロセス最適化による年間固定費削減","ach.a4":"調達戦略最適化アルゴリズムの設計規模","ach.a5":"投資運用フレームワークにおけるポートフォリオ最適化規模","ach.a6":"RAGシステム・レコメンドエンジンの開発・運用","ach.v3":"1億円","ach.v4":"100億ドル","ach.v5":"2000億円",
     "fdr.label":"04 — 代表","fdr.title":"リーダーシップ","fdr.name":"工学博士　蔡裕立","fdr.role":"社長, Tokyo Computing","fdr.bio":"世界最大級のプロフェッショナルサービスファームで10年以上の実務経験を持つ蔡裕立博士は、企業向けアルゴリズム設計・解析を専門とし、高度な数理理論（人工知能、機械学習、オペレーションズ・リサーチ、計算統計学、計算最適化など）と実際のビジネス課題の橋渡しに取り組んでいます。計算最適化、定量的リスク管理、AI/ML、デジタルトランスフォーメーションの専門知識は、金融、エネルギー、製造業、情報技術（IT）、Eコマース、サプライチェーン管理に及びます。PricewaterhouseCoopers (PwC)において、金融リスク管理、投資管理、M&Aデューデリジェンス、ビジネスアナリティクス等のプロジェクトをリードしてきました。",
@@ -1779,12 +1809,12 @@ var i18n = {
     "about.desc2":"由蔡裕立博士於 2020 年創立，我們匯集世界頂尖專業服務公司超過十年的實務經驗，為現實世界的挑戰提供應用數學/最佳化演算法嚴謹的解決方案。",
     "about.stat1":"年以上實務經驗","about.stat2":"種語言能力","about.stat3":"成功產業專案","about.kanji":"運籌",
     "svc.label":"02 — 服務項目","svc.title":"我們的服務","svc.desc":"從上游策略到模型部署與營運最適化，提供端到端的量化解決方案。",
-    "svc.s1.t":"計算最適化與金融","svc.s1.d":"投資組合最適化、採購策略演算法、計算金融模型、量化投資管理框架。",
-    "svc.s2.t":"AI 與機器學習解決方案","svc.s2.d":"客製化 AI 模型開發、推薦引擎、RAG 系統、預測分析、自動化決策平台。",
-    "svc.s3.t":"量化風險管理","svc.s3.d":"符合 Basel 規範的信用風險建模（F-IRB/A-IRB）、壓力測試、市場風險評估、全球金融機構流動性風險管理。",
-    "svc.s4.t":"數位轉型與分析","svc.s4.d":"商業智慧平台、自動化行銷分析、客戶關係管理系統、數據驅動的營運改善。",
-    "svc.s5.t":"能源投資組合最適化","svc.s5.d":"能源生產的蒙地卡羅模擬、ETRM 分析平台、虛擬電力購買協議定價、再生能源投資風險評估。",
-    "svc.s6.t":"資料科學教育與培訓","svc.s6.d":"透過客製化培訓課程與專業發展講座，培育下一代跨領域資料科學家。",
+    "svc.c1.t":"金融","svc.c1.i1":"銀行業市場風險","svc.c1.i2":"銀行業信用風險","svc.c1.i3":"保險業 ALM、Solvency、經濟資本","svc.c1.i4":"投資組合最佳化","svc.c1.i5":"複雜金融商品評價","svc.c1.i6":"金融工學設計","svc.c1.i7":"Basel Regulations",
+    "svc.c2.t":"能源","svc.c2.i1":"蓄電池充放電最佳化（JEPX、需給調整市場）、事業結構建立","svc.c2.i2":"電力調達計畫最佳化、定量化風險管理","svc.c2.i3":"一次燃料 Portfolio 調達最佳化（石油、LNG、石炭）","svc.c2.i4":"能源供應鏈可視化與最佳化","svc.c2.i5":"能源領域 Cross-Border 投資最佳化","svc.c2.i6":"先端特許調查與投資建議",
+    "svc.c3.t":"製造業","svc.c3.i1":"工業製品品質自動化檢測（素材研發產業）","svc.c3.i2":"IoT 高等解析（汽車產業）","svc.c3.i3":"工廠作業排程最佳化","svc.c3.i4":"生產排班最佳化",
+    "svc.c4.t":"供應鏈","svc.c4.i1":"SCM 最佳化","svc.c4.i2":"需求預測","svc.c4.i3":"生產計劃最佳化","svc.c4.i4":"在庫最佳化","svc.c4.i5":"物流路線最佳化","svc.c4.i6":"供應鏈現金流改善",
+    "svc.c5.t":"EC","svc.c5.i1":"推薦系統內製化","svc.c5.i2":"行銷預算最佳化","svc.c5.i3":"Product Portfolio Management","svc.c5.i4":"動態 Business 與財務連動模型建立","svc.c5.i5":"EC 供應鏈最佳化",
+    "svc.c6.t":"Agentic Engineering","svc.c6.i1":"AI Agent 內製化開發與應用","svc.c6.i2":"機械學習模型開發","svc.c6.i3":"作業研究模型開發","svc.c6.i4":"作業流程智能化","svc.c6.i5":"作業流程報告智能化","svc.c6.i6":"解析數理模型結合 Local LLM 的現場應用",
     "ach.label":"03 — 成果","ach.title":"可量化的成果","ach.desc":"演算法設計與分析專案的量化成果指標。",
     "ach.a1":"透過自動化審查系統實現的業務效率提升","ach.a2":"透過行銷分析最適化實現的 CVR 提升","ach.a3":"透過流程最適化實現的年度固定成本削減","ach.a4":"採購策略最適化演算法的設計規模","ach.a5":"投資管理框架的投資組合最適化規模","ach.a6":"RAG 系統與推薦引擎的開發及營運","ach.v3":"1億日圓","ach.v4":"100億美元","ach.v5":"2000億日圓",
     "fdr.label":"04 — 創辦人","fdr.title":"領導團隊","fdr.name":"工學博士　蔡裕立","fdr.role":"社長, Tokyo Computing","fdr.bio":"擁有超過十年專業經驗的蔡裕立博士，專精於企業演算法設計與分析，致力於將高等數學理論（人工智慧、機器學習、作業研究、計算統計學、計算最適化等）與實際商業挑戰相結合。其專業領域涵蓋計算最適化、量化風險管理、AI/ML 與數位轉型，橫跨金融、能源、製造業、資訊科技、電子商務及供應鏈管理等產業。曾任職於 PricewaterhouseCoopers (PwC)，主導金融風險管理、投資管理、併購盡職調查及商業分析等專案。",
@@ -1822,12 +1852,12 @@ var i18n = {
     "about.desc2":"2020 von Dr. Yu-Li Tsai gegründet, bringen wir über ein Jahrzehnt Erfahrung aus weltweit führenden Professional-Services-Firmen ein, um mathematisch fundierte Lösungen für reale Herausforderungen zu liefern.",
     "about.stat1":"Jahre Berufserfahrung","about.stat2":"Sprachen","about.stat3":"Erfolgreiche Industrieprojekte","about.kanji":"運籌",
     "svc.label":"02 — Leistungen","svc.title":"Unsere Leistungen","svc.desc":"End-to-End quantitative Lösungen — von der Strategieentwicklung bis zur Modellimplementierung und operativen Optimierung.",
-    "svc.s1.t":"Mathematische Optimierung & Finance","svc.s1.d":"Portfoliooptimierung, Beschaffungsstrategiealgorithmen, Computational-Finance-Modelle und quantitative Investment-Management-Frameworks.",
-    "svc.s2.t":"KI- & Machine-Learning-Lösungen","svc.s2.d":"Individuelle KI-Modellentwicklung, Empfehlungssysteme, RAG-Systeme, Predictive Analytics und automatisierte Entscheidungsplattformen.",
-    "svc.s3.t":"Quantitatives Risikomanagement","svc.s3.d":"Basel-konforme Kreditrisikomodellierung (F-IRB/A-IRB), Stresstests, Marktrisikobeurteilung und Liquiditätsrisikomanagement für globale Finanzinstitute.",
-    "svc.s4.t":"Digitale Transformation & Analytics","svc.s4.d":"Business-Intelligence-Plattformen, automatisierte Marketing-Analytics, CRM-Systeme und datengetriebene operative Verbesserungen.",
-    "svc.s5.t":"Energieportfolio-Optimierung","svc.s5.d":"Monte-Carlo-Simulation für Energieerzeugung, ETRM-Analyseplattformen, Preisgestaltung virtueller Stromkaufverträge und Risikobewertung erneuerbarer Investitionen.",
-    "svc.s6.t":"Data-Science-Ausbildung & Training","svc.s6.d":"Ausbildung interdisziplinärer Data Scientists der nächsten Generation durch maßgeschneiderte Trainingsprogramme und Fachvorträge.",
+    "svc.c1.t":"Finanzwesen","svc.c1.i1":"Marktrisiko im Bankensektor","svc.c1.i2":"Kreditrisiko im Bankensektor","svc.c1.i3":"Versicherungs-ALM, Solvenz & Ökonomisches Kapital","svc.c1.i4":"Portfoliooptimierung","svc.c1.i5":"Bewertung komplexer Finanzinstrumente","svc.c1.i6":"Financial-Engineering-Design","svc.c1.i7":"Basel-Regulierung",
+    "svc.c2.t":"Energie","svc.c2.i1":"Batterie-Lade-/Entladeoptimierung (JEPX, Bedarfsanpassungsmarkt) & Geschäftsstrukturdesign","svc.c2.i2":"Strombeschaffungsplanung & quantitatives Risikomanagement","svc.c2.i3":"Primärbrennstoff-Portfolio-Beschaffungsoptimierung (Öl, LNG, Kohle)","svc.c2.i4":"Visualisierung & Optimierung der Energielieferkette","svc.c2.i5":"Grenzüberschreitende Investitionsoptimierung im Energiebereich","svc.c2.i6":"Erweiterte Patentrecherche & Investitionsberatung",
+    "svc.c3.t":"Fertigung","svc.c3.i1":"Automatisierte Qualitätsprüfung für Industrieprodukte (Werkstoff-F&E)","svc.c3.i2":"IoT-Advanced-Analytics (Automobilindustrie)","svc.c3.i3":"Fabrik-Ablaufplanung & -Optimierung","svc.c3.i4":"Produktionsschichtplanung & -Optimierung",
+    "svc.c4.t":"Lieferkette","svc.c4.i1":"SCM-Optimierung","svc.c4.i2":"Nachfrageprognose","svc.c4.i3":"Produktionsplanungsoptimierung","svc.c4.i4":"Bestandsoptimierung","svc.c4.i5":"Logistik-Routenoptimierung","svc.c4.i6":"Cashflow-Verbesserung der Lieferkette",
+    "svc.c5.t":"E-Commerce","svc.c5.i1":"Eigenentwicklung von Empfehlungssystemen","svc.c5.i2":"Marketing-Budgetoptimierung","svc.c5.i3":"Produktportfolio-Management","svc.c5.i4":"Dynamisches Geschäfts- & Finanzmodell-Integration","svc.c5.i5":"E-Commerce-Lieferkettenoptimierung",
+    "svc.c6.t":"Agentic Engineering","svc.c6.i1":"Eigenentwicklung & Einsatz von KI-Agenten","svc.c6.i2":"Machine-Learning-Modellentwicklung","svc.c6.i3":"Operations-Research-Modellentwicklung","svc.c6.i4":"Intelligente Workflow-Automatisierung","svc.c6.i5":"Intelligentes Workflow-Reporting","svc.c6.i6":"Mathematische Modelle mit lokalem LLM für Vor-Ort-Anwendungen",
     "ach.label":"03 — Ergebnisse","ach.title":"Messbare Resultate","ach.desc":"Quantifizierte Ergebnisse aus unseren Algorithmendesign- und Analyseprojekten.",
     "ach.a1":"Effizienzsteigerung durch automatisierte Prüfsysteme","ach.a2":"CVR-Verbesserung durch Optimierung der Marketing-Analytics","ach.a3":"Jährliche Fixkostenreduktion durch Prozessoptimierung","ach.a4":"Auslegung von Beschaffungsstrategieoptimierungs-Algorithmen","ach.a5":"Portfoliooptimierung im Investment-Management","ach.a6":"Entwicklung & Betrieb von RAG-Systemen und Empfehlungssystemen","ach.v3":"¥100 Mio.","ach.v4":"$10 Mrd.","ach.v5":"¥200 Mrd.",
     "fdr.label":"04 — Gründer","fdr.title":"Führung","fdr.name":"Dr. Yu-Li Tsai","fdr.role":"Geschäftsführer, Tokyo Computing","fdr.bio":"Mit über einem Jahrzehnt Berufserfahrung ist Dr. Yu-Li Tsai auf Algorithmendesign und -analyse für Unternehmen spezialisiert — er verbindet fortgeschrittene mathematische Theorie (Künstliche Intelligenz, Machine Learning, Operations Research, Computational Statistics, mathematische Optimierung) mit realen geschäftlichen Herausforderungen. Seine Expertise erstreckt sich über Finanzwesen, Energie, Fertigung, Informationstechnologie, E-Commerce und Supply-Chain-Management. Bei PricewaterhouseCoopers (PwC) leitete er Projekte in den Bereichen Finanzrisikomanagement, Investmentmanagement, M&A-Due-Diligence und Business Analytics.",
