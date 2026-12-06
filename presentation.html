@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tokyo Computing — The Next Revolution</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500;700&family=Noto+Sans+JP:wght@300;400;700&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500;700&family=Noto+Sans+JP:wght@300;400;700&family=Permanent+Marker&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg-primary:#ffffff;--bg-secondary:#f6f5f2;
@@ -11,7 +11,7 @@
   --border:rgba(0,0,0,.08);--border-gold:rgba(138,109,43,.3);
   --font-display:'Cormorant Garamond',Georgia,serif;
   --font-body:'DM Sans',system-ui,sans-serif;
-  --font-math:'Caveat',cursive;
+  --font-math:'Permanent Marker',cursive;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;background:var(--bg-primary);color:var(--text-primary)}
@@ -24,15 +24,15 @@ body{font-family:'Noto Sans JP','Hiragino Sans',var(--font-body);user-select:non
 .slide-content{z-index:1}
 .slide-math{z-index:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-left:2vw;overflow:hidden;height:80vh;position:relative}
 
-.math-line{font-family:var(--font-math);color:var(--gold);font-size:clamp(20px,2.2vw,32px);line-height:2.2;opacity:0;transform:translateX(30px);white-space:nowrap}
+.math-line{font-family:var(--font-math);color:var(--gold);font-size:clamp(16px,1.8vw,26px);line-height:2.4;opacity:0;transform:translateX(30px);white-space:nowrap}
 .math-line.show{animation:mathReveal .8s cubic-bezier(.16,.73,.2,1) forwards}
-@keyframes mathReveal{to{opacity:.45;transform:translateX(0)}}
-.math-line.bright{font-size:clamp(26px,2.8vw,42px);font-weight:600}
+@keyframes mathReveal{to{opacity:.4;transform:translateX(0)}}
+.math-line.bright{font-size:clamp(20px,2.2vw,34px)}
 .math-line.bright.show{animation:mathRevealBright .8s cubic-bezier(.16,.73,.2,1) forwards}
-@keyframes mathRevealBright{to{opacity:.7;transform:translateX(0)}}
-.math-line.dim{font-size:clamp(16px,1.6vw,22px)}
+@keyframes mathRevealBright{to{opacity:.65;transform:translateX(0)}}
+.math-line.dim{font-size:clamp(13px,1.3vw,18px)}
 .math-line.dim.show{animation:mathRevealDim .8s cubic-bezier(.16,.73,.2,1) forwards}
-@keyframes mathRevealDim{to{opacity:.25;transform:translateX(0)}}
+@keyframes mathRevealDim{to{opacity:.22;transform:translateX(0)}}
 
 .r{opacity:0;transform:translateY(18px);filter:blur(4px);animation:reveal 1.6s cubic-bezier(.16,.73,.2,1) forwards;animation-delay:var(--d,0s)}
 @keyframes reveal{to{opacity:1;transform:none;filter:none}}
@@ -72,8 +72,10 @@ body{font-family:'Noto Sans JP','Hiragino Sans',var(--font-body);user-select:non
 .sep{width:60px;height:1px;background:var(--border-gold);margin:1.2em 0}
 .founder-photo{width:clamp(120px,12vw,180px);height:clamp(120px,12vw,180px);border-radius:50%;object-fit:cover;border:3px solid var(--border-gold);margin-bottom:1.2em;opacity:0;transform:scale(.9);animation:photoReveal 1.2s cubic-bezier(.16,.73,.2,1) forwards;animation-delay:.2s}
 @keyframes photoReveal{to{opacity:1;transform:scale(1)}}
+#brand{position:fixed;top:2.5vh;left:3vw;z-index:10;font:400 clamp(14px,1.6vw,22px)/1 var(--font-display);color:var(--gold);letter-spacing:.12em;opacity:.7}
 </style>
 </head><body>
+<div id="brand">Tokyo Computing</div>
 <div id="overlay"></div>
 <div id="progress"></div>
 <div id="hud"><button id="bp">←</button><span id="counter">1/13</span><button id="bpp">❚❚</button><button id="bn">→</button></div>
